@@ -47,7 +47,6 @@ const hkt = route("/taxi/phuket-airport-koh-lanta/");
 
 // ---------- Produits lus pour les tableaux ----------
 const four = P("tours/4-islands"), rok = P("tours/koh-rok-koh-haa"), phi = P("tours/koh-phi-phi");
-const rental = P("rental");
 const shared = P("secret-transfers/shared-minivan");
 const elephant = P("activities/elephant-sanctuary");
 const speedboat = P("secret-transfers/speedboat-ferry");
@@ -292,26 +291,18 @@ const g2 = {
   on: ["/tours/4-islands/", "/tours/koh-rok-koh-haa/", "/tours/koh-phi-phi/"]
 };
 
-// Location : fourchette par catégorie, lue dans les lignes de prix (même calcul que l'accueil).
-const rentalCats = rental.options.map((o) => {
-  const a = o.prices.map((r) => r.amount);
-  return { label: o.label, lo: Math.min(...a), hi: Math.max(...a) };
-});
-const rentalUnit = rental.options[0].prices[0].unit;
-const rentalGood = (key) => (rental.beforeYouBook || {})[key] || "";
-const scooters = rentalCats.find((c) => /Scooters/.test(c.label)), cars = rentalCats.find((c) => /Cars/.test(c.label));
 const g3 = {
   slug: "getting-around-koh-lanta",
-  title: "Getting around Koh Lanta: songthaew taxi, scooter or car",
+  title: "Getting around Koh Lanta: songthaew taxi and private minivan",
   short: "Getting around Koh Lanta",
   seo: {
     title: "Getting Around Koh Lanta | Secret Travel & Tour",
-    metaDescription: `How to get around Koh Lanta: songthaew taxis for your group, scooters from ${thb(scooters.lo)} and cars from ${thb(cars.lo)} ${rentalUnit}, private minivans to leave the island.`
+    metaDescription: `How to get around Koh Lanta: songthaew taxis for your group and private minivans to leave the island.`
   },
-  card: "Songthaew taxis, scooter and car rental, minivans off the island.",
-  photo: "gal-rental-shed",
+  card: "Songthaew taxis on the island, minivans off the island.",
+  photo: "home-transfers",
   answer: [
-    `On the island the taxis are songthaews: pickup trucks with two benches in the back, booked for your group only. To drive yourself, scooters start at ${thb(scooters.lo)} and cars at ${thb(cars.lo)} ${rentalUnit}.`,
+    `On the island the taxis are songthaews: pickup trucks with two benches in the back, booked for your group only.`,
     "To leave the island, for an airport or another town, you take a private minivan."
   ],
   sections: [
@@ -324,7 +315,6 @@ const g3 = {
           head: ["", "Price", "Book"],
           rows: [
             ["Songthaew taxi, your group only", "On WhatsApp", '<a class="link" href="/taxi/songthaew/">Songthaew taxis</a>'],
-            ...rentalCats.slice().reverse().map((c) => [c.label, `${thb(c.lo).replace(" THB", "")} to ${thb(c.hi)} ${rentalUnit}`, '<a class="link" href="/tours/rental/">Rental</a>']),
             ["Private minivan, airports and other towns", "From " + thb(Math.min(...routes.filter((r) => /Koh Lanta/.test(r.name) && r.price && !r.price.approx).map((r) => r.price.thb))) + " per vehicle", '<a class="link" href="/taxi/">Private transfers</a>']
           ]
         } }
@@ -339,19 +329,6 @@ const g3 = {
       ]
     },
     {
-      id: "rent",
-      h: "Renting a scooter or a car",
-      blocks: [
-        { dl: [
-          ["Deposit", rentalGood("deposit")],
-          ["Driving licence", rentalGood("licence")],
-          ["Insurance", rentalGood("insurance")],
-          ["Helmets", rentalGood("helmets")],
-          ["Delivery", rentalGood("delivery")]
-        ].filter((r) => r[1]) }
-      ]
-    },
-    {
       id: "leave",
       h: "Leaving the island",
       blocks: [
@@ -361,12 +338,11 @@ const g3 = {
   ],
   links: [
     { href: "/taxi/songthaew/", label: "Songthaew taxis on Koh Lanta" },
-    { href: "/tours/rental/", label: "Every rental vehicle and its price" },
     { href: "/tours/speedboat/", label: "Speedboat timetable" },
     { href: "/guides/krabi-airport-to-koh-lanta/", label: "Krabi Airport to Koh Lanta" }
   ],
-  book: { title: "Need a ride or a scooter?", text: "Tell us where you are staying and what you need. We reply with the price.", wa: "Hello, I need to get around Koh Lanta.\nWhere we stay: \nWhat we need: ", label: "Ask on WhatsApp" },
-  on: ["/tours/rental/", "/transfers/"]
+  book: { title: "Need a ride?", text: "Tell us where you are staying and what you need. We reply with the price.", wa: "Hello, I need to get around Koh Lanta.\nWhere we stay: \nWhat we need: ", label: "Ask on WhatsApp" },
+  on: ["/transfers/"]
 };
 
 // Enfants : une ligne par sortie, prix et âges lus dans l'option la moins chère qui a un tarif enfant.

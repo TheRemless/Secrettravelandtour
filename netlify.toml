@@ -109,3 +109,10 @@
   to = "/tours/scuba-diving/"
   status = 301
   force = true
+
+# Location de scooters et de voitures retirée du site le 02.12.2026 (Jérémy, « pour le moment »). 302 : l'adresse reviendra si la location revient.
+[[redirects]]
+  from = "/tours/rental/*"
+  to = "/tours/"
+  status = 302
+  force = true

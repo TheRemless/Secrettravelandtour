@@ -19,7 +19,7 @@ const TOURS = ["tours/koh-rok-koh-haa", "tours/koh-phi-phi", "tours/mangroves", 
   "activities/elephant-sanctuary", "activities/kayak", "activities/cooking-class", "activities/scuba-diving", "activities/atv", "activities/batik", "activities/go-kart"].map(P);
 const RENTAL = P("rental");
 const SPEED = P("secret-transfers/speedboat-ferry");
-const ALL = TOURS.concat([RENTAL, SPEED]);
+const ALL = TOURS.concat([SPEED]);
 const TODAY = "2026-11-08";
 
 // Un état complet pour une option : chaque sous-variante obligatoire reçoit sa première valeur (ou le premier jour
@@ -81,7 +81,8 @@ test("prix : chaque ligne de chaque option du JSON est sur la page, avec son mon
       for (const f of o.notIncludedFees || []) assert.ok(opts.includes(esc(f.label)) && opts.includes(thb(f.amount)), `${p.slug} : frais « ${f.label} »`);
     }
   }
-  assert.ok(rows > 130, String(rows));
+  // 143 lignes avant le retrait de la location (35 véhicules, 02.12.2026) : 108 aujourd'hui.
+  assert.ok(rows > 100, String(rows));
 });
 
 test("feuille : sans option choisie, une fiche à plusieurs options refuse la demande", () => {
@@ -191,7 +192,7 @@ test("cours de cuisine : le cours du soir est réservable, et la date doit tombe
   assert.doesNotMatch(html("/tours/cooking-class/"), /14:30/);
 });
 
-test("location : catégorie, véhicule, nombre de véhicules, dates et heures, prix du modèle", () => {
+test.skip("location (page retirée le 02.12.2026) : catégorie, véhicule, nombre de véhicules, dates et heures, prix du modèle", () => {
   const doc = html(RENTAL.url);
   const cfg = cfgOf(doc);
   for (const o of RENTAL.options) for (const r of o.prices) assert.match(doc, new RegExp(`data-book="${o.id}" data-vehicle="${esc(r.label)}"`), r.label);

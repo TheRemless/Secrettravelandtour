@@ -43,8 +43,7 @@ const GALLERY = {
   "sunrise-raft": ["gal-raft-river-low-sun"],
   "sunset-dinner-raft": ["gal-raft-river-evening", "gal-raft-deck-lantern"],
   "sunset-plankton-kayak": ["gal-plankton-bow-sunset"],
-  "fishing-trip": ["gal-raft-fishing-deck"],
-  rental: ["gal-rental-shed", "gal-rental-scooter", "gal-rental-motorbike", "gal-rental-car-white", "gal-rental-car-black"]
+  "fishing-trip": ["gal-raft-fishing-deck"]
 };
 const galleryOf = (slug) => Promise.all((GALLERY[slug] || []).map(photo));
 // Mosaïque : cinq photos dès six (la grande et quatre petites), trois dès trois, sinon toutes ; le reste (une ou deux)
@@ -242,26 +241,11 @@ module.exports = async function () {
 
   // ----- Accueil -----
   const payment = site.booking.payment.map((x) => ({ cash: "in cash", "bank transfer": "by bank transfer" }[x] || x));
-  const rentalP = P("rental");
-  const rentalCats = rentalP.options.map((o) => {
-    const amounts = o.prices.map((r) => r.amount);
-    const factLabel = { "cars-and-pick-ups": "Cars", "big-bikes": "Big bikes", "scooters-and-small-bikes": "Scooters" }[o.id];
-    const models = (fact(rentalP, factLabel).match(/per (?:day|24 hours), (.+)$/) || [])[1] || "";
-    return {
-      id: o.id, label: factLabel, title: o.label, count: o.prices.length, models,
-      lo: Math.min(...amounts), hi: Math.max(...amounts),
-      lo$: view.thb(Math.min(...amounts)).replace(" THB", ""), hi$: view.thb(Math.max(...amounts)).replace(" THB", ""),
-      message: `Rental request: ${o.label}\nVehicle: \nFrom: \nTo: \nName: `
-    };
-  }).reverse();
   const taxi = fs.readdirSync(path.join(DATA, "products", "taxi")).map((f) => P("taxi/" + f.replace(/\.json$/, "")))
     .filter((t) => t.route && t.route.from && t.route.to)
     .map((t) => ({ url: t.url, name: t.name, from: t.route.from, to: t.route.to, drive: t.route.drive || "" }));
-  const LIVE = new Set(["/", "/taxi/", "/transfers/", "/tours/speedboat/", "/tours/rental/"].concat(taxi.map((t) => t.url)));
-  // Unité de la location : « per 24 hours », celle des lignes de prix (réponse du client), dite une seule fois.
-  const rentalUnit = rentalP.options[0].prices[0].unit;
+  const LIVE = new Set(["/", "/taxi/", "/transfers/", "/tours/speedboat/"].concat(taxi.map((t) => t.url)));
 
-  const vehFact = (label) => fact(rentalP, label);
   // Grille et textes de VIP Taxi Lanta, calculés une fois : bloc taxi de l'accueil et /transfers/.
   const taxiP = require("./taxiPages.js")();
   // Les trois trajets les plus demandés vers ou depuis Koh Lanta (aéroports de Krabi et de Phuket, Ao Nang).
@@ -293,10 +277,6 @@ module.exports = async function () {
         },
         // Le texte de home.json sans sa dernière phrase (la prise en charge est dite sur la page du speedboat).
         speedboat: LIVE.has("/tours/speedboat/") ? (({ title, text }) => ({ href: "/tours/speedboat/", title, text: text.split(". ")[0].replace(/, on the [^,]*$/, "") }))(home.transfers.items.find((i) => i.href === "/tours/speedboat/")) : null
-      },
-      rental: {
-        title: "Scooter and car rental", href: rentalP.url, unit: rentalUnit,
-        cats: rentalCats.map((k) => ({ label: k.label, lo: k.lo$, hi: k.hi$, models: k.models }))
       }
     },
     final: { photo: await photo("home-final"), title: "Still deciding?", text: "Tell us your dates and a little about your group: ages, what you enjoy, how much time you have. We'll suggest the trips that suit you best.", message: `Hello, we are not sure which trip to choose.\nOur dates: \nWho is coming: ` }
@@ -395,15 +375,13 @@ module.exports = async function () {
     while (new Date(sat + "T12:00:00Z").getUTCDay() !== 6) sat = booking.addDays(sat, 1);
     homeData.howSample = booking.buildMessage(page.booking, { ...booking.emptyState(), option: view.price(four).option, dateChoice: "other", dateOther: sat, today, adults: 2, childAges: [7], pickup: "Pimalai Resort", firstName: "Anna", lastName: "Becker", phoneCode: "GB", phone: "07700 900123" });
   }
-  const rentalGallery = await galleryOf("rental");
-  const rentalPage = { ...vp.rentalPage(rentalP, ctx), gallery: rentalGallery, photos: splitPhotos(rentalGallery) };
   const speedboatPage = vp.speedboatPage(P("secret-transfers/speedboat-ferry"), ctx);
   // /transfers/ : les prix d'appel des trajets privés cités en exemple viennent de la grille VIP Taxi Lanta (taxiPages.js),
   // donc suivent toute correction de prix sans retoucher la page.
   const transfersPage = vp.transfersPage(P("secret-transfers/shared-minivan"), { ...ctx, privateRoutes: taxiP.routes });
 
   const data = {
-    productPages, rentalPage, speedboatPage, transfersPage,
+    productPages, speedboatPage, transfersPage,
     contact,
     emblem: await view.emblem(44),
     whatsapp: site.whatsapp,
@@ -429,7 +407,7 @@ module.exports = async function () {
   await view.responsive([Object.values(data.pics)], { widths: [480, 640, 960, 1280], avif: 45, webp: 68 });
   await view.responsive(productPages.map((x) => x.hero), { widths: [480, 640, 768, 960, 1280, 1600], avif: 45, webp: 68 });
   // Galeries : vignettes de 300 à 600 px ; la visionneuse prend la largeur native, toujours ajoutée par responsive().
-  await view.responsive(productPages.map((x) => x.gallery).concat([rentalPage.gallery]), { widths: [480, 640, 960], avif: 45, webp: 68 });
+  await view.responsive(productPages.map((x) => x.gallery), { widths: [480, 640, 960], avif: 45, webp: 68 });
   // Photo d'une option (carte d'option) : petite, à côté de son détail.
   await view.responsive([productPages.flatMap((x) => ((x.pick && x.pick.options) || []).map((o) => o.photo).filter(Boolean))], { widths: [400, 640], avif: 45, webp: 68 });
   await view.responsive([((fourData.page.pick || {}).options || []).map((o) => o.photo).filter(Boolean)], { widths: [400, 640], avif: 45, webp: 68 });

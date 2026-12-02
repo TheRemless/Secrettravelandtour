@@ -14,10 +14,9 @@ const policy = site.booking.cancellationPolicy;
 const GROUPS = [
   { id: "boats", title: "Boat trips", items: () => list("tours") },
   { id: "activities", title: "Island activities", items: () => list("activities") },
-  { id: "transfers", title: "Speedboat, ferry and minivan", items: () => list("secret-transfers") },
-  { id: "rental", title: "Car and scooter rental", items: () => [read("rental.json")] }
+  { id: "transfers", title: "Speedboat, ferry and minivan", items: () => list("secret-transfers") }
 ];
-const NAME = { rental: "Car and scooter rental", "speedboat-ferry": "Speedboat and ferry", "shared-minivan": "Shared minivan" };
+const NAME = { "speedboat-ferry": "Speedboat and ferry", "shared-minivan": "Shared minivan" };
 
 module.exports = () => ({
   url: policy.url,

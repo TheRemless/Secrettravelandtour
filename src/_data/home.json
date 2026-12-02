@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Koh Lanta Boat Trips and Transfers | Secret Travel & Tour",
-    "metaDescription": "Koh Rok, Phi Phi and the 4 Islands by boat, the elephant sanctuary, scooter rental and transfers. 4 Islands from 1,000 THB. Desk at 292 Moo 2, Sala Dan."
+    "metaDescription": "Koh Rok, Phi Phi and the 4 Islands by boat, the elephant sanctuary and transfers. 4 Islands from 1,000 THB. Desk at 292 Moo 2, Sala Dan."
   },
   "h1": "Boat trips, activities and transfers on Koh Lanta",
   "lead": "From our desk in Sala Dan we book Koh Rok, Phi Phi and the 4 Islands, the elephant sanctuary, cooking classes and your transfers.",
@@ -30,10 +30,6 @@
         "href": "/taxi/"
       }
     ]
-  },
-  "rental": {
-    "title": "Car and scooter rental",
-    "text": "35 vehicles, from a 110 cc scooter to a 7-seat Toyota Fortuner. Send us the model and your dates."
   },
   "desk": {
     "title": "Our desk in Sala Dan",
@@ -67,10 +63,6 @@
     {
       "field": "transfers.items[2]",
       "from": "site.json brands.vip (name, owner Mr. Brown, offer, private: true, vehicles : minivans hors de l'île, taxi sur Koh Lanta)"
-    },
-    {
-      "field": "rental.text",
-      "from": "products/rental.json facts Fleet (35 vehicles), legacyText.metaDescription (110 cc scooter, 7-seat Fortuner), legacyText.intro[1] (vehicle and dates)"
     },
     {
       "field": "desk.title",

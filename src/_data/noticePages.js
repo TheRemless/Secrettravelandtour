@@ -18,6 +18,5 @@ module.exports = () => {
   for (const [folder, section] of Object.entries(SECTION)) {
     for (const n of fs.readdirSync(path.join(DIR, folder)).filter((x) => x.endsWith(".json"))) add(JSON.parse(fs.readFileSync(path.join(DIR, folder, n), "utf8")), section);
   }
-  add(JSON.parse(fs.readFileSync(path.join(DIR, "rental.json"), "utf8")), "rental");
   return map;
 };
