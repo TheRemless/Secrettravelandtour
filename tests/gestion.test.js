@@ -116,6 +116,12 @@ test("lien : un chemin du site ou WhatsApp avec le numéro du site, rien d'autre
   assert.equal(N.linkOf(banner({ link: { kind: "page", href: "javascript:alert(1)", label: "x" } }), "1"), null);
   assert.equal(N.linkOf(banner({ link: { kind: "page", href: "/\\evil.example/", label: "x" } }), "1"), null, "antislash : un navigateur le lit comme //");
   assert.deepEqual(N.linkOf(banner({ link: { kind: "whatsapp", label: "Ask on WhatsApp", text: "Hello & bye" } }), "66958683846"), { href: "https://wa.me/66958683846?text=Hello%20%26%20bye", label: "Ask on WhatsApp", blank: true });
+  // Lien libre : https:// seulement, nouvel onglet, jamais une autre sorte d'adresse.
+  assert.deepEqual(N.linkOf(banner({ link: { kind: "url", href: "https://www.tmd.go.th/en", label: "Weather forecast" } }), "1"), { href: "https://www.tmd.go.th/en", label: "Weather forecast", blank: true, external: true });
+  for (const href of ["http://example.com/", "//example.com/", "javascript:alert(1)", "data:text/html,x", "/tours/", "https://exa mple.com/", "https://x.com/\\evil", ""]) {
+    assert.equal(N.linkOf(banner({ link: { kind: "url", href: href, label: "x" } }), "1"), null, "refusé : " + href);
+  }
+  assert.equal(N.linkOf(banner({ link: { kind: "url", href: "https://example.com/", label: "" } }), "1"), null);
 });
 
 // DOM minimal : assez pour build() (createElement, createElementNS, attributs, enfants, textContent).
