@@ -14,7 +14,7 @@ test("chaque ligne de prix du site (hors frais de parc) porte une clé vers Gest
   const { siteRows } = await load();
   const rows = siteRows();
   // 149 lignes depuis le 22.11.2026 : la sortie en petit groupe du 17.11.2026 retirée de Koh Rok (deux lignes).
-  assert.ok(rows.length > 140, String(rows.length));
+  assert.ok(rows.length > 120, String(rows.length)); // seuil abaissé au retrait de la location (02.12.2026)
   const missing = rows.filter((r) => !KEYS[r.key]).map((r) => r.key);
   assert.ok(rows.some((r) => r.key === "taxi|koh-lanta-krabi-day-trip|from" && r.amount === 3500), "l'excursion vers Krabi est contrôlée");
   assert.deepEqual(missing, []);
