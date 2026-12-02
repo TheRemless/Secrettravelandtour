@@ -52,7 +52,7 @@ test("validate : une feuille remplie étape par étape ne garde des erreurs que 
 });
 
 test("pages : trois étapes dans l'ordre, chaque erreur dans une seule étape, pied d'une ligne", () => {
-  for (const rel of ["tours/4-islands", "tours/kayak", "tours/rental", "tours/speedboat", "transfers", "taxi", "taxi/krabi-airport-koh-lanta", "taxi/songthaew", "taxi/koh-lanta-krabi-day-trip"]) {
+  for (const rel of ["tours/4-islands", "tours/kayak", "tours/speedboat", "transfers", "taxi", "taxi/krabi-airport-koh-lanta", "taxi/songthaew", "taxi/koh-lanta-krabi-day-trip"]) {
     const h = read(rel), [s1, s2, s3] = steps(h);
     if (!rel.includes("rental")) assert.match(s1, /name="dateChoice"/, rel);
     if (!rel.includes("rental")) assert.match(s2, /name="adults"/, rel);

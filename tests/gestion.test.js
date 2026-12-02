@@ -22,7 +22,6 @@ test("corps de la demande : exactement les champs du contrat, marque secret ou t
     ["tours/4-islands", "secret", (c) => ({ option: c.options[0].id, dateChoice: "other", dateOther: "2026-11-20", adults: 2, childAges: [7], pickup: "Pimalai Resort", firstName: "Anna", lastName: "Becker", phoneCode: "GB", phone: "07700 900123" })],
     ["transfers", "secret", () => ({ dateChoice: "tomorrow", time: "09:30", adults: 3, pickupAt: "Krabi Airport", dropoffAt: "Lanta Sand Resort", firstName: "Ben", lastName: "Okafor", phoneCode: "DE", phone: "0151 23456789" })],
     ["taxi/krabi-airport-koh-lanta", "taxi", () => ({ dateChoice: "other", dateOther: "2026-12-01", time: "14:35", adults: 2, flight: "FD3129", pickupAt: "Krabi Airport", dropoffAt: "Pimalai Resort", firstName: "Chloé", lastName: "Martin", phoneCode: "FR", phone: "06 12 34 56 78" })],
-    ["tours/rental", "secret", (c) => ({ option: c.options[0].id, dateFrom: "2026-11-20", dateTo: "2026-11-23", firstName: "Dan", lastName: "Levi", phoneCode: "other", phoneOther: "+972", phone: "50 123 4567", pickup: "Long Beach" })]
   ];
   for (const [rel, brand, fill] of cases) {
     const cfg = bookData(rel);
@@ -220,7 +219,6 @@ test("pages : contexte du bandeau sur chaque page, script différé, styles des 
   assert.deepEqual(ctx("tours/4-islands"), ["secret", "islands", "4-islands", "66958683846"]);
   assert.deepEqual(ctx("tours/elephant-sanctuary"), ["secret", "activities", "elephant-sanctuary", "66958683846"]);
   assert.deepEqual(ctx("tours/speedboat"), ["secret", "transfers", "speedboat-ferry", "66958683846"]);
-  assert.deepEqual(ctx("tours/rental"), ["secret", "rental", "rental", "66958683846"]);
   assert.deepEqual(ctx("taxi/krabi-airport-koh-lanta"), ["taxi", "taxi", "krabi-airport-koh-lanta", "66958683846"]);
   assert.deepEqual(ctx("taxi/songthaew"), ["taxi", "taxi", "", "66958683846"]);
   assert.deepEqual(ctx("taxi"), ["taxi", "taxi", "", "66958683846"]);

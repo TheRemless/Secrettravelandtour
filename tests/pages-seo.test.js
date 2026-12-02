@@ -9,7 +9,7 @@ const path = require("node:path");
 const P = (rel) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "src/_data/products", rel + ".json"), "utf8"));
 const PRODUCTS = ["tours/4-islands", "tours/koh-rok-koh-haa", "tours/koh-phi-phi", "tours/mangroves", "tours/fishing-trip", "tours/sunset-dinner-raft", "tours/sunrise-raft", "activities/mangrove-kayaking", 
   "activities/elephant-sanctuary", "activities/kayak", "activities/cooking-class", "activities/scuba-diving", "activities/atv", "activities/batik", "activities/go-kart",
-  "rental", "secret-transfers/speedboat-ferry"].map(P);
+  "secret-transfers/speedboat-ferry"].map(P);
 const ldOf = (doc) => [...doc.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 // Les 17 trajets taxi sur un seul gabarit (refonte taxi v1, 10.11.2026) : taxiPages.js.
 const taxiRoutes = require("../src/_data/taxiPages.js")();

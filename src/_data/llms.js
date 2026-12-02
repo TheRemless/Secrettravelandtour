@@ -29,7 +29,6 @@ const acts = Object.fromEntries(list("activities").map((p) => [p.slug, p]));
 const order = GROUPS.flatMap((g) => g.slugs);
 const boatList = order.filter((s) => BOATS.includes(s)).map((s) => tours[s]).concat(Object.values(tours).filter((p) => !order.includes(p.slug)));
 const actList = order.filter((s) => acts[s]).map((s) => acts[s]).concat(Object.values(acts).filter((p) => !order.includes(p.slug)));
-const rental = P("rental");
 const speedboat = P("secret-transfers/speedboat-ferry");
 const shared = P("secret-transfers/shared-minivan");
 const taxiPages = require("./taxiPages.js")();
@@ -78,7 +77,7 @@ const todayIso = booking.bangkokToday(new Date());
 
 const summary = [
   `${brand.name} is a licensed travel agency (TAT licence ${brand.licence}) based on Koh Lanta, Krabi province, Thailand.`,
-  `It books boat trips, island activities, speedboat seats and scooter and car rental, and private minivan transfers across Southern Thailand run by its transfer partner ${vip.name}.`,
+  `It books boat trips, island activities, speedboat seats, and private minivan transfers across Southern Thailand run by its transfer partner ${vip.name}.`,
   `Bookings are made on ${site.booking.channel} (${wa}); the team replies ${site.replyTime.usual}, in ${langs}. ${payTrips}`
 ].join(" ");
 
@@ -98,7 +97,6 @@ function shortFile() {
   L.push(link("Songthaew taxis on Koh Lanta", "/taxi/songthaew/", `On Koh Lanta the taxis are songthaews. ${songthaew.sections[0].p[0]} Booked for your group only. Price on WhatsApp.`));
   L.push(link("Shared minivan and all transfer options", "/transfers/", `${fact(shared, "Shared minivan")}. ${fact(shared, "Shared transfers")}.`));
   L.push(link("Speedboat timetable", speedboat.url, `From ${fact(speedboat, "Departure pier")} to ${fact(speedboat, "Destinations")}. ${dot(fact(speedboat, "Hotel pickup").replace(/^Included on Koh Lanta/, "Hotel pickup included on Koh Lanta"))} Fare on WhatsApp.`));
-  L.push(link("Scooter and car rental", rental.url, `${rentalLine()} Deposit: ${lc(rental.beforeYouBook.deposit)}`));
   L.push("", "## Practical info", "");
   L.push(link("How to book", "/", `Send the trip, the date, the number of adults and the age of each child on ${site.booking.channel} (${wa}). The team replies ${site.replyTime.usual}, with the price and the pickup time. ${payTrips}`));
   L.push(link("Cancellation rules", cancellation.url, cancellation.summary));
@@ -109,13 +107,6 @@ function shortFile() {
   L.push(link("Legal notice", "/legal/", "Publisher and hosting of the site."));
   return L.join("\n") + "\n";
 }
-function rentalLine() {
-  return rental.options.slice().reverse().map((o) => {
-    const a = o.prices.map((r) => r.amount);
-    return `${o.label}: ${view.thb(Math.min(...a)).replace(" THB", "")} to ${view.thb(Math.max(...a))} ${o.prices[0].unit}.`;
-  }).join(" ");
-}
-
 // ---------- llms-full.txt ----------
 function productBlock(p) {
   const L = [];
@@ -155,8 +146,6 @@ function fullFile() {
   boatList.forEach((p) => L.push(...productBlock(p)));
   L.push("# Activities", "");
   actList.forEach((p) => L.push(...productBlock(p)));
-  L.push("# Rental", "");
-  L.push(...productBlock(rental));
   L.push("# Transfers and taxi", "");
   L.push(`Private minivan transfers are run by ${vip.name}, the transfer partner of ${brand.name}, for your group only. ${payTransfers} Prices are per vehicle, for 1 or 2 people; the team confirms the price for your group on WhatsApp.`, "");
   L.push("## Private minivan routes", "");
@@ -185,4 +174,4 @@ function fullFile() {
   return L.join("\n");
 }
 
-module.exports = () => ({ short: shortFile(), full: fullFile(), updated: todayIso, products: boatList.concat(actList, [rental, speedboat, shared]).map((p) => ({ slug: p.slug, name: p.name, url: p.url })), routes: routes.map((r) => ({ name: r.name, url: r.url, thb: r.price.thb })).concat([{ name: dayTrip.name, url: dayTrip.url, thb: dayTrip.price.thb }]) });
+module.exports = () => ({ short: shortFile(), full: fullFile(), updated: todayIso, products: boatList.concat(actList, [speedboat, shared]).map((p) => ({ slug: p.slug, name: p.name, url: p.url })), routes: routes.map((r) => ({ name: r.name, url: r.url, thb: r.price.thb })).concat([{ name: dayTrip.name, url: dayTrip.url, thb: dayTrip.price.thb }]) });

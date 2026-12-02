@@ -59,7 +59,6 @@ permalink: /tours/
     <ul class="lrows lrows--3">
       {%- if ar.transfers.speedboat %}<li><a class="lrow press" href="{{ ar.transfers.speedboat.href }}" data-track="tours_getting_around" data-track-cta="speedboat_timetable"><span><b>Speedboat timetable</b><small>{{ ar.transfers.speedboat.text }}</small></span></a></li>{% endif %}
       <li><a class="lrow press" href="/transfers/" data-track="tours_getting_around" data-track-cta="transfers"><span><b>Transfers</b><small>Private minivan, shared minivan or a songthaew taxi on Koh Lanta</small></span></a></li>
-      <li><a class="lrow press" href="{{ ar.rental.href }}" data-track="tours_getting_around" data-track-cta="rental"><span><b>{{ ar.rental.title }}</b><small>{% for k in ar.rental.cats %}{{ k.label if loop.first else k.label | lower }}{% if loop.revindex == 2 %} and {% elif not loop.last %}, {% endif %}{% endfor %}, from {{ ar.rental.cats[0].lo }} THB {{ ar.rental.unit }}</small></span></a></li>
     </ul>
   </section>
   {{ v4.endBand(d.hub.final, c) }}

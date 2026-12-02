@@ -88,7 +88,7 @@ test("transfers : fil d'Ariane visible, accessibilité de base", () => {
 });
 
 test("transfers : le menu et le pied de page mènent à /transfers/ sur toutes les pages du design v4", () => {
-  for (const url of ["", "tours", "tours/4-islands", "tours/speedboat", "tours/rental", "tours/kayak", "transfers"]) {
+  for (const url of ["", "tours", "tours/4-islands", "tours/speedboat", "tours/kayak", "transfers"]) {
     const d = html(url);
     assert.match(d, /<a href="\/transfers\/" data-nav="transfers"/, `${url || "accueil"} : menu`);
     assert.doesNotMatch(d, /<a href="\/taxi\/" data-nav="transfers"/, `${url || "accueil"} : menu vers /taxi/`);

@@ -124,7 +124,7 @@ test("liste de sorties : mêmes champs obligatoires avant l'envoi", () => {
 });
 
 test("pages : champs du gabarit (clavier, remplissage auto, aide, Clarity) dans les deux marques", () => {
-  for (const rel of ["tours/kayak", "tours/4-islands", "tours/rental", "tours/speedboat", "transfers", "taxi", "taxi/krabi-airport-koh-lanta", "taxi/songthaew", "taxi/koh-lanta-krabi-day-trip"]) {
+  for (const rel of ["tours/kayak", "tours/4-islands", "tours/speedboat", "transfers", "taxi", "taxi/krabi-airport-koh-lanta", "taxi/songthaew", "taxi/koh-lanta-krabi-day-trip"]) {
     const h = read(rel).replace(/ required=""/g, " required");
     assert.match(h, /<input data-clarity-mask="True" id="book-firstName" name="firstName" type="text" autocomplete="given-name" maxlength="60"[^>]* required aria-required="true"/, rel);
     assert.match(h, /<input data-clarity-mask="True" id="book-lastName" name="lastName" type="text" autocomplete="family-name" maxlength="60"[^>]* required aria-required="true"/, rel);

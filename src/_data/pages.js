@@ -16,7 +16,7 @@ const ACTIVITIES = ["elephant-sanctuary", "atv", "batik", "kayak", "mangrove-kay
 
 // Adresses qui répondent aujourd'hui (pages refaites ou anciennes pages encore en place) : un lien vers une
 // page qui n'existe pas encore (/transfers/) n'est pas affiché.
-const LIVE = new Set(["/", "/taxi/", "/tours/speedboat/", "/tours/rental/", "/terms/", "/legal/", "/privacy/"]
+const LIVE = new Set(["/", "/taxi/", "/tours/speedboat/", "/terms/", "/legal/", "/privacy/"]
   .concat(BOATS.concat(ACTIVITIES).map((r) => P(r).url))
   .concat(fs.readdirSync(path.join(DATA, "products", "taxi")).map((f) => P("taxi/" + f.replace(/\.json$/, "")).url)));
 const live = (href) => (href && LIVE.has(href.split("#")[0]) ? href : "");
@@ -54,7 +54,6 @@ function productPage(product, related, transfer) {
 
 module.exports = async function () {
   const four = P("tours/4-islands");
-  const rental = P("rental");
   const route = P("taxi/krabi-airport-koh-lanta");
   const speedboat = P("secret-transfers/speedboat-ferry");
 
@@ -69,7 +68,6 @@ module.exports = async function () {
       activityCards: ACTIVITIES.map((r) => card(P(r))),
       transfersTitle: (home.transfers || {}).title || "",
       transfers: ((home.transfers || {}).items || []).map((i) => ({ ...i, href: live(i.href) })),
-      rentalPrice: view.price(rental)
     },
     fourIslands: productPage(four,
       ["tours/koh-rok-koh-haa", "tours/koh-phi-phi", "activities/kayak"],

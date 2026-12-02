@@ -13,7 +13,7 @@ const short = fs.readFileSync(path.join(SITE, "llms.txt"), "utf8");
 const full = fs.readFileSync(path.join(SITE, "llms-full.txt"), "utf8");
 const DIR = path.join(ROOT, "src", "_data", "products");
 const products = ["tours", "activities"].flatMap((f) => fs.readdirSync(path.join(DIR, f)).filter((n) => n.endsWith(".json")).map((n) => JSON.parse(fs.readFileSync(path.join(DIR, f, n), "utf8"))))
-  .concat(["rental.json", "secret-transfers/speedboat-ferry.json", "secret-transfers/shared-minivan.json"].map((n) => JSON.parse(fs.readFileSync(path.join(DIR, n), "utf8"))));
+  .concat(["secret-transfers/speedboat-ferry.json", "secret-transfers/shared-minivan.json"].map((n) => JSON.parse(fs.readFileSync(path.join(DIR, n), "utf8"))));
 const routes = require("../src/_data/taxiPages.js")();
 // Même liste que tests/partenaires.test.js.
 const PARTENAIRES = /rattana|lacha ?ru|sukho|lanta ?atv|atv adventure|tiger ?atv|lanta elephant|lanta longtail|lanta batik|lanta kayaking|lanta ?e-?gokart|noom|bundhaya|satun|pakbara|at ?lanta vacation|blue ?planet/i;

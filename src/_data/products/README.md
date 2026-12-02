@@ -10,7 +10,7 @@ Les anciens fichiers (`secret.json`, `taxi.json`, `taxiRoutes.json`) restent en 
 |---|---|---|---|
 | `tours/` | `boat` | `secret` | `/tours/<slug>/` |
 | `activities/` | `activity` | `secret` | `/tours/<slug>/` |
-| `rental.json` | `rental` | `secret` | `/tours/rental/` |
+| `rental.json` | `rental` | `secret` | `/tours/rental/` (page retirée le 02.12.2026, fiche gardée en sommeil, redirection 302 vers `/tours/`) |
 | `secret-transfers/` | `transfer` | `secret` | `/transfers/`, `/tours/speedboat/` |
 | `taxi/` | `route` | `vip` | `/taxi/<slug>/`, `/taxi/southern-thailand/` |
 

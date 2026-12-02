@@ -17,7 +17,7 @@ const { helpOf } = require("../src/_includes/components/v4-product.js");
 
 const FICHES = ["tours/4-islands", "tours/koh-rok-koh-haa", "tours/koh-phi-phi", "tours/mangroves", "tours/fishing-trip", "tours/sunset-dinner-raft",
   "tours/sunrise-raft", "activities/mangrove-kayaking", "activities/elephant-sanctuary", "activities/kayak", "activities/cooking-class",
-  "activities/scuba-diving", "activities/atv", "activities/batik", "activities/go-kart", "rental", "secret-transfers/speedboat-ferry"].map(P);
+  "activities/scuba-diving", "activities/atv", "activities/batik", "activities/go-kart", "secret-transfers/speedboat-ferry"].map(P);
 
 test("chaque question de la fiche est sur la page, dans les questions ou sous la journée de son cours", () => {
   // La location n'a jamais montré ses questions (rentalPage, faq vide) : elle reste ainsi.

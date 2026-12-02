@@ -379,7 +379,6 @@ function programme(p, optLabels) {
 // ---------- Autres sorties : les fiches voisines écrites dans la donnée (related), en cartes ----------
 const OTHER_LINKS = {
   "/tours/speedboat/": "Speedboat timetable",
-  "/tours/rental/": "Scooter and car rental",
   "/taxi/": "Private minivan transfers with VIP Taxi Lanta"
 };
 function related(p, ctx) {
@@ -736,7 +735,6 @@ function transfersPage(p, ctx) {
     .map((r) => ({ href: r.url, name: `${r.from} to ${r.to}`, price: r.price ? r.price.label : "" }));
   const links = [
     { href: "/tours/speedboat/", label: "Speedboat timetable" },
-    { href: "/tours/rental/", label: "Scooter and car rental" },
     { href: "/tours/", label: "Boat trips and activities" }
   ];
   return {

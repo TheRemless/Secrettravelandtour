@@ -23,7 +23,7 @@ const publicPages = () => {
 };
 
 // Une page par variante de la feuille, des deux marques.
-const SHEETS = ["tours/4-islands", "tours/atv", "tours/rental", "tours/speedboat", "transfers", "taxi", "taxi/krabi-airport-koh-lanta", "taxi/koh-lanta-krabi-day-trip", "taxi/songthaew"];
+const SHEETS = ["tours/4-islands", "tours/atv", "tours/speedboat", "transfers", "taxi", "taxi/krabi-airport-koh-lanta", "taxi/koh-lanta-krabi-day-trip", "taxi/songthaew"];
 
 test("feuille : plus d'écran d'aperçu, le bouton du formulaire envoie sur WhatsApp, une ligne dit ce qui se passe", () => {
   for (const rel of SHEETS) {
@@ -82,11 +82,6 @@ test("trackInfo : produit, variante, option, personnes et total estimé, rien de
   const kOpt = kart.options.find((o) => o.counts);
   assert.ok(kOpt);
   assert.equal(B.trackInfo(kart, Object.assign(B.emptyState(kart), { option: kOpt.id })).people, undefined);
-  const rent = bookData("tours/rental");
-  const rt = B.trackInfo(rent, Object.assign(B.emptyState(rent), { option: rent.options[0].id, vehicles: 2 }));
-  assert.equal(rt.product_type, "rental");
-  assert.equal(rt.vehicles, 2);
-  assert.equal(rt.people, undefined);
 });
 
 test("chaque lien WhatsApp public porte son emplacement (data-track), sur l'élément lui-même", () => {

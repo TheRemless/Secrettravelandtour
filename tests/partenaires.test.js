@@ -63,7 +63,7 @@ test("formulaires : la date est obligatoire, sur la feuille des pages refaites e
 test("prix : affichés sur les pages qui en ont, dans les données structurées seulement le prix « à partir de » (priceSpecification), jamais de net ni de commission", () => {
   const DATA = path.join(__dirname, "..", "src", "_data", "products");
   const withPrices = ["tours", "activities"].flatMap((d) => fs.readdirSync(path.join(DATA, d)).map((f) => require(path.join(DATA, d, f))))
-    .concat([require(path.join(DATA, "rental.json"))]).filter((p) => (p.options || []).some((o) => (o.prices || []).length));
+    .filter((p) => (p.options || []).some((o) => (o.prices || []).length));
   assert.ok(withPrices.length >= 9, String(withPrices.length));
   const four = fs.readFileSync(path.join(site, "tours", "4-islands", "index.html"), "utf8");
   assert.match(four, /id="h-prices"/);
@@ -85,9 +85,9 @@ test("prix : affichés sur les pages qui en ont, dans les données structurées 
   assert.doesNotMatch(all, /commission|net price|agent price|selling price|contract rate/i);
 });
 
-test("nouvelles pages : batik, karting, kayak, location et speedboat existent et sont dans le plan du site", () => {
+test("nouvelles pages : batik, karting, kayak et speedboat existent et sont dans le plan du site", () => {
   const sitemap = fs.readFileSync(path.join(site, "sitemap.xml"), "utf8");
-  for (const id of ["batik", "go-kart", "kayak", "rental", "speedboat"]) {
+  for (const id of ["batik", "go-kart", "kayak", "speedboat"]) {
     assert.ok(fs.existsSync(path.join(site, "tours", id, "index.html")), id);
     assert.match(sitemap, new RegExp(`/tours/${id}/`), id);
   }

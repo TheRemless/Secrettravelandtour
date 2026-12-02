@@ -173,7 +173,7 @@ test("produits : TODO(client) bien formés", () => {
 
 // Les 15 pages /tours/ de l'ancien site (secretPagesContent.json, retiré du dépôt le 18.11.2026) : chacune garde une fiche.
 const ANCIENNES_PAGES = ["4-islands", "koh-rok-koh-haa", "koh-phi-phi", "koh-talabeng-koh-bubu", "mangroves", "fishing-trip", "elephant-sanctuary",
-  "cooking-class", "atv", "scuba-diving", "kayak", "batik", "go-kart", "rental", "speedboat"];
+  "cooking-class", "atv", "scuba-diving", "kayak", "batik", "go-kart", "speedboat"];
 // Pages fondues dans une autre (décision de Jérémy du 10.11.2026).
 const FUSIONNES = { "koh-talabeng-koh-bubu": "/tours/kayak/" };
 

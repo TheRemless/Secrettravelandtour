@@ -31,7 +31,8 @@ const list = (folder) => fs.readdirSync(path.join(PRODUCTS, folder)).filter((n) 
 // Lignes de prix du site : { key, page, label, amount, approx }. Les frais de parc (notIncludedFees) n'en font pas partie.
 export function siteRows() {
   const rows = [];
-  const products = [...list("tours"), ...list("activities"), readJson(path.join(PRODUCTS, "rental.json"))];
+  // La location (rental.json) n'a plus de page depuis le 02.12.2026 : ses prix ne sont plus des prix du site.
+  const products = [...list("tours"), ...list("activities")];
   for (const p of products) {
     for (const o of p.options || []) {
       for (const r of o.prices || []) {
