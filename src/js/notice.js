@@ -61,12 +61,13 @@
     var list = data && Array.isArray(data.banners) ? data.banners.filter(valid) : [];
     return pickBanner(list, page, now, closed || []);
   }
-  // Lien du bandeau : un chemin du site (« /… », jamais « //… »), ou WhatsApp avec le numéro du site.
+  // Lien du bandeau : un chemin du site (« /… », jamais « //… »), WhatsApp avec le numéro du site, ou un lien libre en https:// seulement.
   function linkOf(b, number) {
     var l = b.link;
     if (!l || typeof l !== "object" || typeof l.label !== "string" || !l.label) return null;
     if (l.kind === "page" && typeof l.href === "string" && /^\/(?![\/\\])[^\s\\]*$/.test(l.href)) return { href: l.href, label: l.label, blank: false };
     if (l.kind === "whatsapp" && number) return { href: "https://wa.me/" + number + (l.text ? "?text=" + encodeURIComponent(String(l.text)) : ""), label: l.label, blank: true };
+    if (l.kind === "url" && typeof l.href === "string" && /^https:\/\/[^\s"'<>\\]{3,300}$/.test(l.href)) return { href: l.href, label: l.label, blank: true, external: true };
     return null;
   }
 
@@ -135,7 +136,7 @@
     a.href = l.href;
     a.textContent = l.label.slice(0, 60);
     a.setAttribute("data-notice-link", "");
-    if (l.blank) { a.target = "_blank"; a.rel = "noopener"; }
+    if (l.blank) { a.target = "_blank"; a.rel = l.external ? "noopener noreferrer" : "noopener"; }
     return a;
   }
 
