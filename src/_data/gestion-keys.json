@@ -174,6 +174,22 @@
   "prestation": "d9710862-1a07-4bcd-b537-4ae4733017c5",
   "gestion": "Program B: Private Fishing & Fresh Seafood Lunch, for 7 to 8 people"
  },
+ "fishing-trip|Private raft, fishing without lunch|1 to 2 people": {
+  "prestation": "35e9ad36-d55f-5d0e-81b3-9c1a1069fd94",
+  "gestion": "Program B: Private Fishing without lunch, for 1 to 2 people"
+ },
+ "fishing-trip|Private raft, fishing without lunch|3 to 4 people": {
+  "prestation": "52e37c3b-3c84-58d4-bded-86b3027e76d9",
+  "gestion": "Program B: Private Fishing without lunch, for 3 to 4 people"
+ },
+ "fishing-trip|Private raft, fishing without lunch|5 to 6 people": {
+  "prestation": "299eb688-8517-5ba7-b1d9-92506ee24ddd",
+  "gestion": "Program B: Private Fishing without lunch, for 5 to 6 people"
+ },
+ "fishing-trip|Private raft, fishing without lunch|7 to 8 people": {
+  "prestation": "bd04269e-02d6-5659-913c-a685d6f140eb",
+  "gestion": "Program B: Private Fishing without lunch, for 7 to 8 people"
+ },
  "go-kart|10 minutes|Large double seat": {
   "prestation": "92cbf486-61c0-58a8-ac91-077c936d5b6e",
   "gestion": "10 min · Large double seat"
@@ -556,6 +572,22 @@
  "sunset-dinner-raft|Private raft, sunset dinner|7 to 8 people": {
   "prestation": "8abc4bcd-ef68-41d9-ae84-dcaa74b1f240",
   "gestion": "Program C: Luxury Sunset Dinner & Plankton Bioluminescent, for 7 to 8 people"
+ },
+ "sunset-dinner-raft|Private raft, sunset without dinner|1 to 2 people": {
+  "prestation": "9d4b58ad-7a1f-544a-8cde-962c14f109ef",
+  "gestion": "Program C: Sunset Raft & Plankton Bioluminescent without dinner, for 1 to 2 people"
+ },
+ "sunset-dinner-raft|Private raft, sunset without dinner|3 to 4 people": {
+  "prestation": "e1348678-26b0-530c-bc56-4cbc070a5fe1",
+  "gestion": "Program C: Sunset Raft & Plankton Bioluminescent without dinner, for 3 to 4 people"
+ },
+ "sunset-dinner-raft|Private raft, sunset without dinner|5 to 6 people": {
+  "prestation": "75e5f918-c0d2-5d27-b18f-d25f49e2c566",
+  "gestion": "Program C: Sunset Raft & Plankton Bioluminescent without dinner, for 5 to 6 people"
+ },
+ "sunset-dinner-raft|Private raft, sunset without dinner|7 to 8 people": {
+  "prestation": "1ee55adc-b21c-54af-bfd2-95786e346918",
+  "gestion": "Program C: Sunset Raft & Plankton Bioluminescent without dinner, for 7 to 8 people"
  },
  "taxi|hat-yai-koh-lanta|from": {
   "prestation": "f5917520-6927-5cb0-a1c1-399cce1c301e",

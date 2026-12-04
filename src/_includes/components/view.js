@@ -63,6 +63,9 @@ function price(product) {
 function optionOfPrice(product) {
   const list = product.options || [];
   const from = product.price && product.price.from;
+  // `defaultOption` : option cochée à l'ouverture quand le prix d'appel n'est pas celui de l'option principale
+  // (radeaux : « from » est le prix sans repas, la formule avec repas reste proposée d'abord, 03.12.2026).
+  if (list.some((o) => o.id === product.defaultOption)) return product.defaultOption;
   const hit = list.find((o) => o.prices && o.prices[0] && o.prices[0].amount === from)
     || list.find((o) => (o.prices || []).some((r) => r.amount === from));
   return (hit || list[0] || {}).id || "";

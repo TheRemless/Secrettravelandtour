@@ -6,11 +6,11 @@
   "name": "Sunset dinner raft",
   "seo": {
     "title": "Sunset Dinner Raft, Koh Lanta | Secret Travel & Tour",
-    "metaDescription": "Sunset in the Koh Lanta mangrove on a private wooden raft, a seafood dinner by candlelight, then the glowing plankton in the dark water. From 3,900 THB."
+    "metaDescription": "Sunset in the Koh Lanta mangrove on a private wooden raft, kayaking and glowing plankton, with or without a seafood dinner. From 3,500 THB."
   },
   "h1": "Sunset dinner on a private raft",
-  "lead": "The mangrove at the end of the day, a seafood dinner by candlelight on your own wooden raft, then the plankton glowing in the dark water.",
-  "promise": "Sunset, seafood dinner and glowing plankton",
+  "lead": "The mangrove at the end of the day on your own wooden raft, with a seafood dinner if you wish, then the plankton glowing in the dark water.",
+  "promise": "Sunset and glowing plankton, with or without dinner",
   "facts": [
     {
       "label": "Where",
@@ -26,11 +26,11 @@
     },
     {
       "label": "Dinner",
-      "value": "Fresh seafood by candlelight"
+      "value": "Fresh seafood, or no meal if you prefer"
     }
   ],
   "price": {
-    "from": 3900,
+    "from": 3500,
     "currency": "THB",
     "unit": "per raft"
   },
@@ -40,7 +40,7 @@
       "label": "Private raft, sunset dinner",
       "kind": "private",
       "boat": "raft",
-      "note": "Seafood dinner and the plankton after dark. One price for the whole raft. Children under 3 are free. From age 3, each child counts as one person. For more than 8 people, ask us on WhatsApp.",
+      "note": "Fresh seafood dinner served on the raft. The sunset, then the plankton after dark. One price for the whole raft. Children under 3 are free. From age 3, each child counts as one person. For more than 8 people, ask us on WhatsApp.",
       "prices": [
         {
           "label": "1 to 2 people",
@@ -80,12 +80,59 @@
         }
       ],
       "groupFrom": 3
+    },
+    {
+      "id": "raft-sunset-no-dinner",
+      "label": "Private raft, sunset without dinner",
+      "kind": "private",
+      "boat": "raft",
+      "note": "No meal, kayak and drinking water included. The sunset, then the plankton after dark. One price for the whole raft. Children under 3 are free. From age 3, each child counts as one person. For more than 8 people, ask us on WhatsApp.",
+      "prices": [
+        {
+          "label": "1 to 2 people",
+          "amount": 3500,
+          "group": {
+            "min": 1,
+            "max": 2
+          },
+          "unit": "per raft"
+        },
+        {
+          "label": "3 to 4 people",
+          "amount": 4500,
+          "group": {
+            "min": 3,
+            "max": 4
+          },
+          "unit": "per raft"
+        },
+        {
+          "label": "5 to 6 people",
+          "amount": 5500,
+          "group": {
+            "min": 5,
+            "max": 6
+          },
+          "unit": "per raft"
+        },
+        {
+          "label": "7 to 8 people",
+          "amount": 6500,
+          "group": {
+            "min": 7,
+            "max": 8
+          },
+          "unit": "per raft"
+        }
+      ],
+      "groupFrom": 3
     }
   ],
   "day": [
     {
       "options": [
-        "raft-sunset-dinner"
+        "raft-sunset-dinner",
+        "raft-sunset-no-dinner"
       ],
       "title": "The evening on the raft",
       "steps": [
@@ -107,7 +154,7 @@
         },
         {
           "time": "18:15",
-          "text": "Seafood dinner by candlelight on the raft."
+          "text": "Dinner time on the raft. With the dinner option, fresh seafood is served."
         },
         {
           "time": "19:15",
@@ -126,10 +173,11 @@
   ],
   "included": [
     "Hotel transfer both ways, within the Koh Lanta area",
-    "Seafood dinner, drinking water and seasonal fruit",
+    "Kayaking",
     "Fishing gear on board",
-    "Local guide and life jackets",
-    "The raft for your group only"
+    "On the raft: drinking water, a local guide and life jackets",
+    "The raft for your group only",
+    "With the dinner option: seafood dinner and seasonal fruit"
   ],
   "beforeYouBook": {
     "bring": [
@@ -140,8 +188,12 @@
   },
   "faq": [
     {
+      "q": "Which trip should I choose?",
+      "a": "The raft, the times and the kayak are the same. Only the seafood dinner changes: 3,900 THB with it and 3,500 THB without, for 1 to 2 people."
+    },
+    {
       "q": "Can we see the plankton?",
-      "a": "Yes. After dinner the raft goes out in the dark, and the plankton glows blue when you touch the water."
+      "a": "Yes. Later in the evening the raft goes out in the dark, and the plankton glows blue when you touch the water."
     },
     {
       "q": "Can we fish from the raft?",
@@ -207,6 +259,11 @@
     {
       "field": "options[raft-sunset-dinner].groupFrom, options[raft-sunset-dinner].note, beforeYouBook.children",
       "from": "décision de Jérémy du 27.11.2026 : sur les radeaux, un enfant de moins de 3 ans est gratuit et ne compte pas dans le groupe (texte public : « Children under 3 are free. From age 3, each child counts as one person. », formulation de Jérémy du 27.11.2026)"
+    },
+    {
+      "field": "options, price, day, facts, included, lead, promise, seo, faq",
+      "from": "affiches du partenaire du radeau reçues le 03.12.2026 et réponses de Jérémy du 03.12.2026 (eau, transfert et kayak compris sans repas ; se fier à l'affiche de chaque service) ; « candlelight » retiré, aucune affiche ne le dit"
     }
-  ]
+  ],
+  "defaultOption": "raft-sunset-dinner"
 }

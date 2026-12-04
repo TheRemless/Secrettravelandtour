@@ -6,14 +6,14 @@
   "name": "Fishing trip",
   "seo": {
     "title": "Fishing Trip from Koh Lanta | Secret Travel & Tour",
-    "metaDescription": "Fishing from Koh Lanta on a private wooden raft in Ao Lanta: four hours on the water, gear and bait included, fresh seafood lunch on the raft. From 3,900 THB.",
+    "metaDescription": "Fishing from Koh Lanta on a private wooden raft in Ao Lanta: gear and bait included, with or without a fresh seafood lunch. From 3,500 THB.",
     "draft": {
       "title": "Fishing Trip Koh Lanta – Longtail or Private Raft",
       "h1": "Fishing trips from Koh Lanta"
     }
   },
   "h1": "Fishing trip off Koh Lanta",
-  "lead": "A half day of fishing from a private wooden raft in the calm waters of Ao Lanta, with a fresh seafood lunch on the raft.",
+  "lead": "A half day of fishing from a private wooden raft in the calm waters of Ao Lanta, with a fresh seafood lunch on the raft if you wish.",
   "promise": "Half a day fishing from a private wooden raft",
   "facts": [
     {
@@ -27,10 +27,14 @@
     {
       "label": "Raft pier",
       "value": "Thung Yee Peng pier, check-in 10:00"
+    },
+    {
+      "label": "Lunch",
+      "value": "Fresh seafood, or no meal if you prefer"
     }
   ],
   "price": {
-    "from": 3900,
+    "from": 3500,
     "currency": "THB",
     "unit": "per raft"
   },
@@ -40,7 +44,7 @@
       "label": "Private raft, fishing and seafood lunch",
       "kind": "private",
       "boat": "raft",
-      "note": "Four hours on the water, fishing gear and bait included. One price for the whole raft. Children under 3 are free. From age 3, each child counts as one person. For more than 8 people, ask us on WhatsApp.",
+      "note": "Fresh seafood lunch served on the raft. Four hours on the water, fishing gear and bait included. One price for the whole raft. Children under 3 are free. From age 3, each child counts as one person. For more than 8 people, ask us on WhatsApp.",
       "prices": [
         {
           "label": "1 to 2 people",
@@ -80,12 +84,59 @@
         }
       ],
       "groupFrom": 3
+    },
+    {
+      "id": "private-raft-no-lunch",
+      "label": "Private raft, fishing without lunch",
+      "kind": "private",
+      "boat": "raft",
+      "note": "No meal, drinking water on board. Four hours on the water, fishing gear and bait included. One price for the whole raft. Children under 3 are free. From age 3, each child counts as one person. For more than 8 people, ask us on WhatsApp.",
+      "prices": [
+        {
+          "label": "1 to 2 people",
+          "amount": 3500,
+          "group": {
+            "min": 1,
+            "max": 2
+          },
+          "unit": "per raft"
+        },
+        {
+          "label": "3 to 4 people",
+          "amount": 4500,
+          "group": {
+            "min": 3,
+            "max": 4
+          },
+          "unit": "per raft"
+        },
+        {
+          "label": "5 to 6 people",
+          "amount": 5500,
+          "group": {
+            "min": 5,
+            "max": 6
+          },
+          "unit": "per raft"
+        },
+        {
+          "label": "7 to 8 people",
+          "amount": 6500,
+          "group": {
+            "min": 7,
+            "max": 8
+          },
+          "unit": "per raft"
+        }
+      ],
+      "groupFrom": 3
     }
   ],
   "day": [
     {
       "options": [
-        "private-raft"
+        "private-raft",
+        "private-raft-no-lunch"
       ],
       "title": "The morning on the raft",
       "steps": [
@@ -103,15 +154,15 @@
         },
         {
           "time": "11:45",
-          "text": "Time to relax and learn how the local fishermen live and work."
+          "text": "Time to relax on the raft."
         },
         {
           "time": "12:15",
-          "text": "Fresh seafood lunch on the raft, with drinks and fruit."
+          "text": "Lunch break on the raft. With the lunch option, fresh seafood with drinks and fruit."
         },
         {
           "time": "13:15",
-          "text": "More fishing, photos or time to relax."
+          "text": "More fishing, photos, a swim or time to relax."
         },
         {
           "time": "13:45",
@@ -129,7 +180,9 @@
     "Hotel transfer both ways, within the Koh Lanta area",
     "Fishing gear",
     "On the raft: bait, a local guide, life jackets and insurance",
-    "On the raft: seafood lunch, drinking water, soft drinks and seasonal fruit"
+    "On the raft: drinking water",
+    "Wildlife watching in the mangrove",
+    "With the lunch option: seafood lunch, soft drinks and seasonal fruit"
   ],
   "beforeYouBook": {
     "pickup": "Raft: pickup at your hotel around 09:30, check-in at Thung Yee Peng pier at 10:00.",
@@ -137,6 +190,10 @@
     "children": "The raft is private, for your group only. Children under 3 are free. From age 3, each child counts as one person."
   },
   "faq": [
+    {
+      "q": "Which trip should I choose?",
+      "a": "The raft and the times are the same. Only the seafood lunch changes: 3,900 THB with it and 3,500 THB without, for 1 to 2 people."
+    },
     {
       "q": "Do I need fishing experience?",
       "a": "No. The gear and the bait are on board, and a local guide is with you."
@@ -185,11 +242,11 @@
     "h1": "Fishing trip",
     "h1em": "off Koh Lanta",
     "intro": [
-      "Two versions. The longtail goes out to sea off Koh Lanta with a local captain. The raft stays in the sheltered bay of Ao Lanta, on the mangrove side, with a fresh seafood lunch on the raft."
+      "Two versions. The longtail goes out to sea off Koh Lanta with a local captain. The raft stays in the sheltered bay of Ao Lanta, on the mangrove side, with or without a fresh seafood lunch on the raft."
     ],
     "cardDescription": "A fishing trip on a longtail off the coast of Koh Lanta.",
     "cardInfo": [
-      "Raft from 3,900 THB",
+      "Raft from 3,500 THB",
       "Half day"
     ],
     "dayTitle": "How the raft morning goes",
@@ -289,7 +346,12 @@
     {
       "field": "options[private-raft].groupFrom, options[private-raft].note, beforeYouBook.children",
       "from": "décision de Jérémy du 27.11.2026 : sur les radeaux, un enfant de moins de 3 ans est gratuit et ne compte pas dans le groupe (texte public : « Children under 3 are free. From age 3, each child counts as one person. », formulation de Jérémy du 27.11.2026)"
+    },
+    {
+      "field": "options, price, day, facts, included, lead, seo, faq",
+      "from": "affiches du partenaire du radeau reçues le 03.12.2026 et réponses de Jérémy du 03.12.2026 (eau, transfert et kayak compris sans repas ; se fier à l'affiche de chaque service)"
     }
   ],
-  "refPrefix": "FISH"
+  "refPrefix": "FISH",
+  "defaultOption": "private-raft"
 }
