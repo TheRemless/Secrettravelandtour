@@ -53,20 +53,6 @@ permalink: /
     </div>
   </section>
 
-  {#- Réserver : un message WhatsApp suffit (Jérémy, 11.11.2026 : clair, peu de texte). Exemple illustratif. -#}
-  <section class="sec sec--tight" id="how" aria-labelledby="how-h">
-    <div class="wrap how">
-      <div class="how__text">
-        <h2 id="how-h">Your trip is one WhatsApp message away</h2>
-        <p>Pick a trip and a day, send the message, and we reply with your pickup time.</p>
-      </div>
-      <figure class="chat" aria-label="Example of a booking request sent from this site">
-        <p class="chat__to">{{ icon("whatsapp") }}Secret Travel &amp; Tour</p>
-        <p class="chat__out">{% for l in h.howSample.split("\n") %}{{ l | replace("-", "‑") }}{% if not loop.last %}<br>{% endif %}{% endfor %}<span class="chat__t">18:42 {{ v4.glyph("check") }}</span></p>
-      </figure>
-    </div>
-  </section>
-
   {%- macro rail(id, title, href, linkText, items, what) %}
   <section class="sec sec--tight" id="{{ id }}" aria-labelledby="{{ id }}-h" data-track="home_{{ id }}">
     <div class="wrap rail-wrap">
