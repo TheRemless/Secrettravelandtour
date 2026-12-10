@@ -54,6 +54,8 @@ export function phrasesDe(fichiers, regles = {}) {
     const objet = objetDe(fichiers, page);
     const appel = page.type === "produit" ? (appelDeFiche(objet) || {}).cle : appelDeTrajet(page.id, objet);
     for (const c of chaines(objet)) {
+      // La page 4 Islands a ses balises Google générées (v4data.js) : celles de la fiche ne sont pas montrées.
+      if (page.id === "4-islands" && c.chemin[0] === "seo") continue;
       const prefixe = page.prefixe ? page.prefixe.split(".").filter(Boolean) : [];
       const id = `${page.fiche}#${prefixe.concat(c.chemin).join(".")}`;
       const montants = rattacher(c.texte, page, appel, regles[id]);

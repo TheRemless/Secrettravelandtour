@@ -20,7 +20,7 @@ export function uniteDe(produit, option, row) {
   const reservables = (produit.options || []).filter((o) => o.kind !== "extra");
   if (reservables.length < 2) return base;
   const programme = option.label.match(/^(Programme [A-Z]),/);
-  return `${base}, ${lc(programme ? programme[1] : option.label)}`;
+  return `${base}, ${lc(programme ? programme[1] : option.label.replace(/^Private (raft|longtail|speedboat), /, ""))}`;
 }
 
 function option(o, slug, map) {

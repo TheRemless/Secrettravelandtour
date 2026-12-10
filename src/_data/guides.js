@@ -418,7 +418,7 @@ const g4 = {
           caption: "Child rates from the trip pages, per person unless stated",
           byRow: true,
           head: ["Trip", "Adult", "Child", "Ages", "Note"],
-          rows: kids.map((k) => [`<a class="link" href="${k.url}">${k.name}</a>`, k.adult, k.child, k.ages + (k.free ? `, ${lc(k.free)} free` : ""), k.extra])
+          rows: kids.map((k) => [`<a class="link" href="${k.url}">${k.name}</a>`, k.adult, k.child, [k.ages, k.free && `${lc(k.free)} free`].filter(Boolean).join(", "), k.extra])
         } },
         { p: "National park fees on the island trips also have a child rate, paid in cash on the island. Each trip page lists them." }
       ]
