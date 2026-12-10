@@ -1,0 +1,110 @@
+{
+ "version": 1,
+ "publication": "00000000-0000-4000-8000-000000000001",
+ "publie_le": "2026-12-10T09:00:00Z",
+ "lignes": {
+  "4-islands|Join-in longtail|Adult": {
+   "mode": "gestion",
+   "montant": 1150,
+   "about": false
+  },
+  "4-islands|Join-in longtail|Child, 4 to 11": {
+   "mode": "demande"
+  },
+  "sunset-longtail-half-day|Private longtail, mangrove, Koh Talabeng and sunset at Koh Por|1 to 4 people, the boat": {
+   "mode": "gestion",
+   "montant": 7500,
+   "about": false
+  },
+  "sunset-longtail-half-day|Private longtail, mangrove, Koh Talabeng and sunset at Koh Por|Each extra adult": {
+   "mode": "autre",
+   "montant": 1550,
+   "about": false
+  },
+  "sunset-dinner-raft|Private raft, sunset dinner|1 to 2 people": {
+   "mode": "gestion",
+   "montant": 4150,
+   "about": false
+  },
+  "mangroves|Longtail through the mangrove, then Old Town and a viewpoint|Adult": {
+   "mode": "masque"
+  },
+  "mangroves|Longtail through the mangrove, then Old Town and a viewpoint|Child, 4 to 11": {
+   "mode": "masque"
+  },
+  "kayak|Sea cave kayaking and mangrove, half day|Adult": {
+   "mode": "masque"
+  },
+  "fishing-trip|Private raft, fishing without lunch|1 to 2 people": {
+   "mode": "masque"
+  },
+  "elephant-sanctuary|Programme A, 1 hr 30 min to 2 hours with the elephants|Child, 4 to 10": {
+   "mode": "masque"
+  },
+  "atv|1 hour to Lung Sod Beach|Adult passenger": {
+   "mode": "demande"
+  },
+  "atv|30 minutes on a closed track|Adult rider": {
+   "mode": "demande"
+  },
+  "scuba-diving|Courses|Nitrox specialty, theory only": {
+   "mode": "masque"
+  },
+  "scuba-diving|Fun dives for certified divers|Extra dive, decided on the day": {
+   "mode": "demande"
+  },
+  "sunrise-raft|Private raft at sunrise|1 to 2 people": {
+   "mode": "masque"
+  },
+  "sunrise-raft|Private raft at sunrise|3 to 4 people": {
+   "mode": "masque"
+  },
+  "sunrise-raft|Private raft at sunrise|5 to 6 people": {
+   "mode": "masque"
+  },
+  "sunrise-raft|Private raft at sunrise|7 to 8 people": {
+   "mode": "masque"
+  },
+  "taxi|koh-lanta-ao-nang|from": {
+   "mode": "gestion",
+   "montant": 2950,
+   "about": true
+  },
+  "taxi|koh-lanta-trang|from": {
+   "mode": "demande"
+  },
+  "taxi|koh-lanta-phuket|Phuket Town": {
+   "mode": "masque"
+  },
+  "taxi|surat-thani-koh-lanta|Donsak Pier": {
+   "mode": "demande"
+  },
+  "taxi|surat-thani-koh-lanta|Surat Thani Airport and bus terminal": {
+   "mode": "autre",
+   "montant": 4650,
+   "about": false
+  },
+  "taxi|koh-lanta-krabi-day-trip|from": {
+   "mode": "masque"
+  },
+  "4-islands|Join-in catamaran|Adult": {
+   "mode": "gestion",
+   "montant": 3900,
+   "about": false
+  }
+ },
+ "phrases": {
+  "activities/kayak#seo.metaDescription": {
+   "texte": "Kayak into the sea cave of Koh Talabeng from Koh Lanta, with lunch on Koh Bubu or a half day in the mangrove. Message us for your date.",
+   "source": "Kayak into the sea cave of Koh Talabeng from Koh Lanta: a full day with island hopping and lunch on Koh Bubu, or half a day with the mangrove. From 1,000 THB."
+  },
+  "krabiDayTrip#metaDescription": {
+   "texte": "Private day trip with a driver from Koh Lanta to Krabi. Choose your stops and we reply with the price.",
+   "source": "Private day trip with a driver from Koh Lanta to Krabi. Choose your stops: Emerald Pool, Tiger Cave Temple, hot springs. From 3,500 THB per vehicle."
+  },
+  "tours/4-islands#seo.metaDescription": {
+   "texte": "This rewrite is stale.",
+   "source": "An older text. From 900 THB."
+  }
+ }
+}
