@@ -14,53 +14,13 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { BANNED_TEXT } from "./mots-bannis.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = path.join(ROOT, "_site");
 const PRODUCTS = path.join(ROOT, "src", "_data", "products");
 const PRODUCTION = process.env.CONTEXT === "production";
 
-// Mots et tournures bannis (03-audit-contenu §6.6), plus « Book now » (00-BRIEF §3).
-const BANNED_TEXT = [
-  // Sauf « Discover Basic Diver », nom exact du programme d'initiation SSI (brochure de plongée, client 08.11.2026).
-  ["discover", /\bdiscover(?! basic diver)\w*/i],
-  ["explore", /\bexplor(?:e|es|ed|ing|ation)\b/i],
-  ["unforgettable", /\bunforgettable\b/i],
-  ["breathtaking", /\bbreathtaking\b/i],
-  ["stunning", /\bstunning\b/i],
-  ["paradise", /\bparadise\b/i],
-  ["hidden gem", /\bhidden gems?\b/i],
-  ["nestled", /\bnestled\b/i],
-  ["crystal-clear", /\bcrystal[- ]clear\b/i],
-  ["vibrant", /\bvibrant\b/i],
-  ["immerse", /\bimmers(?:e|es|ed|ing|ive|ion)\b/i],
-  ["embark", /\bembark\w*/i],
-  ["curated", /\bcurated\b/i],
-  ["seamless", /\bseamless\w*/i],
-  ["hassle-free", /\bhassle[- ]free\b/i],
-  ["stress-free", /\bstress[- ]free\b/i],
-  ["world-class", /\bworld[- ]class\b/i],
-  ["memories", /\bmemories\b/i],
-  ["dream", /\bdream\w*/i],
-  ["Whether you're…", /\bwhether you(?:'|’)re\b/i],
-  ["Look no further", /\blook no further\b/i],
-  ["Ready to…?", /\bready to [^?.!<]{1,60}\?/i],
-  ["Planning a…?", /\bplanning a [^?.!<]{1,60}\?/i],
-  ["Something else in mind?", /\bsomething else in mind\b/i],
-  ["a bit of everything", /\ba bit of everything\b/i],
-  ["time to do nothing", /\btime to do nothing\b/i],
-  ["the way the island does it", /\bthe way the island does it\b/i],
-  ["Nobody…", /\bnobody\b/i],
-  ["Learn more", /\blearn more\b/i],
-  ["Questions we get about this trip", /\bquestions we get about this trip\b/i],
-  ["Minivan Taxi", /\bminivan taxi\b/i],
-  ["1h30", /\b\d{1,2}h\d{2}\b/],
-  ["in Koh Lanta", /\bin Koh Lanta\b/i],
-  ["Book now", /\bbook now\b/i],
-  ["flèche décorative →", /→/],
-  ["ornement ——", /——/],
-  ["refonte (mot de chantier)", /\brefonte\b/i]
-];
 // « no hidden fees » toléré une fois par page.
 const HIDDEN_FEES = /\bno hidden fees\b/gi;
 

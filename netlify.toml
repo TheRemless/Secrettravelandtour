@@ -38,6 +38,14 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Liste des lignes de prix, lue par l'écran « Prix du site » de Gestion (10.12.2026). Jamais gardée en cache.
+[[headers]]
+  for = "/prix-site.json"
+  [headers.values]
+    Access-Control-Allow-Origin = "https://gestion.zwaldtravelplanner.com"
+    Cache-Control = "no-cache"
+    X-Robots-Tag = "noindex"
+
 # Fichiers pour les assistants IA (llmstxt.org) : texte UTF-8 (tirets des horaires, « & »), relus au plus après une heure.
 [[headers]]
   for = "/llms.txt"

@@ -92,8 +92,8 @@ function shortFile() {
   actList.forEach((p) => L.push(link(p.name, p.url, shortLine(p))));
   L.push("", "## Transfers and taxi", "");
   L.push(link(`${vip.name}, private minivan transfers`, "/taxi/", `Private minivans for your group only, between airports, piers, national parks and towns across Southern Thailand. Price per vehicle. ${payTransfers}`));
-  routes.forEach((r) => L.push(link(r.name, r.url, `Private minivan for your group, ${r.drive}, ${lc(r.price.label)} per vehicle.`)));
-  L.push(link(dayTrip.name, dayTrip.url, `${dayTrip.lead} ${dayTrip.price.label} per vehicle.`));
+  routes.forEach((r) => L.push(link(r.name, r.url, `Private minivan for your group, ${r.drive}${r.price ? `, ${lc(r.price.label)} per vehicle` : ""}.`)));
+  L.push(link(dayTrip.name, dayTrip.url, `${dayTrip.lead}${dayTrip.price ? ` ${dayTrip.price.label} per vehicle.` : ""}`));
   L.push(link("Songthaew taxis on Koh Lanta", "/taxi/songthaew/", `On Koh Lanta the taxis are songthaews. ${songthaew.sections[0].p[0]} Booked for your group only. Price on WhatsApp.`));
   L.push(link("Shared minivan and all transfer options", "/transfers/", `${fact(shared, "Shared minivan")}. ${fact(shared, "Shared transfers")}.`));
   L.push(link("Speedboat timetable", speedboat.url, `From ${fact(speedboat, "Departure pier")} to ${fact(speedboat, "Destinations")}. ${dot(fact(speedboat, "Hotel pickup").replace(/^Included on Koh Lanta/, "Hotel pickup included on Koh Lanta"))} Fare on WhatsApp.`));
@@ -149,8 +149,8 @@ function fullFile() {
   L.push("# Transfers and taxi", "");
   L.push(`Private minivan transfers are run by ${vip.name}, the transfer partner of ${brand.name}, for your group only. ${payTransfers} Prices are per vehicle, for 1 or 2 people; the team confirms the price for your group on WhatsApp.`, "");
   L.push("## Private minivan routes", "");
-  routes.forEach((r) => L.push(`- ${r.name}: ${r.drive}, ${lc(r.price.label)} per vehicle. ${abs(r.url)}`));
-  L.push(`- ${dayTrip.name}: ${lc(dayTrip.price.label)} per vehicle. ${dayTrip.lead} ${abs(dayTrip.url)}`);
+  routes.forEach((r) => L.push(`- ${r.name}: ${r.drive}${r.price ? `, ${lc(r.price.label)} per vehicle` : ""}. ${abs(r.url)}`));
+  L.push(`- ${dayTrip.name}: ${dayTrip.price ? `${lc(dayTrip.price.label)} per vehicle. ` : ""}${dayTrip.lead} ${abs(dayTrip.url)}`);
   L.push(`- Other places: ${taxiPages.further} ${abs("/taxi/")}`, "");
   L.push("## Questions about private transfers", "");
   taxi.faq.filter((f) => !/hidden fees/.test(f.a) || f.q === "How do I pay?").forEach((f) => L.push(`- Q: ${f.q}`, `  A: ${f.a.replace(" and no hidden fees", "")}`));
@@ -174,4 +174,4 @@ function fullFile() {
   return L.join("\n");
 }
 
-module.exports = () => ({ short: shortFile(), full: fullFile(), updated: todayIso, products: boatList.concat(actList, [speedboat, shared]).map((p) => ({ slug: p.slug, name: p.name, url: p.url })), routes: routes.map((r) => ({ name: r.name, url: r.url, thb: r.price.thb })).concat([{ name: dayTrip.name, url: dayTrip.url, thb: dayTrip.price.thb }]) });
+module.exports = () => ({ short: shortFile(), full: fullFile(), updated: todayIso, products: boatList.concat(actList, [speedboat, shared]).map((p) => ({ slug: p.slug, name: p.name, url: p.url })), routes: routes.map((r) => ({ name: r.name, url: r.url, thb: r.price && r.price.thb })).concat([{ name: dayTrip.name, url: dayTrip.url, thb: dayTrip.price && dayTrip.price.thb }]) });

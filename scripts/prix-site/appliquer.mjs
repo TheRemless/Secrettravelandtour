@@ -1,0 +1,46 @@
+// Assemble : les fiches telles que le site doit les montrer, et le contenu de /prix-site.json.
+import { pagesDe } from "./lignes.mjs";
+import { etats } from "./montants.mjs";
+import { ecrireMontants } from "./fiches.mjs";
+import { phrasesDe, resoudre, ecrirePhrases, elaguer } from "./phrases.mjs";
+
+export function appliquer({ originaux, publication = null, keys = {}, regles = {}, journal = () => {}, maintenant = new Date() }) {
+  const fichiers = structuredClone(originaux);
+  const map = etats(originaux, publication, journal);
+  const phrases = resoudre(phrasesDe(originaux, regles), publication, map, originaux, journal);
+  const aElaguer = ecrirePhrases(fichiers, phrases);
+  const { appels, vides } = ecrireMontants(fichiers, originaux, map, journal);
+  for (const j of Object.values(fichiers)) elaguer(j, aElaguer);
+
+  // La phrase d'une option retirée n'est plus montrée.
+  const retiree = (p) => {
+    if (p.chemin[0] !== "options") return false;
+    const ids = vides.get(p.page);
+    return Boolean(ids && ids.has(originaux[p.fiche].options[Number(p.chemin[1])].id));
+  };
+
+  const pages = pagesDe(originaux).map((page) => ({
+    id: page.id,
+    marque: page.marque === "taxi" ? "taxi" : "secret",
+    nom: page.nom,
+    url: page.url,
+    appel: appels.get(page.id) || null,
+    lignes: page.lignes.map((l) => {
+      const e = map.get(l.cle);
+      const k = keys[l.cle];
+      return {
+        cle: l.cle, option: l.option, ligne: l.ligne,
+        montant: e.montant, montant_fichier: l.montant_fichier,
+        about: e.montant === null ? false : e.about,
+        mode: e.mode, prestation: (k && k.prestation) || null
+      };
+    }),
+    phrases: phrases.filter((p) => p.page === page.id && p.cles.length)
+      .map((p) => ({ id: p.id, ou: p.ou, texte: p.texte, texte_publie: retiree(p) ? "" : p.texte_publie, cles: p.cles }))
+  }));
+
+  return {
+    fichiers,
+    site: { version: 1, construit_le: maintenant.toISOString().replace(/\.\d+Z$/, "Z"), publication: (publication && publication.publication) || null, pages }
+  };
+}
