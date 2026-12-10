@@ -376,8 +376,8 @@ const atvPass = row(opt(atv, "track-30-min"), /^Child passenger/);
 // Radeau au lever du soleil (grille du 27.11.2026) : un prix par radeau selon la taille du groupe ; dès 3 ans, chaque enfant compte comme une personne, les moins de 3 ans sont gratuits.
 const raftTiers = (opt(sunrise, "raft-sunrise").prices || []).filter((r) => r.group && typeof r.amount === "number");
 const raftLow = raftTiers[0], raftTop = raftTiers[raftTiers.length - 1];
-const raftFor = (r) => thb(r.amount) + " for " + r.group.min + " to " + r.group.max + " people";
-const raftPrice = !raftLow ? "On request" : raftFor(raftLow) + (raftTop === raftLow ? "" : ", up to " + raftFor(raftTop));
+const raftFor = (r) => thb(r.amount) + " for " + r.group.min + " to " + r.group.max;
+const raftPrice = !raftLow ? "On request" : raftFor(raftLow) + " people" + (raftTop === raftLow ? "" : ", up to " + raftFor(raftTop));
 const kids = [
   kidRow(four, "join-in-longtail", "Full day, lunch on the beach"),
   kidRow(mangroves, "longtail-half-day", "Half day"),
