@@ -44,6 +44,9 @@
   "atv|1 hour to Lung Sod Beach|Adult passenger": {
    "mode": "demande"
   },
+  "atv|2 hours, beach and bridge|Child passenger": {
+   "mode": "masque"
+  },
   "atv|30 minutes on a closed track|Adult rider": {
    "mode": "demande"
   },

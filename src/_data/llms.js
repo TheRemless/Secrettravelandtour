@@ -117,7 +117,7 @@ function productBlock(p) {
   if (opts.length) {
     L.push("", "Options and prices:");
     opts.forEach((o) => {
-      L.push(`- ${o.title}: ` + o.rows.map((r) => `${r.label}: ${r.price}${r.unit ? " " + r.unit : ""}`).join("; ") + ".");
+      L.push(`- ${o.title}: ` + o.rows.filter((r) => r.price !== "–").map((r) => `${r.label}: ${r.price}${r.unit ? " " + r.unit : ""}`).join("; ") + ".");
       if (o.note) L.push(`  ${dot(o.note)}`);
     });
   } else if (p.priceOnRequest) L.push("", "Price: on WhatsApp.");

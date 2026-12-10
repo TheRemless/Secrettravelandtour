@@ -209,6 +209,29 @@ test("formulaire et calculateur : « On request » et lignes retirées ne donnen
   assert.ok(!/THB|NaN|undefined/.test(m2), m2);
 });
 
+test("compteurs : les options gardent les mêmes lignes dans le même ordre, jamais un total faux", async () => {
+  const M = await modules();
+  const publier = (lignes) => M.appliquer({ originaux: M.chargerFichiers(DATA), publication: { version: 1, publication: "x", lignes, phrases: {} }, regles }).fichiers["activities/atv"];
+  const masque = { mode: "masque" };
+  const brut = lireJson(path.join(DATA, "products", "activities", "atv.json"));
+  const rangs = (j) => j.options.map((o) => o.counts.rows.join("|"));
+  // Retirée d'une seule option : la case dit « – », l'option ne totalise plus, la grille reste alignée.
+  let atv = publier({ "atv|1 hour to Lung Sod Beach|Adult passenger": masque });
+  assert.deepEqual(rangs(atv), rangs(brut));
+  const foret = option(atv, "1 hour to Lung Sod Beach");
+  assert.deepEqual([foret.prices[1].label, foret.prices[1].text, foret.prices[1].amount, foret.sansTotal], ["Adult passenger", "–", undefined, true]);
+  assert.ok(vp.pickOf(atv, site).matrix, "toujours une grille");
+  assert.equal(vp.pickOf(atv, site).matrix.unit, "per person");
+  // Retirée de toutes les options : la ligne disparaît partout, les totaux continuent.
+  atv = publier(Object.fromEntries(brut.options.map((o) => [`atv|${o.label}|Adult passenger`, masque])));
+  assert.deepEqual([...new Set(rangs(atv))], ["Adult rider|Child rider|Child passenger"]);
+  assert.ok(atv.options.every((o) => !o.sansTotal && o.prices.length === 3));
+  assert.equal(PRICE.quote(vp.bookingOf(atv, site).options[0], { counts: { "Adult rider": 2 } }).total, 2400);
+  // Première ligne de la première option sur demande : l'unité de la grille reste.
+  atv = publier({ "atv|30 minutes on a closed track|Adult rider": { mode: "demande" } });
+  assert.equal(vp.pickOf(atv, site).matrix.unit, "per person");
+});
+
 test("lecture : fonction absente → fichiers ; toute autre panne → erreur après trois essais", async () => {
   const M = await modules();
   const ok = { version: 1, publication: null, lignes: {}, phrases: {} };

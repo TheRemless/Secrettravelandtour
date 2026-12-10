@@ -5,6 +5,8 @@
 //   agesFermes   : âges maximum des tarifs enfant retirés ou sur demande, pour qu'un enfant ne paie pas le tarif adulte ;
 //   sansTotal    : un compteur (pilote, kart) est sur demande, la page n'additionne plus et le total est confirmé sur WhatsApp ;
 //   lignesRetirees : l'unité du prix de l'option dit la ligne exacte.
+// Compteurs (ATV, karts) : la page calcule avec les mêmes lignes, dans le même ordre, pour toutes les options. Une ligne
+// retirée de toutes disparaît ; retirée d'une seule, sa case dit « – » et l'option n'additionne plus.
 import { ligneAdulte, appelDeFiche, appelDeTrajet, objetDe, pagesDe } from "./lignes.mjs";
 import { change } from "./montants.mjs";
 
@@ -23,7 +25,14 @@ export function uniteDe(produit, option, row) {
   return `${base}, ${lc(programme ? programme[1] : option.label.replace(/^Private (raft|longtail|speedboat), /, ""))}`;
 }
 
-function option(o, slug, map) {
+// Libellés de compteur encore vendus dans une autre option (hors options entièrement retirées).
+function gardesAilleurs(j, map) {
+  const cle = (o, r) => `${j.slug}|${o.label}|${r.label}`;
+  const restantes = (j.options || []).filter((o) => o.counts && !(o.prices || []).every((r) => !map.get(cle(o, r)) || map.get(cle(o, r)).mode === "masque"));
+  return new Set(restantes.flatMap((o) => (o.prices || []).filter((r) => map.get(cle(o, r)) && map.get(cle(o, r)).mode !== "masque").map((r) => r.label)));
+}
+
+function option(o, slug, map, ailleurs) {
   const vendues = [], fermes = [], retirees = new Set(), demandees = new Set();
   let touchee = false, lignes = 0;
   const rows = [];
@@ -32,6 +41,13 @@ function option(o, slug, map) {
     const e = map.get(cle);
     if (!e) { rows.push(r); continue; }
     lignes++;
+    if (e.mode === "masque" && o.counts && ailleurs.has(r.label)) {
+      touchee = true; o.sansTotal = true;
+      delete r.amount;
+      r.text = "–";
+      rows.push(r);
+      continue;
+    }
     if (e.mode === "masque") {
       retirees.add(r.label); touchee = true;
       if (r.ages && typeof r.ages.max === "number") fermes.push(r.ages.max);
@@ -95,7 +111,8 @@ const optionOuverte = (j) => {
 function produit(j, original, map, journal) {
   const appel = appelDeFiche(original);
   const vides = new Set();
-  for (const o of j.options || []) if (option(o, j.slug, map).sansLigne) vides.add(o.id);
+  const ailleurs = gardesAilleurs(original, map);
+  for (const o of j.options || []) if (option(o, j.slug, map, ailleurs).sansLigne) vides.add(o.id);
   if (vides.size) {
     const restent = (j.options || []).filter((o) => o.kind !== "extra" && !vides.has(o.id));
     // La dernière option réservable ne disparaît pas : la fiche garde sa demande, « Price on WhatsApp ».

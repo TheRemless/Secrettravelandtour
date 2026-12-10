@@ -138,7 +138,7 @@ function firstUnit(row) {
 
 function options(product) {
   // Ligne adulte retirée depuis Gestion : le tarif enfant ou le supplément qui reste ne s'affiche pas comme prix de l'option.
-  const sansTete = (o) => Boolean(o.lignesRetirees && o.prices && o.prices[0] && /^(child|each)\b/i.test(o.prices[0].label));
+  const sansTete = (o) => Boolean(o.prices && o.prices[0] && (o.prices[0].text === "–" || (o.lignesRetirees && /^(child|each)\b/i.test(o.prices[0].label))));
   const list = (product.options || []).map((o) => ({
     id: o.id,
     title: o.label,

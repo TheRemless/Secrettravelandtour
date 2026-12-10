@@ -111,7 +111,7 @@
           <tbody>
             {%- for rl in pk.matrix.rows %}{% set ri = loop.index0 %}
             {%- set rp = rl.split(", ") %}
-            <tr><th scope="row">{{ rp[0] }}{% if rp[1] %}<small>{{ rp[1] }}</small>{% endif %}</th>{% for o in pk.options %}{% set r = o.rows[ri] %}<td data-col="{{ o.id }}"><b>{{ r.amount | replace(" THB", "") }}</b>{% if r.unit %} <small>{{ r.unit }}</small>{% endif %}</td>{% endfor %}</tr>
+            <tr><th scope="row">{{ rp[0] }}{% if rp[1] %}<small>{{ rp[1] }}</small>{% endif %}</th>{% for o in pk.options %}{% set r = o.rows[ri] %}<td data-col="{{ o.id }}"><b{% if r.raw == "On request" %} style="white-space: normal; font-size: .75em"{% endif %}>{{ r.amount | replace(" THB", "") }}</b>{% if r.unit %} <small>{{ r.unit }}</small>{% endif %}</td>{% endfor %}</tr>
             {%- endfor %}
           </tbody>
         </table>

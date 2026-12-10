@@ -297,7 +297,7 @@ function pickOf(p, site, opts = {}) {
     help: opts.help || "",
     // Batik : chaque option dit déjà ses heures dans son détail, la liste en tête les redirait.
     when: options.some((o) => o.what.length) ? [] : (WHEN[p.slug] || []).map((l) => ({ label: l, value: fact(p, l) })).filter((f) => f.value),
-    matrix: matrix ? { rows: list[0].prices.map((r) => r.label), unit: list[0].prices[0].unit || "" } : null,
+    matrix: matrix ? { rows: list[0].prices.map((r) => r.label), unit: (list.flatMap((o) => o.prices).find((r) => r.unit) || {}).unit || "" } : null,
     groups, options, sel, single: list.length === 1,
     common, thai, feesCash: optFees.common.some((f) => f.cash),
     extra: extra.map((o) => ({ id: o.id, label: o.label, note: publicText(o.note || ""), rows: (o.prices || []).map(priceRow) })),
