@@ -66,8 +66,29 @@ export function phrasesDe(fichiers, regles = {}) {
   return out;
 }
 
-export function refusDeReecriture(texte) {
-  if (typeof texte !== "string" || !texte.trim()) return "texte vide";
+// Une réécriture est contrôlée et écrite avec des espaces simples : le contrôle du site (check-dist) les réduit aussi.
+export const lisser = (texte) => (typeof texte === "string" ? texte.replace(/\s+/g, " ").trim() : "");
+
+// Tous les montants en bahts d'un texte : « 1,400 THB », « 1400 baht », « ฿1,400 », « THB 1,400 », « 1,400 or 1,600 THB ».
+const NB = "\\d+(?:[,. ]\\d{3})*";
+const SOMMES = () => new RegExp(`(?:${NB}(?:\\s*(?:to|or|and|-|–|/)\\s*))*${NB}\\s*(?:THB|bahts?|฿)(?![a-z])|(?:THB|฿)\\s*${NB}`, "gi");
+export const montantsCites = (texte) => [...lisser(texte).matchAll(SOMMES())].flatMap((m) => [...m[0].matchAll(new RegExp(NB, "g"))].map((n) => Number(n[0].replace(/[,. ]/g, ""))));
+
+// Ce qu'une réécriture a le droit de citer : les montants publiés des lignes de la phrase, les totaux recalculés avec
+// eux, et les montants du texte d'origine qui ne sont pas des lignes (frais payés sur place).
+function montantsPermis(p, map) {
+  const permis = new Set();
+  for (const cle of p.cles) if (map.get(cle).montant !== null) permis.add(map.get(cle).montant);
+  for (const o of p.montants) {
+    if (!o.termes) permis.add(o.valeur);
+    else if (o.termes.every(([cle]) => map.get(cle).montant !== null)) permis.add(o.termes.reduce((t, [cle, n]) => t + map.get(cle).montant * n, 0));
+  }
+  return permis;
+}
+
+export function refusDeReecriture(brut) {
+  const texte = lisser(brut);
+  if (!texte) return "texte vide";
   if (texte.length > 1000) return "plus de 1000 caractères";
   if (/[<>]/.test(texte)) return "contient < ou >";
   if (/TODO\(client\)|\[À (CONFIRMER|VÉRIFIER)/.test(texte)) return "texte provisoire";
@@ -113,8 +134,13 @@ export function resoudre(phrases, publication, map, originaux, journal = () => {
     for (const o of p.montants) if (o.perimee) journal(`${p.id} : règle de prix-phrases.json périmée pour ${o.brut}, à corriger`);
     const r = p.cles.length && Object.prototype.hasOwnProperty.call(reecritures, p.id) ? reecritures[p.id] : null;
     if (r) {
-      const refus = r.source !== p.texte ? "le texte du fichier a changé depuis la réécriture" : refusDeReecriture(r.texte);
-      if (!refus) return { ...p, texte_publie: r.texte.trim(), reecrite: true };
+      let refus = r.source !== p.texte ? "le texte du fichier a changé depuis la réécriture" : refusDeReecriture(r.texte);
+      if (!refus) {
+        const permis = montantsPermis(p, map);
+        const faux = montantsCites(r.texte).filter((n) => !permis.has(n));
+        if (faux.length) refus = `elle cite un montant qui n'est plus publié (${faux.map(format).join(", ")} THB)`;
+      }
+      if (!refus) return { ...p, texte_publie: lisser(r.texte), reecrite: true };
       journal(`réécriture ignorée, ${p.id} : ${refus}`);
     }
     return { ...p, texte_publie: automatique(p.texte, p.montants, map, lignes) };
