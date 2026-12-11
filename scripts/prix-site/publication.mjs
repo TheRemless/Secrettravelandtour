@@ -50,6 +50,28 @@ export async function lire({ url = URL_DEFAUT, cle = CLE_PUBLIQUE_DEFAUT, fetchF
   throw derniere;
 }
 
+// Ce que le site en ligne dit de lui : son prix-site.json. Absent (404) : aucune publication n'est en ligne.
+export const EN_LIGNE = JSON.parse(fs.readFileSync(new URL("../../src/_data/site.json", import.meta.url), "utf8")).url.replace(/\/$/, "") + "/prix-site.json";
+
+export async function publicationEnLigne({ fetchFn = fetch, delai = 10_000, essais = 3, pause = 3000, journal = () => {} } = {}) {
+  let derniere;
+  for (let i = 1; i <= essais; i++) {
+    try {
+      const rep = await fetchFn(EN_LIGNE, { headers: { Accept: "application/json", "Cache-Control": "no-cache" }, signal: AbortSignal.timeout(delai) });
+      if (rep.status === 404) return null;
+      if (!rep.ok) throw new Error(`HTTP ${rep.status}`);
+      const j = await rep.json();
+      if (!objet(j) || !("publication" in j)) throw new Error("prix-site.json en ligne illisible");
+      return j.publication || null;
+    } catch (e) {
+      derniere = e;
+      journal(`site en ligne, essai ${i} sur ${essais} : ${e.message}`);
+      if (i < essais) await attendre(pause);
+    }
+  }
+  throw derniere;
+}
+
 // Qui lit quoi. STT_PRIX_GESTION=0 : les fichiers. STT_PRIX_FICHIER (hors Netlify) : une publication simulée.
 // Netlify en production, ou STT_PRIX_GESTION=1 : la base. Ailleurs (poste, aperçu, CI) : aucun appel.
 export async function obtenir({ env = process.env, journal = () => {}, ...reste } = {}) {
@@ -61,6 +83,11 @@ export async function obtenir({ env = process.env, journal = () => {}, ...reste 
   const production = env.NETLIFY === "true" && env.CONTEXT === "production";
   if (!production && env.STT_PRIX_GESTION !== "1") { journal("pas d'appel hors production : prix des fichiers (STT_PRIX_GESTION=1 pour lire)."); return null; }
   const p = await lire({ url: env.GESTION_SUPABASE_URL || URL_DEFAUT, cle: env.GESTION_SUPABASE_ANON_KEY || CLE_PUBLIQUE_DEFAUT, journal, ...reste });
-  if (!p) journal("la fonction prix_site_publies n'existe pas encore : prix des fichiers.");
+  if (!p) {
+    // La fonction a disparu après une publication : reconstruire avec les fichiers ferait revenir les anciens prix.
+    const enLigne = production ? await publicationEnLigne({ journal, ...reste }) : null;
+    if (enLigne) throw new Error(`la fonction prix_site_publies est introuvable alors que le site en ligne porte la publication ${enLigne}`);
+    journal("la fonction prix_site_publies n'existe pas encore : prix des fichiers.");
+  }
   return p;
 }

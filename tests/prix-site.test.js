@@ -270,7 +270,7 @@ test("lecture : fonction absente → fichiers ; toute autre panne → erreur apr
 test("appel seulement en production Netlify ou sur demande ; STT_PRIX_GESTION=0 force les fichiers", async () => {
   const M = await modules();
   let n = 0;
-  const fetchFn = async () => { n++; return { ok: false, status: 404, json: async () => ({ code: "PGRST202" }) }; };
+  const fetchFn = async (url) => { if (String(url).includes("prix_site_publies")) n++; return { ok: false, status: 404, json: async () => ({ code: "PGRST202" }) }; };
   for (const [env, appels] of [
     [{}, 0], [{ CI: "true" }, 0], [{ NETLIFY: "true", CONTEXT: "deploy-preview" }, 0], [{ CONTEXT: "production" }, 0],
     [{ NETLIFY: "true", CONTEXT: "production" }, 1], [{ STT_PRIX_GESTION: "1" }, 1], [{ NETLIFY: "true", CONTEXT: "production", STT_PRIX_GESTION: "0" }, 0]
