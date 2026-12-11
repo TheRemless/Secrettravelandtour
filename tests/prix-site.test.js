@@ -149,9 +149,9 @@ test("phrases : montant remplacé, total recalculé, phrase d'un montant disparu
   assert.match(longtail.seo.metaDescription, /7,500 THB for 1 to 4\.$/);
   assert.match(fichiers["tours/sunset-dinner-raft"].faq[0].a, /4,150 THB with it and 3,500 THB without/);
   // Sans réécriture, la phrase qui citait un montant disparu est retirée, jamais l'ancien montant.
-  assert.equal(fichiers["tours/fishing-trip"].faq[0].a, "The raft and the times are the same.");
+  assert.ok(!fichiers["tours/fishing-trip"].faq.some((f) => /raft and the times/.test(f.a)));
   assert.deepEqual(fichiers.krabiDayTrip.sections[1].p, ["Tell us the stops you want and we reply with the price."]);
-  assert.equal(fichiers.krabiDayTrip.faq[0].a, "The number of stops and the hours of the trip.");
+  assert.deepEqual(fichiers.krabiDayTrip.faq.map((f) => f.q), ["Which stops can I choose?"]);
   assert.equal(fichiers.krabiDayTrip.metaDescription, "Private day trip with a driver from Koh Lanta to Krabi. Choose your stops and we reply with the price.");
   assert.equal(phrase(s, "activities/kayak#seo.metaDescription").texte_publie, fichiers["activities/kayak"].seo.metaDescription);
   assert.match(phrase(s, "activities/kayak#seo.metaDescription").texte, /From 1,000 THB\.$/, "texte = celui des fichiers");

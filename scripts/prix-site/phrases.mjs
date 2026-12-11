@@ -97,17 +97,22 @@ export function refusDeReecriture(brut) {
   return banni ? `mot refusé par le contrôle du site (${banni[0]})` : "";
 }
 
-// Texte automatique : montants remplacés quand leur ligne change ; la phrase qui cite un montant disparu est retirée.
+// Texte automatique : montants remplacés quand leur ligne change. Une phrase est retirée quand un de ses montants a
+// disparu, ou quand deux montants différents deviennent égaux ou changent d'ordre (« 1,400 au lieu de 1,400 »).
 function automatique(texte, montants, map, lignes) {
   const segments = [];
   let debut = 0;
   for (const m of texte.matchAll(/(?<=[.!?])\s+/g)) { segments.push([debut, m.index + m[0].length]); debut = m.index + m[0].length; }
   segments.push([debut, texte.length]);
-  let modifie = false;
+  let modifie = false, retire = false;
   const out = [];
+  const nouveauDe = (o) => o.termes.reduce((t, [cle, n]) => t + map.get(cle).montant * n, 0);
   for (const [a, b] of segments) {
     let s = texte.slice(a, b), disparu = false, decalage = 0;
-    for (const o of montants.filter((x) => x.index >= a && x.index < b && x.termes)) {
+    const ici = montants.filter((x) => x.index >= a && x.index < b && x.termes);
+    const vendus = ici.filter((o) => o.termes.every(([cle]) => map.get(cle).montant !== null));
+    if (vendus.some((x) => vendus.some((y) => x.valeur !== y.valeur && Math.sign(nouveauDe(x) - nouveauDe(y)) !== Math.sign(x.valeur - y.valeur)))) disparu = true;
+    for (const o of disparu ? [] : ici) {
       const etat = o.termes.map(([cle, n]) => [map.get(cle), n]);
       if (etat.some(([e]) => e.montant === null)) { disparu = true; break; }
       if (!o.termes.some(([cle]) => change(map.get(cle), lignes.get(cle)))) continue;
@@ -118,10 +123,21 @@ function automatique(texte, montants, map, lignes) {
       decalage += ecrit.length - o.brut.length;
       modifie = true;
     }
-    if (disparu) { modifie = true; continue; }
+    if (disparu) { modifie = retire = true; continue; }
     out.push(s);
   }
-  return modifie ? out.join("").trim() : texte;
+  return { texte: modifie ? out.join("").trim() : texte, retire };
+}
+
+// Un texte amputé ne se lit pas toujours seul : la question entière quitte la FAQ ; une description Google devenue trop
+// courte est remplacée par le chapeau de la page.
+function sansPhrase(p, { texte, retire }, originaux) {
+  if (!retire) return texte;
+  if (p.ou === "faq") return "";
+  if (p.ou !== "meta" || texte.length >= 70) return texte;
+  const page = pagesDe(originaux).find((x) => x.id === p.page);
+  const chapeau = page && objetDe(originaux, page).lead;
+  return chapeau && !MONTANT().test(chapeau) ? chapeau : texte;
 }
 
 // Rend les phrases avec `texte_publie` (ce que le site montre).
@@ -143,7 +159,7 @@ export function resoudre(phrases, publication, map, originaux, journal = () => {
       if (!refus) return { ...p, texte_publie: lisser(r.texte), reecrite: true };
       journal(`réécriture ignorée, ${p.id} : ${refus}`);
     }
-    return { ...p, texte_publie: automatique(p.texte, p.montants, map, lignes) };
+    return { ...p, texte_publie: sansPhrase(p, automatique(p.texte, p.montants, map, lignes), originaux) };
   });
 }
 
