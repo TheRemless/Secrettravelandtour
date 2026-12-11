@@ -31,7 +31,7 @@ export function appliquer({ originaux, publication = null, keys = {}, regles = {
       return {
         cle: l.cle, option: l.option, ligne: l.ligne,
         montant: e.montant, montant_fichier: l.montant_fichier,
-        about: e.montant === null ? false : e.about,
+        about: e.montant === null ? false : e.about, about_fichier: l.about_fichier,
         mode: e.mode, prestation: (k && k.prestation) || null
       };
     }),

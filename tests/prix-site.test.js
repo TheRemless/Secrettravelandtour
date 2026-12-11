@@ -66,7 +66,7 @@ test("prix-site.json : forme du contrat, prestation de gestion-keys, aucun libel
     assert.ok(["secret", "taxi"].includes(p.marque));
     assert.ok(p.appel === null || p.lignes.some((l) => l.cle === p.appel), p.id);
     for (const l of p.lignes) {
-      assert.deepEqual(Object.keys(l), ["cle", "option", "ligne", "montant", "montant_fichier", "about", "mode", "prestation"]);
+      assert.deepEqual(Object.keys(l), ["cle", "option", "ligne", "montant", "montant_fichier", "about", "about_fichier", "mode", "prestation"]);
       assert.equal(l.prestation, (keys[l.cle] && keys[l.cle].prestation) || null);
     }
     for (const f of p.phrases) {

@@ -118,7 +118,7 @@ function produit(j, original, map, journal) {
     const restent = (j.options || []).filter((o) => o.kind !== "extra" && !vides.has(o.id));
     // La dernière option réservable ne disparaît pas : la fiche garde sa demande, « Price on WhatsApp ».
     if (!restent.length) {
-      for (const o of j.options) if (o.kind !== "extra" && vides.has(o.id)) { vides.delete(o.id); o.prices = []; o.priceOnRequest = true; delete o.counts; delete o.choices; delete o.extras; }
+      for (const o of j.options) if (o.kind !== "extra" && vides.has(o.id)) { vides.delete(o.id); o.prices = []; o.priceOnRequest = true; o.videe = true; delete o.counts; delete o.extras; }
       journal(`${j.slug} : toutes les lignes sont retirées, la fiche passe en « Price on WhatsApp »`);
     }
     if (vides.size) retirerOptions(j, vides);

@@ -146,6 +146,8 @@ function options(product) {
     rows: (o.prices || []).filter((r) => r.text !== "–").map((r) => ({ label: r.label, price: priceText(r), unit: r.unit || "", ...(typeof r.amount === "number" ? { amount: r.amount } : {}) })),
     from: o.prices && o.prices.length && !sansTete(o) ? priceText(o.prices[0]) : "",
     pier: o.pier || "",
+    // Toutes ses lignes sont retirées depuis Gestion (llms.js).
+    ...(o.videe ? { videe: true } : {}),
     stub: o.stub || "",
     unit: sansTete(o) ? "" : firstUnit(o.prices && o.prices[0]),
     fees: feesText(o.notIncludedFees)
