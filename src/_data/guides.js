@@ -247,6 +247,14 @@ const byBoat = (parts) => parts.filter(([v]) => v).map(([v, boat]) => `${v} by $
 const fourChildAges = fourL.ages || fourS.ages;
 const fourChild = byBoat([[fourL.price, "longtail"], [fourS.price, "speedboat"]]);
 const childCell = (t) => (t.price ? `${t.price}, ages ${t.ages}` : "On request");
+// Sortie partagée retirée depuis Gestion : sa colonne quitte le tableau (cols[i] va avec la colonne i + 1).
+const colonnes = (cols, lignes) => lignes.map((r) => r.filter((_, i) => i === 0 || cols[i - 1].offert));
+const joinIn = [
+  Boolean(opt(four, "join-in-longtail").id || opt(four, "join-in-speedboat").id),
+  Boolean(opt(rok, "join-in-speedboat").id),
+  Boolean(opt(phi, "join-in-speedboat").id)
+].map((offert) => ({ offert }));
+const nJoinIn = joinIn.filter((c) => c.offert).length;
 const g2 = {
   slug: "4-islands-koh-rok-or-koh-phi-phi",
   title: "Which island trip from Koh Lanta? 4 Islands, Koh Rok or Koh Phi Phi",
@@ -264,12 +272,12 @@ const g2 = {
   sections: [
     {
       id: "compare",
-      h: "The three trips side by side",
+      h: nJoinIn < 3 ? "The trips side by side" : "The three trips side by side",
       blocks: [
         { table: {
           caption: "Join-in island trips from Koh Lanta, prices per person",
-          head: ["", four.name, rok.name, phi.name],
-          rows: [
+          head: colonnes(joinIn, [["", four.name, rok.name, phi.name]])[0],
+          rows: colonnes(joinIn, [
             ["What you see", four.promise, rok.promise.replace(/, mid-October to mid-May$/, ""), phi.promise],
             ["Adult, join-in", byBoat([[fourL.adult, "longtail"], [fourS.adult, "speedboat"]]) || "On request", byBoat([[rokS.adult, "speedboat"]]) || "On request", byBoat([[phiS.adult, "speedboat"]]) || "On request"],
             ["Child", fourChild ? `${fourChild}${fourChildAges ? `, ages ${fourChildAges}` : ""}` : "On request", childCell(rokS), childCell(phiS)],
@@ -278,7 +286,7 @@ const g2 = {
             ["Season", "Ask us for your dates", fact(rok, "Season"), "Ask us for your dates"],
             ["Hotel pickup", fact(four, "Hotel pickup"), fact(rok, "Hotel pickup"), fact(phi, "Hotel pickup")],
             ["National park fee, cash", parkFee(four), parkFee(rok), parkFee(phi)]
-          ]
+          ])
         } },
         { p: "Each of the three also runs as a private longtail for your group only, priced per boat on the trip page." }
       ]
@@ -288,7 +296,7 @@ const g2 = {
       h: "Which one for you",
       blocks: [
         { dl: [
-          ["A first island day, or a smaller budget", `The 4 Islands by longtail${priced(fourL.adult) ? `, from ${fourL.adult}` : ""}. Children under 4 go free.`],
+          ...(opt(four, "join-in-longtail").id ? [["A first island day, or a smaller budget", `The 4 Islands by longtail${priced(fourL.adult) ? `, from ${fourL.adult}` : ""}. Children under 4 go free.`]] : []),
           ["Snorkelling first", `Koh Rok and Koh Haa, from ${lc(fact(rok, "Season"))}. The crossing takes ${lc(fact(rok, "Crossing"))}. Out of season, ask us which trip runs on your dates.`],
           ["Maya Bay and the famous views", `Koh Phi Phi, ${lc(fact(phi, "Crossing"))}. Maya Bay has its own rules set by the national park, and the stop depends on the day and the season.`]
         ] }
@@ -475,6 +483,9 @@ function words(g) {
   return parts.join(" ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
 }
 
+// Plus aucune sortie partagée : le tableau n'a plus rien à comparer.
+if (!nJoinIn) g2.sections = g2.sections.filter((x) => x.id !== "compare");
+
 const list = [g1, g2, g3, g4].map((g) => ({
   ...g,
   url: `/guides/${g.slug}/`,
@@ -505,6 +516,7 @@ const jsonLd = {
 };
 
 module.exports = {
+  testables: { colonnes },
   about,
   jsonLd,
   hub,
