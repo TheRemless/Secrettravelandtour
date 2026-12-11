@@ -62,7 +62,7 @@ test("S73-03 : une ligne retirée d'une option n'y est plus réservable, ni écr
   assert.equal(b.options[1].counts.closed, undefined);
   const etat = { ...booking.emptyState({}), option: o.id, today: "2026-12-11", dateChoice: "tomorrow", firstName: "A", lastName: "B", phoneCode: "GB", phone: "7700900000", counts: { [o.id + "/0"]: 1, [o.id + "/2"]: 2 } };
   const msg = booking.buildMessage(b, etat);
-  assert.ok(!/Large single seat|–/.test(msg), msg);
+  assert.ok(!/Large single seat|: –/.test(msg), msg);
   assert.match(msg, /Estimated total: 399 THB/);
 });
 

@@ -287,7 +287,7 @@ function pickOf(p, site, opts = {}) {
     slug: p.slug, name: p.name, sel, adultFrom: adultFrom || 12, mode: counts ? "counts" : "people",
     options: list.map((o) => ({
       id: o.id, label: o.label, kind: o.kind || "", prices: prixCalcul(o), ...(typeof o.groupFrom === "number" ? { groupFrom: o.groupFrom } : {}), priceOnRequest: surDemande(o), feesToConfirm: Boolean(o.feesToConfirm),
-      counts: o.counts ? o.counts.rows : null, cash: o.feesToConfirm ? null : cashOf(o.notIncludedFees), advice: adviceOf(o)
+      counts: o.counts ? o.counts.rows : null, ...(o.counts && o.counts.closed ? { closed: o.counts.closed } : {}), cash: o.feesToConfirm ? null : cashOf(o.notIncludedFees), advice: adviceOf(o)
     }))
   };
   const first = list.find((o) => o.id === sel);
@@ -304,6 +304,7 @@ function pickOf(p, site, opts = {}) {
     calc: {
       mode: json.mode, adultFrom: json.adultFrom, kidMax: json.adultFrom - 1,
       countRows: counts ? (first.counts || {}).rows || [] : [],
+      countClosed: counts ? (first.counts || {}).closed || [] : [],
       countLabel: counts ? (first.counts || {}).label || "" : "",
       total: q ? view.thb(q.total) : "", lines: q ? q.lines.map(([l, a]) => ({ label: l, amount: view.thb(a) })) : [],
       selLabel: first ? first.label : "", fallback: first ? optionFallback(p, site, first) : ""
@@ -343,7 +344,7 @@ function formOf(p, o) {
     }))
   }));
   if (choices.length) out.choices = choices;
-  if (raw.counts && raw.counts.rows && raw.counts.rows.length) out.counts = { label: raw.counts.label, rows: raw.counts.rows, prices: raw.counts.rows.map((l) => rowPrice(rowOf(l))) };
+  if (raw.counts && raw.counts.rows && raw.counts.rows.length) out.counts = { label: raw.counts.label, rows: raw.counts.rows, prices: raw.counts.rows.map((l) => rowPrice(rowOf(l))), ...(raw.counts.closed ? { closed: raw.counts.closed } : {}) };
   if (raw.extras && raw.extras.length) out.extras = raw.extras.map((l) => ({ label: l, price: rowPrice(rowOf(l)) }));
   return out;
 }

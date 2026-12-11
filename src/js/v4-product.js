@@ -197,10 +197,11 @@
     var labels = o.prices.map(function (r) { return r.label; });
     return st.addons.filter(function (a) { return labels.indexOf(a) > -1; });
   }
+  function ferme(o, i) { return (o.closed || []).indexOf(i) > -1; }
   function quoteOf(o) {
     if (o.counts) {
       var c = {};
-      o.counts.forEach(function (label, i) { c[label] = st.counts[i] || 0; });
+      o.counts.forEach(function (label, i) { c[label] = ferme(o, i) ? 0 : st.counts[i] || 0; });
       return PR.quote(o, { counts: c });
     }
     var picks = $$('[data-po="' + o.id + '"] [data-pick-row]', sec).map(function (x) { return x.getAttribute("data-pick-row"); });
@@ -221,7 +222,7 @@
   function unpricedText(u) { return u.length ? "Age " + u.map(function (a) { return a === 0 ? "under 1" : a; }).join(", ") + ": no price on the site for this option, we confirm it on WhatsApp." : ""; }
   function who() {
     var o = byId(st.option);
-    if (o && o.counts) return o.counts.map(function (l, i) { return st.counts[i] ? st.counts[i] + " × " + l.toLowerCase() : ""; }).filter(Boolean).join(", ");
+    if (o && o.counts) return o.counts.map(function (l, i) { return st.counts[i] && !ferme(o, i) ? st.counts[i] + " × " + l.toLowerCase() : ""; }).filter(Boolean).join(", ");
     return B.guestsLine(st.adults, kids());
   }
 
@@ -241,6 +242,9 @@
     if (o.counts) {
       o.counts.forEach(function (_, i) {
         var out = $('[data-out="n' + i + '"]', calc);
+        // Ligne retirée de cette option : son compteur est caché, la position reste.
+        var ligne = out && out.closest(".stp-row");
+        if (ligne) ligne.hidden = ferme(o, i);
         if (out) out.textContent = st.counts[i] || 0;
         var minus = $('[data-step="n"][data-i="' + i + '"][data-d="-1"]', calc);
         if (minus) minus.disabled = !st.counts[i];

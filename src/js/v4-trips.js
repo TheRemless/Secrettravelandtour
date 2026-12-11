@@ -158,6 +158,7 @@
     }).join("");
     if (o.counts) {
       html += '<fieldset class="f"><legend class="f-label">' + V.esc(o.counts.label) + "</legend>" + o.counts.rows.map(function (r, i) {
+        if ((o.counts.closed || []).indexOf(i) > -1) return "";
         var id = "tl-n-" + it.id + "-" + i;
         var v = Number((it.counts || {})[o.id + "/" + i]) || 0, lab = V.esc(r.toLowerCase());
         return '<div class="count"><label for="' + id + '">' + V.esc(r) + (o.counts.prices[i] ? "<small>" + V.esc(o.counts.prices[i]) + "</small>" : "") + '</label><div class="stepper">' +

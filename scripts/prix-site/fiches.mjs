@@ -5,8 +5,8 @@
 //   agesFermes   : âges maximum des tarifs enfant retirés ou sur demande, pour qu'un enfant ne paie pas le tarif adulte ;
 //   sansTotal    : un compteur (pilote, kart) est sur demande, la page n'additionne plus et le total est confirmé sur WhatsApp ;
 //   lignesRetirees : l'unité du prix de l'option dit la ligne exacte.
-// Compteurs (ATV, karts) : la page calcule avec les mêmes lignes, dans le même ordre, pour toutes les options. Une ligne
-// retirée de toutes disparaît ; retirée d'une seule, sa case dit « – » et l'option n'additionne plus.
+// Compteurs (ATV, karts) : les lignes et leur ordre restent ceux de la fiche. Une ligne retirée est « fermée » dans
+// counts.closed (compteur caché, ni compté ni écrit) ; si une autre option la vend encore, la grille dit « – ».
 import { ligneAdulte, appelDeFiche, appelDeTrajet, objetDe, pagesDe } from "./lignes.mjs";
 import { change } from "./montants.mjs";
 
@@ -42,8 +42,8 @@ function option(o, slug, map, ailleurs) {
     if (!e) { rows.push(r); continue; }
     lignes++;
     if (e.mode === "masque" && o.counts && ailleurs.has(r.label)) {
-      touchee = true; o.sansTotal = true;
-      delete r.amount;
+      touchee = true;
+      delete r.amount; delete r.unit;
       r.text = "–";
       rows.push(r);
       continue;
@@ -70,8 +70,9 @@ function option(o, slug, map, ailleurs) {
     if (o.extras) o.extras = o.extras.filter((l) => !hors(l));
     if (o.counts) {
       if (o.counts.rows.some((l) => demandees.has(l))) o.sansTotal = true;
-      o.counts = { ...o.counts, rows: o.counts.rows.filter((l) => !retirees.has(l)) };
-      if (!o.counts.rows.length) delete o.counts;
+      // Les compteurs enregistrés dans le navigateur sont rangés par position : la ligne retirée garde la sienne, fermée.
+      const closed = o.counts.rows.map((l, i) => { const e = map.get(`${slug}|${o.label}|${l}`); return e && e.mode === "masque" ? i : -1; }).filter((i) => i >= 0);
+      if (closed.length) o.counts = { ...o.counts, closed };
     }
     if (o.choices) {
       o.choices = o.choices.map((c) => {

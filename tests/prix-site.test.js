@@ -215,17 +215,17 @@ test("compteurs : les options gardent les mêmes lignes dans le même ordre, jam
   const masque = { mode: "masque" };
   const brut = lireJson(path.join(DATA, "products", "activities", "atv.json"));
   const rangs = (j) => j.options.map((o) => o.counts.rows.join("|"));
-  // Retirée d'une seule option : la case dit « – », l'option ne totalise plus, la grille reste alignée.
+  // Retirée d'une seule option : la case dit « – », son compteur est fermé, la grille reste alignée et additionne.
   let atv = publier({ "atv|1 hour to Lung Sod Beach|Adult passenger": masque });
   assert.deepEqual(rangs(atv), rangs(brut));
   const foret = option(atv, "1 hour to Lung Sod Beach");
-  assert.deepEqual([foret.prices[1].label, foret.prices[1].text, foret.prices[1].amount, foret.sansTotal], ["Adult passenger", "–", undefined, true]);
+  assert.deepEqual([foret.prices[1].label, foret.prices[1].text, foret.prices[1].amount, foret.counts.closed], ["Adult passenger", "–", undefined, [1]]);
   assert.ok(vp.pickOf(atv, site).matrix, "toujours une grille");
   assert.equal(vp.pickOf(atv, site).matrix.unit, "per person");
-  // Retirée de toutes les options : la ligne disparaît partout, les totaux continuent.
+  // Retirée de toutes les options : la ligne quitte la grille, le compteur garde sa position, fermé.
   atv = publier(Object.fromEntries(brut.options.map((o) => [`atv|${o.label}|Adult passenger`, masque])));
-  assert.deepEqual([...new Set(rangs(atv))], ["Adult rider|Child rider|Child passenger"]);
-  assert.ok(atv.options.every((o) => !o.sansTotal && o.prices.length === 3));
+  assert.deepEqual(rangs(atv), rangs(brut));
+  assert.ok(atv.options.every((o) => !o.sansTotal && o.prices.length === 3 && o.counts.closed[0] === 1));
   assert.equal(PRICE.quote(vp.bookingOf(atv, site).options[0], { counts: { "Adult rider": 2 } }).total, 2400);
   // Première ligne de la première option sur demande : l'unité de la grille reste.
   atv = publier({ "atv|30 minutes on a closed track|Adult rider": { mode: "demande" } });
