@@ -10,6 +10,10 @@ const { options: BEST } = require("../../_data/bestSellers.json");
 
 const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
 // Noms de lieux jamais coupés en fin de ligne (« Koh Bubu », « Thung Yee Peng ») : espaces insécables.
+// Options touchées par les prix publiés depuis Gestion (scripts/prix-site/fiches.mjs) : sur le chemin du calcul seulement,
+// une ligne fantôme garde l'âge enfant d'un tarif retiré ou sur demande, pour qu'il ne paie pas le tarif adulte.
+const prixCalcul = (o) => (o.prices || []).concat((o.agesFermes || []).map((max) => ({ label: "", amount: 0, ages: { min: 1000, max } })));
+const surDemande = (o) => Boolean(o.priceOnRequest || o.sansTotal);
 const nb = (s) => String(s || "").replace(/\b(Koh|Ko|Ao) (\S+)/g, "$1\u00a0$2").replace(/Thung Yee Peng/g, "Thung\u00a0Yee\u00a0Peng");
 const listJoin = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
 const fact = (p, label) => ((p.facts || []).find((f) => f.label === label) || {}).value || "";
@@ -166,7 +170,7 @@ function fromOf(o, skip) {
   const tiers = rows.filter((r) => r.group).sort((a, b) => (a.group.min || 0) - (b.group.min || 0));
   const min = adult || tiers[0] || rows.reduce((a, b) => (b.amount < a.amount ? b : a));
   const many = !adult && !tiers.length && new Set(rows.map((r) => r.amount)).size > 1;
-  const unit = adult ? (/^adult/i.test(adult.label) ? "per adult" : "per person") : min.group ? `${min.unit || "per boat"}, ${min.label.toLowerCase()}` : min.unit || "";
+  const unit = adult ? (/^adult/i.test(adult.label) ? (o.lignesRetirees && !/^adult(,|$)/i.test(adult.label) ? "per " + adult.label.toLowerCase() : "per adult") : "per person") : min.group ? `${min.unit || "per boat"}, ${min.label.toLowerCase()}` : min.unit || "";
   return { amount: view.thb(min.amount), unit, from: many };
 }
 
@@ -276,30 +280,31 @@ function pickOf(p, site, opts = {}) {
     });
     return { title: g.title, sub: g.sub, options: items };
   });
-  const adultFrom = price.adultFrom(list);
+  const adultFrom = price.adultFrom(list.map((o) => ({ prices: prixCalcul(o) })));
   const counts = list.some((o) => o.counts);
   // Données du script de la page (v4-product.js) : lignes de prix brutes pour le devis, frais en espèces par option.
   const json = {
     slug: p.slug, name: p.name, sel, adultFrom: adultFrom || 12, mode: counts ? "counts" : "people",
     options: list.map((o) => ({
-      id: o.id, label: o.label, kind: o.kind || "", prices: o.prices || [], ...(typeof o.groupFrom === "number" ? { groupFrom: o.groupFrom } : {}), priceOnRequest: Boolean(o.priceOnRequest), feesToConfirm: Boolean(o.feesToConfirm),
-      counts: o.counts ? o.counts.rows : null, cash: o.feesToConfirm ? null : cashOf(o.notIncludedFees), advice: adviceOf(o)
+      id: o.id, label: o.label, kind: o.kind || "", prices: prixCalcul(o), ...(typeof o.groupFrom === "number" ? { groupFrom: o.groupFrom } : {}), priceOnRequest: surDemande(o), feesToConfirm: Boolean(o.feesToConfirm),
+      counts: o.counts ? o.counts.rows : null, ...(o.counts && o.counts.closed ? { closed: o.counts.closed } : {}), cash: o.feesToConfirm ? null : cashOf(o.notIncludedFees), advice: adviceOf(o)
     }))
   };
   const first = list.find((o) => o.id === sel);
-  const q = first && !first.counts ? price.quote(first, { adults: 2, ages: [] }) : null;
+  const q = first && !first.counts && !first.sansTotal ? price.quote(first, { adults: 2, ages: [] }) : null;
   return {
     title: opts.title || (list.length > 1 ? "Choose your option" : "Price and booking"),
     help: opts.help || "",
     // Batik : chaque option dit déjà ses heures dans son détail, la liste en tête les redirait.
     when: options.some((o) => o.what.length) ? [] : (WHEN[p.slug] || []).map((l) => ({ label: l, value: fact(p, l) })).filter((f) => f.value),
-    matrix: matrix ? { rows: list[0].prices.map((r) => r.label), unit: list[0].prices[0].unit || "" } : null,
+    matrix: matrix ? { rows: list[0].prices.map((r) => r.label), unit: (list.flatMap((o) => o.prices).find((r) => r.unit) || {}).unit || "" } : null,
     groups, options, sel, single: list.length === 1,
     common, thai, feesCash: optFees.common.some((f) => f.cash),
     extra: extra.map((o) => ({ id: o.id, label: o.label, note: publicText(o.note || ""), rows: (o.prices || []).map(priceRow) })),
     calc: {
       mode: json.mode, adultFrom: json.adultFrom, kidMax: json.adultFrom - 1,
       countRows: counts ? (first.counts || {}).rows || [] : [],
+      countClosed: counts ? (first.counts || {}).closed || [] : [],
       countLabel: counts ? (first.counts || {}).label || "" : "",
       total: q ? view.thb(q.total) : "", lines: q ? q.lines.map(([l, a]) => ({ label: l, amount: view.thb(a) })) : [],
       selLabel: first ? first.label : "", fallback: first ? optionFallback(p, site, first) : ""
@@ -331,7 +336,7 @@ function formOf(p, o) {
   const raw = declared ? { choices: o.choices, counts: o.counts, extras: o.extras } : {};
   const rowOf = (label) => (o.prices || []).find((r) => r.label === label);
   const out = {};
-  const choices = (raw.choices || []).filter((c) => c.type === "text" || (c.values || []).length > 1).map((c) => ({
+  const choices = (raw.choices || []).filter((c) => c.type === "text" || (c.values || []).length > (c.garde ? 0 : 1)).map((c) => ({
     id: c.id, label: c.label, type: c.type === "text" ? "text" : "one", required: c.required !== false, hint: c.hint || "", ...(c.error ? { error: c.error } : {}),
     values: (c.values || []).map((v) => ({
       id: v.id, label: v.label, ...(v.row ? { row: v.row, price: v.price || rowPrice(rowOf(v.row)) } : {}),
@@ -339,7 +344,7 @@ function formOf(p, o) {
     }))
   }));
   if (choices.length) out.choices = choices;
-  if (raw.counts && raw.counts.rows && raw.counts.rows.length) out.counts = { label: raw.counts.label, rows: raw.counts.rows, prices: raw.counts.rows.map((l) => rowPrice(rowOf(l))) };
+  if (raw.counts && raw.counts.rows && raw.counts.rows.length) out.counts = { label: raw.counts.label, rows: raw.counts.rows, prices: raw.counts.rows.map((l) => rowPrice(rowOf(l))), ...(raw.counts.closed ? { closed: raw.counts.closed } : {}) };
   if (raw.extras && raw.extras.length) out.extras = raw.extras.map((l) => ({ label: l, price: rowPrice(rowOf(l)) }));
   return out;
 }
@@ -509,7 +514,7 @@ function bookingOf(p, site) {
       const src = (p.options || []).find((x) => x.id === o.id) || {};
       const adv = adviceOf(src);
       return {
-        ...o, prices: src.prices || [], ...(typeof src.groupFrom === "number" ? { groupFrom: src.groupFrom } : {}), ...(src.priceOnRequest ? { priceOnRequest: true } : {}),
+        ...o, prices: prixCalcul(src), ...(typeof src.groupFrom === "number" ? { groupFrom: src.groupFrom } : {}), ...(surDemande(src) ? { priceOnRequest: true } : {}),
         cash: src.feesToConfirm ? null : cashOf(src.notIncludedFees),
         ...(adv ? { advice: adv } : {}),
         ...(o.counts ? { people: o.counts.rows.every((r) => /rider|passenger|adult|child/i.test(r)) } : {})

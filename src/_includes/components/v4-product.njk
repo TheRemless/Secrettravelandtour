@@ -111,7 +111,7 @@
           <tbody>
             {%- for rl in pk.matrix.rows %}{% set ri = loop.index0 %}
             {%- set rp = rl.split(", ") %}
-            <tr><th scope="row">{{ rp[0] }}{% if rp[1] %}<small>{{ rp[1] }}</small>{% endif %}</th>{% for o in pk.options %}{% set r = o.rows[ri] %}<td data-col="{{ o.id }}"><b>{{ r.amount | replace(" THB", "") }}</b>{% if r.unit %} <small>{{ r.unit }}</small>{% endif %}</td>{% endfor %}</tr>
+            <tr><th scope="row">{{ rp[0] }}{% if rp[1] %}<small>{{ rp[1] }}</small>{% endif %}</th>{% for o in pk.options %}{% set r = o.rows[ri] %}<td data-col="{{ o.id }}"><b{% if r.raw == "On request" %} style="white-space: normal; font-size: .75em"{% endif %}>{{ r.amount | replace(" THB", "") }}</b>{% if r.unit %} <small>{{ r.unit }}</small>{% endif %}</td>{% endfor %}</tr>
             {%- endfor %}
           </tbody>
         </table>
@@ -165,7 +165,7 @@
     {%- if cl.mode == "counts" %}
     {%- for r in cl.countRows %}
     {%- set rp = r.split(", ") %}
-    <div class="stp-row"><span><b id="c-n{{ loop.index0 }}">{{ rp[0] }}</b>{% if rp[1] %}<small id="c-n{{ loop.index0 }}s">{{ rp[1] }}</small>{% endif %}</span><span class="stp" role="group" aria-labelledby="c-n{{ loop.index0 }}{% if rp[1] %} c-n{{ loop.index0 }}s{% endif %}"><button type="button" data-step="n" data-i="{{ loop.index0 }}" data-d="-1" disabled>−<span class="sr">One less</span></button><output data-out="n{{ loop.index0 }}">0</output><button type="button" data-step="n" data-i="{{ loop.index0 }}" data-d="1">+<span class="sr">One more</span></button></span></div>
+    <div class="stp-row"{% if cl.countClosed and loop.index0 in cl.countClosed %} hidden{% endif %}><span><b id="c-n{{ loop.index0 }}">{{ rp[0] }}</b>{% if rp[1] %}<small id="c-n{{ loop.index0 }}s">{{ rp[1] }}</small>{% endif %}</span><span class="stp" role="group" aria-labelledby="c-n{{ loop.index0 }}{% if rp[1] %} c-n{{ loop.index0 }}s{% endif %}"><button type="button" data-step="n" data-i="{{ loop.index0 }}" data-d="-1" disabled>−<span class="sr">One less</span></button><output data-out="n{{ loop.index0 }}">0</output><button type="button" data-step="n" data-i="{{ loop.index0 }}" data-d="1">+<span class="sr">One more</span></button></span></div>
     {%- endfor %}
     {%- else %}
     <div class="stp-row"><span><b id="c-a">Adults</b>{% if cl.adultFrom %}<small>{{ cl.adultFrom }} and over</small>{% endif %}</span><span class="stp" role="group" aria-labelledby="c-a"><button type="button" data-step="adults" data-d="-1">−<span class="sr">One adult less</span></button><output data-out="adults">2</output><button type="button" data-step="adults" data-d="1">+<span class="sr">One adult more</span></button></span></div>

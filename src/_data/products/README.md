@@ -56,3 +56,13 @@ Obligatoires : `slug` (= nom du fichier), `url`, `brand`, `template`, `name`, `s
 4. Passer les emplacements `gallery` de `photos[]` de la fiche en `keep` avec leur `file`.
 
 Une ou deux photos sur une fiche qui a un déroulé se posent dans la colonne de gauche de « How the day goes », sous les faits (`galleryInDay`), plutôt qu'en bande. Une fiche absente de `GALLERY` n'a pas de galerie et reste telle quelle.
+
+## Prix publiés depuis Gestion (10.12.2026)
+
+L'écran « Prix du site » de Gestion publie un choix par ligne de prix : prix du tarif, autre montant, « On request » ou ligne retirée, et au besoin une phrase réécrite. `npm run build` (`scripts/build-site.mjs`) lit cette publication sur le site en ligne, réécrit les fiches le temps du build, les remet telles quelles, puis écrit `_site/prix-site.json` (toutes les lignes et les phrases qui citent un montant, lues par Gestion). Les fichiers restent la référence pour tout ce qui n'a pas été publié.
+
+- Sans publication, ou fonction absente : les fichiers. Base muette ou réponse illisible en production : le build échoue et le site en ligne ne bouge pas. `STT_PRIX_GESTION=0` force les fichiers.
+- Ailleurs (poste, aperçu, CI) : aucun appel. `STT_PRIX_FICHIER=tests/fixtures/prix-publication.json npm run build` simule une publication (hors Netlify), `STT_PRIX_GESTION=1` lit la vraie base.
+- Avec une publication simulée ou lue en local, les fiches sont réécrites tant que le build tourne : ne pas committer pendant ce temps (après un arrêt brutal, `git checkout -- src/_data`).
+- Ajouter un texte qui cite un prix : `npm test` demande de le rattacher dans `scripts/prix-phrases.json` quand le montant peut venir de plusieurs lignes ou d'un total.
+- Une ligne renommée (option ou libellé) change de clé : son choix publié est ignoré, le build l'écrit au journal.

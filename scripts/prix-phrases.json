@@ -1,0 +1,38 @@
+{
+  "_note": "Rattachement d'un montant écrit à une ligne de prix, quand la règle automatique (scripts/prix-site/phrases.mjs) ne suffit pas. Une entrée par texte (fiche#chemin), un élément par montant du texte, dans l'ordre : la clé de la ligne, { total: [[clé, fois]] }, ou null (ce montant n'est pas un prix de ligne). tests/prix-site.test.js refuse un texte non rattaché.",
+  "activities/scuba-diving#facts.6.value": [
+    null
+  ],
+  "tours/sunset-longtail-half-day#options.0.note": [
+    "sunset-longtail-half-day|Private longtail, mangrove, Koh Talabeng and sunset at Koh Por|Each extra adult",
+    "sunset-longtail-half-day|Private longtail, mangrove, Koh Talabeng and sunset at Koh Por|Each extra child, 4 to 11",
+    {
+      "total": [
+        [
+          "sunset-longtail-half-day|Private longtail, mangrove, Koh Talabeng and sunset at Koh Por|1 to 4 people, the boat",
+          1
+        ],
+        [
+          "sunset-longtail-half-day|Private longtail, mangrove, Koh Talabeng and sunset at Koh Por|Each extra adult",
+          1
+        ]
+      ]
+    }
+  ],
+  "tours/sunset-plankton-kayak#options.0.note": [
+    "sunset-plankton-kayak|Private longtail, sunset barbecue and plankton kayak|Each extra adult",
+    "sunset-plankton-kayak|Private longtail, sunset barbecue and plankton kayak|Each extra child, 4 to 11",
+    {
+      "total": [
+        [
+          "sunset-plankton-kayak|Private longtail, sunset barbecue and plankton kayak|1 to 4 people, the boat",
+          1
+        ],
+        [
+          "sunset-plankton-kayak|Private longtail, sunset barbecue and plankton kayak|Each extra adult",
+          1
+        ]
+      ]
+    }
+  ]
+}

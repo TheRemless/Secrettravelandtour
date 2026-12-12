@@ -17,7 +17,7 @@
     </ul>
     <ul class="tx-a__routes">
       {%- for r in p.routes %}
-      <li><a href="{{ r.href }}" data-track="home_getting_around" data-track-cta="transfer_route"><b>{{ r.name }}</b><small>{{ r.drive }}, both directions</small>{% if r.price %}<span class="pr"><small>{{ "about" if r.approx else "from" }}</small>{{ r.price }} THB</span>{% endif %}</a></li>
+      <li><a href="{{ r.href }}" data-track="home_getting_around" data-track-cta="transfer_route"><b>{{ r.name }}</b><small>{{ r.drive }}, both directions</small>{% if r.price %}<span class="pr"><small>{{ "about" if r.approx else "from" }}</small>{{ r.price }} THB</span>{% else %}<span class="pr">Price on WhatsApp</span>{% endif %}</a></li>
       {%- endfor %}
     </ul>
     <p class="tx-a__note">Prices per minivan.</p>

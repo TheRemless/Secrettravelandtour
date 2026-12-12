@@ -84,7 +84,7 @@ eleventyExcludeFromCollections: true
       <h3 class="pp-h" id="h-points">Price by place</h3>
       <dl class="pp" aria-labelledby="h-points">
         {%- for x in r.pricePoints %}
-        <div><dt>{% if x.url %}<a href="{{ x.url }}">{{ x.label }}</a>{% else %}{{ x.label }}{% endif %}</dt><dd><b>{{ x.text }}</b> per vehicle</dd></div>
+        <div><dt>{% if x.url %}<a href="{{ x.url }}">{{ x.label }}</a>{% else %}{{ x.label }}{% endif %}</dt><dd><b>{{ x.text }}</b>{% if x.thb %} per vehicle{% endif %}</dd></div>
         {%- endfor %}
       </dl>
       {%- endif %}

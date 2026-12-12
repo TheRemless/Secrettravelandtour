@@ -52,7 +52,7 @@ permalink: /transfers/
         <h3 class="tpriv__ex" id="tp-ex">{{ ch.private.examples }}</h3>
         <ul class="trow" aria-labelledby="tp-ex">
           {%- for r in ch.private.routes %}
-          <li><a class="trow__a press" href="{{ r.href }}" data-track="transfers_private" data-track-cta="route_row"><span>{{ r.name }}</span>{% if r.price %}<b>{{ r.price }}</b>{% endif %}</a></li>
+          <li><a class="trow__a press" href="{{ r.href }}" data-track="transfers_private" data-track-cta="route_row"><span>{{ r.name }}</span>{% if r.price %}<b>{{ r.price }}</b>{% else %}<b>Price on WhatsApp</b>{% endif %}</a></li>
           {%- endfor %}
         </ul>
         {%- endif %}

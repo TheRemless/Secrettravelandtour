@@ -137,15 +137,19 @@ function firstUnit(row) {
 }
 
 function options(product) {
+  // Ligne adulte retirée depuis Gestion : le tarif enfant ou le supplément qui reste ne s'affiche pas comme prix de l'option.
+  const sansTete = (o) => Boolean(o.prices && o.prices[0] && (o.prices[0].text === "–" || (o.lignesRetirees && /^(child|each)\b/i.test(o.prices[0].label))));
   const list = (product.options || []).map((o) => ({
     id: o.id,
     title: o.label,
     note: o.note || "",
-    rows: (o.prices || []).map((r) => ({ label: r.label, price: priceText(r), unit: r.unit || "", ...(typeof r.amount === "number" ? { amount: r.amount } : {}) })),
-    from: o.prices && o.prices.length ? priceText(o.prices[0]) : "",
+    rows: (o.prices || []).filter((r) => r.text !== "–").map((r) => ({ label: r.label, price: priceText(r), unit: r.unit || "", ...(typeof r.amount === "number" ? { amount: r.amount } : {}) })),
+    from: o.prices && o.prices.length && !sansTete(o) ? priceText(o.prices[0]) : "",
     pier: o.pier || "",
+    // Toutes ses lignes sont retirées depuis Gestion (llms.js).
+    ...(o.videe ? { videe: true } : {}),
     stub: o.stub || "",
-    unit: firstUnit(o.prices && o.prices[0]),
+    unit: sansTete(o) ? "" : firstUnit(o.prices && o.prices[0]),
     fees: feesText(o.notIncludedFees)
   }));
   // Mêmes frais pour toutes les options : ils sont dits une seule fois, dans le talon du bandeau de faits

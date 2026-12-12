@@ -106,7 +106,7 @@ module.exports = function () {
       drive: (r.drive || "").replace(/(\d+) hr (\d+) min/g, "$1\u00a0hr\u00a0$2\u00a0min"),
       points: r.points || [],
       // Prix propre à chaque point de prise en charge ou de dépose quand ils diffèrent (Jérémy, 11.11.2026) : chacun son prix.
-      pricePoints: (p.pricePoints || []).map((x) => ({ label: x.label, thb: x.thb, url: x.url || "", text: `From ${x.thb.toLocaleString("en-US")}\u00a0THB` })),
+      pricePoints: (p.pricePoints || []).map((x) => ({ label: x.label, thb: x.thb, url: x.url || "", text: x.thb ? `${x.about ? "About" : "From"} ${x.thb.toLocaleString("en-US")}\u00a0THB` : "On request" })),
       region: regionOf[id] || r.region || "",
       // Le titre se compose du trajet et de la suite du h1 (« by private minivan »).
       h1Tail: p.h1.startsWith(`${r.from} to ${r.to}`) ? p.h1.slice(`${r.from} to ${r.to}`.length).replace(/^[,\s]+/, "") : null,
@@ -170,10 +170,11 @@ module.exports = function () {
   // Excursion privée d'une journée vers Krabi (12.11.2026) : une page propre, pas un trajet de A à B ; sa demande WhatsApp
   // demande les stops voulus. Données : krabiDayTrip.json. JSON-LD : TaxiService avec le prix « from ».
   const dt = require("./krabiDayTrip.json");
-  const dtPrice = `From ${dt.priceFrom.thb.toLocaleString("en-US")}\u00a0THB`;
+  // Prix retiré ou sur demande depuis Gestion : pas de prix, « Price on WhatsApp ».
+  const dtPriced = priceOf(dt);
   const dayTrip = {
     ...dt,
-    price: { thb: dt.priceFrom.thb, label: dtPrice },
+    price: dtPriced,
     // Feuille de réservation comme les trajets, avec le nombre de stops et leur nom (Jérémy, 12.11.2026) :
     // le premier message suffit pour calculer le prix. Retour à l'hôtel du départ, pas de bagages.
     booking: {
@@ -186,7 +187,7 @@ module.exports = function () {
       from: "Koh Lanta",
       to: "Krabi",
       stops: dt.stops,
-      priceNote: `${dtPrice.replace(/\u00a0/g, " ")} per vehicle, depending on stops and hours`,
+      ...(dtPriced ? { priceNote: `${dtPriced.label.replace(/\u00a0/g, " ")} per vehicle, depending on stops and hours` } : {}),
       page: site.url.replace(/^https?:\/\//, "") + dt.url,
       whatsapp: site.whatsapp.number
     },
