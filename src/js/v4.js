@@ -131,30 +131,9 @@
     tTimer = setTimeout(function () { t.hidden = true; }, 5000);
   };
 
-  // ---------- En-tête : caché en descendant, de retour au moindre retour vers le haut ----------
+  // ---------- En-tête : toujours là ; les onglets et les filtres se collent sous lui ----------
   var hd = V.$("#hd");
-  if (hd) {
-    var lastY = scrollY, acc = 0, ticking = false;
-    var show = function (on) {
-      if (hd.classList.contains("is-hidden") === !on) return;
-      hd.classList.toggle("is-hidden", !on);
-      root.classList.toggle("hd-off", !on);
-    };
-    var update = function () {
-      ticking = false;
-      var y = scrollY, dy = y - lastY;
-      lastY = y;
-      hd.classList.toggle("is-scrolled", y > 0);
-      if (y < 120 || hd.contains(doc.activeElement) || V.$("dialog[open]")) { show(true); acc = 0; return; }
-      if ((dy > 0) !== (acc > 0)) acc = 0;
-      acc += dy;
-      if (acc > 24) show(false);
-      else if (acc < -8) show(true);
-    };
-    addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    hd.addEventListener("focusin", function () { show(true); });
-    V.hdSync = function () { lastY = scrollY; acc = 0; show(true); };
-  }
+  if (hd) V.hdSync = function () {};
   // Pied de page : sur téléphone, les deux listes de sorties se replient (ouvertes sans JS et sur bureau).
   if (matchMedia("(max-width: 699px)").matches) V.$$("[data-ft-fold]").forEach(function (d) { d.open = false; });
   var menu = V.$("#menu");

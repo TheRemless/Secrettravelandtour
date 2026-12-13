@@ -17,38 +17,44 @@ permalink: /tours/
 {% include "v4-head.njk" %}
 </head>
 <body>
-{{ v4.header(c, d.emblem, "", waText) }}
+{{ v4.header(c, d.emblem, "trips", waText) }}
 <main id="main">
   <nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Trips</span></li></ol></nav>
   <div class="wrap top">
     <h1>{{ d.hub.h1 }}</h1>
     <p class="lead">{{ d.hub.lead }}</p>
   </div>
-  {#- Une rangée collante, téléphone compris : type à gauche, tri à droite (le choix courant se lit sur bureau).
-      Elle ne colle que le long de la grille. -#}
+  {#- Une seule rangée de filtres, collante : moment de la journée, bateau, puis tri, comparaison et nombre. Au téléphone,
+      les boutons deviennent deux listes. Les filtres ne s'affichent qu'avec le script. -#}
   <div class="hub-wrap">
   <div class="bar" data-bar>
     <div class="wrap bar__in">
-      <div class="seg" role="group" aria-label="Show" data-seg="type">
-        <button type="button" value="all" aria-pressed="true">All</button>
-        {%- for g in d.groups %}
-        <button type="button" value="{{ g.id }}" aria-pressed="false">{{ g.nav }}</button>
-        {%- endfor %}
+      {%- set whens = [["", "Any time"], ["sunrise", "Sunrise"], ["full", "Full day"], ["half", "Half day"], ["sunset", "Sunset"]] %}
+      {%- set boats = [["", "Any boat"], ["private", "Private"], ["shared", "Shared"]] %}
+      <div class="seg" role="group" aria-label="Moment of the day" data-seg="when">
+        {%- for w in whens %}<button type="button" value="{{ w[0] }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ w[1] }}</button>{% endfor %}
       </div>
-      <label class="sort" for="sort">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M4 17l3 3 3-3M14 7h7M14 12h5M14 17h3"/></svg>
-        <span class="sort__l">Sort</span><span class="sort__v" data-sort-v>Our order</span>
-        <select id="sort" data-sort><option value="">Our order</option><option value="asc">Lowest price first</option><option value="desc">Highest price first</option></select>
-      </label>
+      <div class="seg" role="group" aria-label="Private or shared boat" data-seg="boat">
+        {%- for b in boats %}<button type="button" value="{{ b[0] }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ b[1] }}</button>{% endfor %}
+      </div>
+      <select class="bar__sel" aria-label="Moment of the day" data-sel="when">{% for w in whens %}<option value="{{ w[0] }}">{{ w[1] }}</option>{% endfor %}</select>
+      <select class="bar__sel" aria-label="Private or shared boat" data-sel="boat">{% for b in boats %}<option value="{{ b[0] }}">{{ b[1] }}</option>{% endfor %}</select>
+      <div class="bar__end">
+        <label class="sort" for="sort">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M4 17l3 3 3-3M14 7h7M14 12h5M14 17h3"/></svg>
+          <span class="sort__l">Sort</span><span class="sort__v" data-sort-v>Our order</span>
+          <select id="sort" data-sort><option value="">Our order</option><option value="asc">Lowest price first</option><option value="desc">Highest price first</option></select>
+        </label>
+        <button class="link hub__cmp" type="button" data-cmp-mode data-track="tours_hub" data-track-cta="compare_mode" aria-pressed="false">Compare trips</button>
+        <p class="hub__n" aria-live="polite"><span data-hub-n>{{ d.counts.all }} trips</span></p>
+      </div>
     </div>
   </div>
   <section class="wrap hub" aria-labelledby="hub-h">
-    <div class="hub__head">
-      <h2 class="hub__n" id="hub-h"><span data-hub-n aria-live="polite">All trips and activities</span></h2>
-      <button class="link hub__cmp" type="button" data-cmp-mode data-track="tours_hub" data-track-cta="compare_mode" aria-pressed="false">Compare trips</button>
-    </div>
+    <h2 class="sr" id="hub-h">All trips and activities</h2>
+    <div class="hub__empty" data-empty hidden><p>No trip matches these filters.</p><button type="button" class="btn btn--ghost press" data-clear>Show all {{ d.counts.all }} trips</button></div>
     <div class="grid" data-grid data-track="tours_hub">
-      {%- for g in d.groups %}{% set first = loop.first %}{% for t in g.items %}{{ v4.card(t, eager=(first and loop.first), compare=true, anchor=g.hash if loop.first else "") }}{% endfor %}{% endfor %}
+      {%- for g in d.groups %}{% set first = loop.first %}{% for t in g.items %}{{ v4.card(t, "(min-width: 1024px) 380px, (min-width: 700px) 46vw, 92vw", eager=(first and loop.first), compare=true, anchor=g.hash if loop.first else "") }}{% endfor %}{% endfor %}
     </div>
   </section>
   </div>

@@ -88,7 +88,7 @@
   }
 
   // ---------- Styles (contrat, couleurs des jetons de chaque marque, avec replis) ----------
-  var CSS = ".site-notice{--n-bg:var(--sand,#F6EFE4);--n-ink:var(--ink,#14262B);--n-icon:currentColor;--n-rule:var(--line,#E3DACB);"
+  var CSS = ".site-notice{--n-bg:var(--sand,#EBF4F8);--n-ink:var(--ink,#08303F);--n-icon:currentColor;--n-rule:var(--line,#D8E6ED);"
     + "position:fixed;left:0;right:0;z-index:45;background:var(--n-bg);color:var(--n-ink);border-bottom:1px solid var(--n-rule)}"
     + ".site-notice--top{top:var(--hd,0px);transition:transform var(--t3,360ms) var(--out,ease)}"
     + ".hd.is-hidden~.site-notice--top{transform:translateY(calc(-100% - var(--hd,0px)));transition:transform 240ms var(--in,ease)}"
@@ -99,10 +99,10 @@
     + ".site-notice__link{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}"
     + ".site-notice__close{width:44px;height:44px;margin:-12px -12px -12px 0;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;padding:0;color:inherit;cursor:pointer}"
     + ".site-notice__close:focus-visible,.site-notice__link:focus-visible{outline:2px solid currentColor;outline-offset:2px}"
-    + ".site-notice--sea{--n-bg:#F7D58B;--n-ink:var(--ink,#14262B);--n-rule:#E6BC5C}"
-    + ".site-notice--season{--n-bg:var(--on-dark-mute,#B5CBC6);--n-ink:var(--deep,#0B3B3C);--n-rule:#9FB8B2}"
-    + ".site-notice--new{--n-bg:var(--sea,#0F6B61);--n-ink:var(--white,#fff);--n-rule:var(--sea,#0F6B61)}"
-    + ".site-notice--urgent{--n-bg:var(--ink,#14262B);--n-ink:var(--white,#fff);--n-icon:#F7D58B;--n-rule:var(--ink,#14262B)}"
+    + ".site-notice--sea{--n-bg:#F7D58B;--n-ink:var(--ink,#08303F);--n-rule:#E6BC5C}"
+    + ".site-notice--season{--n-bg:var(--on-dark-mute,#B9D5E2);--n-ink:var(--deep,#0A5C7E);--n-rule:#9CC2D3}"
+    + ".site-notice--new{--n-bg:var(--sea,#0A5C7E);--n-ink:var(--white,#fff);--n-rule:var(--sea,#0A5C7E)}"
+    + ".site-notice--urgent{--n-bg:var(--ink,#08303F);--n-ink:var(--white,#fff);--n-icon:#F7D58B;--n-rule:var(--ink,#08303F)}"
     // VIP Taxi Lanta, « Laque et or » (variables de vip-taxi.css)
     + "[data-brand=vip] .site-notice__text{font-family:var(--text,'Bai Jamjuree',system-ui,sans-serif);font-weight:500}"
     + "[data-brand=vip] .site-notice--info{--n-bg:var(--paper-2,#EFE8DA);--n-ink:var(--ink,#1B130D);--n-rule:var(--rule,#DDD3C0)}"
@@ -111,8 +111,8 @@
     + "[data-brand=vip] .site-notice--new{--n-bg:var(--white,#FFFDF8);--n-ink:var(--lac,#1B130D);--n-icon:var(--bronze,#7C5A1C);--n-rule:var(--gold-line,#B98B31)}"
     + "[data-brand=vip] .site-notice--urgent{--n-bg:var(--lac,#1B130D);--n-ink:var(--white,#FFFDF8);--n-icon:var(--gold,#D9AA4E);--n-rule:var(--gold-line,#B98B31)}"
     + ".card-notice{position:absolute;top:10px;left:10px;z-index:1;display:inline-block;padding:2px 8px;border-radius:999px;font:600 13px/1.4 var(--sans,'Manrope',system-ui,sans-serif)}"
-    + ".card-notice--sea{background:#F7D58B;color:var(--ink,#14262B)}"
-    + ".card-notice--season{background:var(--on-dark-mute,#B5CBC6);color:var(--deep,#0B3B3C)}"
+    + ".card-notice--sea{background:#F7D58B;color:var(--ink,#08303F)}"
+    + ".card-notice--season{background:var(--on-dark-mute,#B9D5E2);color:var(--deep,#0A5C7E)}"
     // Texte long : replié sur deux lignes (hauteur fixe tant qu'il est replié), ouvert par « More ». Aucune animation.
     + ".site-notice--long .site-notice__inner{padding-bottom:13px}"
     + ".site-notice--long .site-notice__body{min-width:0;max-width:80ch}"

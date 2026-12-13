@@ -1,0 +1,11 @@
+{
+  "_source": "Carte de l'accueil (refonte C2b). Contours : src/_includes/geo/osm-islands.json (© OpenStreetMap contributors). Sorties par île : fiches de src/_data/products (plongée : « Koh Haa, or Phi Phi and Koh Bida »). Le « from » d'une zone est le plus bas prix d'appel des sorties de « from » (toutes les sorties de la zone si absent).",
+  "zones": [
+    { "id": "phiphi", "label": "Phi Phi", "title": "Koh Phi Phi", "lede": "North-west of Koh Lanta.", "isles": ["phiphi-don", "phiphi-le", "bamboo"], "trips": ["koh-phi-phi", "scuba-diving"], "from": ["koh-phi-phi"] },
+    { "id": "lanta", "label": "Mangroves", "title": "Mangroves and rafts", "lede": "Kayaks, longtails and wooden rafts around Koh Lanta, from sunrise to after dark.", "isles": ["lanta-yai", "lanta-noi"], "trips": ["mangrove-kayaking", "mangroves", "around-koh-lanta", "sunset-mangrove-kayak", "sunrise-raft", "sunset-dinner-raft", "sunset-plankton-kayak", "fishing-trip"] },
+    { "id": "talabeng", "label": "Talabeng", "title": "Koh Talabeng", "lede": "Sea caves off the east side of Koh Lanta.", "isles": ["talabeng"], "trips": ["sunset-longtail-half-day", "kayak"] },
+    { "id": "rok", "label": "Rok & Haa", "title": "Koh Rok & Koh Haa", "lede": "South-west. The boat trip runs from mid-October to mid-May.", "isles": ["rok-yai", "haa"], "trips": ["koh-rok-koh-haa", "scuba-diving"], "from": ["koh-rok-koh-haa"] },
+    { "id": "four", "label": "4 Islands", "title": "4 Islands", "lede": "Koh Chueak, Koh Mook, Koh Ngai and more, to the south-east.", "isles": ["ngai", "ma", "chueak-nai", "chueak-nok", "muk", "kradan"], "trips": ["4-islands"] }
+  ],
+  "seaMain": ["4-islands", "koh-rok-koh-haa", "koh-phi-phi", "sunset-dinner-raft", "mangrove-kayaking", "sunset-longtail-half-day"]
+}

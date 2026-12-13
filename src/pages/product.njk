@@ -31,11 +31,11 @@ eleventyComputed:
 {{ v4.header(c, d.emblem, t.nav, waText) }}
 <main id="main">
   {{ vp.crumbs([{ label: "Home", href: "/" }, t.crumb, { label: t.name }]) }}
-  {{ vp.hero(t, c, fallback, t.single) }}
-  {{ vp.pick(t, c) }}
-  {#- Après les options : la journée et ses photos (ou les photos seules), puis les infos pratiques en onglets. Une seule
-      visionneuse pour toutes les photos de la fiche. -#}
+  {#- Une seule visionneuse pour toutes les photos de la fiche : celles du haut, de la journée et des infos pratiques. -#}
   <div class="pc"{% if t.gallery.length %} data-gal data-gal-lb{% endif %}>
+  {{ vp.hero(t, c, fallback, t.single, "Choose a date", "", t.photos) }}
+  {{ vp.pick(t, c) }}
+  {#- Après la réservation : la journée et ses photos (ou les photos seules), puis les infos pratiques en onglets. -#}
   {%- if t.programme %}{{ vp.day(t, t.photos) }}{% elif t.photos.mos.length %}{{ vp.photoBand(t.photos, t.name) }}{% endif %}
   {{ vp.know(t, t.photos) }}
   </div>

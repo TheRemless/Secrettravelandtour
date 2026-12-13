@@ -93,7 +93,8 @@ test("intégration : pied de page et menu du téléphone, menu principal inchang
   assert.match(home, /<li><a href="\/guides\/">Koh Lanta guides<\/a><\/li><li><a href="\/about\/">About us<\/a><\/li>/);
   assert.match(home, /class="wrap drawer__more"><a class="link" href="\/guides\/"/);
   const nav = home.match(/<nav class="nav" aria-label="Main">([\s\S]*?)<\/nav>/)[1];
-  assert.equal((nav.match(/<li>/g) || []).length, 5);
+  // Refonte C2b (maquette validée le 13.12.2026) : Home, All trips, Transfers ; le menu du téléphone garde le reste.
+  assert.equal((nav.match(/<li>/g) || []).length, 3);
   assert.doesNotMatch(nav, /guides|about/);
   for (const [u, list] of Object.entries(G.byPage)) {
     const h = read(u);

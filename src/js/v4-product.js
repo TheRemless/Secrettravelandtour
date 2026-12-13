@@ -31,11 +31,11 @@
     $$("a, button", dock).forEach(function (b) { b.tabIndex = on ? 0 : -1; });
   }
   if (dock) {
-    var block = calc || $("#options"), buy = $(".phero__buy");
+    var block = $("[data-calc-box]") || $("#options"), buy = $(".phero__buy");
     if ("IntersectionObserver" in window) {
       if (buy) { buyIn = true; new IntersectionObserver(function (e) { buyIn = e[0].isIntersecting; dockState(); }).observe(buy); }
       if (ft) new IntersectionObserver(function (e) { footIn = e[0].isIntersecting; dockState(); }).observe(ft);
-      if (block) new IntersectionObserver(function (e) { blockIn = e[0].isIntersecting; dockState(); }, calc ? { threshold: 0.25 } : { rootMargin: "-35% 0px -35% 0px" }).observe(block);
+      if (block) new IntersectionObserver(function (e) { blockIn = e[0].isIntersecting; dockState(); }, block !== $("#options") ? { threshold: 0.25 } : { rootMargin: "-35% 0px -35% 0px" }).observe(block);
     }
     if (phone.addEventListener) phone.addEventListener("change", dockState);
     dockState();
@@ -97,7 +97,7 @@
     if (o && o.counts && s.counts) st.counts = o.counts.map(function (_, i) { return Number(s.counts[o.id + "/" + i]) || 0; });
   }
   var saved = readDraft();
-  if (saved) { fromDraft(saved); touched = true; }
+  if (saved) { fromDraft(saved); if (saved.option || saved.adults !== 2 || (saved.childAges || []).length) touched = true; }
   function writeDraft() {
     var draft = readDraft() || B.emptyState({});
     draft.option = st.option; draft.adults = st.adults; draft.childAges = st.childAges.slice(); draft.addons = st.addons.slice();
@@ -117,9 +117,53 @@
     var d = e.detail;
     if (!d || d.productId !== D.slug) return;
     fromDraft(d.state);
+    when = { dateChoice: d.state.dateChoice || "", dateOther: d.state.dateOther || "", pickup: d.state.pickup || "" };
+    drawWhen();
     touched = true;
     render("sheet");
   });
+
+  // ---------- Date et hôtel : lus et écrits dans le brouillon, la feuille les retrouve remplis ----------
+  var bookEl = document.getElementById("book-data"), cfg = {};
+  try { cfg = bookEl ? JSON.parse(bookEl.textContent) : {}; } catch (e) { cfg = {}; }
+  var dateBox = $("[data-date]", calc), hotelBox = $("[data-hotel]", calc);
+  var when = { dateChoice: (saved && saved.dateChoice) || "", dateOther: (saved && saved.dateOther) || "", pickup: (saved && saved.pickup) || "" };
+  function drawWhen(from) {
+    if (!dateBox) return;
+    var today = V.today(), closed = B.todayClosed(cfg, B.bangkokTime(new Date()));
+    if (closed && when.dateChoice === "today") when.dateChoice = "";
+    $$("[data-day-pick]", dateBox).forEach(function (b) {
+      if (b.getAttribute("data-day-pick") === "today") b.hidden = closed;
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-day-pick") === when.dateChoice));
+    });
+    var other = $("[data-date-other]", dateBox);
+    other.min = today;
+    other.value = when.dateChoice === "other" ? when.dateOther : "";
+    var input = $("[data-hotel-i]", calc);
+    if (input && from !== "hotel") input.value = when.pickup;
+  }
+  function setWhen(patch, from) {
+    Object.keys(patch).forEach(function (k) { when[k] = patch[k]; });
+    var draft = readDraft() || B.emptyState({});
+    draft.dateChoice = when.dateChoice; draft.dateOther = when.dateOther; draft.pickup = when.pickup;
+    try { localStorage.setItem(KEY, B.makeDraft(draft, new Date())); } catch (e) { /* stockage indisponible */ }
+    drawWhen(from);
+  }
+  if (dateBox) {
+    dateBox.hidden = false;
+    dateBox.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-day-pick]");
+      if (b) setWhen({ dateChoice: b.getAttribute("data-day-pick"), dateOther: "" });
+    });
+    $("[data-date-other]", dateBox).addEventListener("change", function (e) { setWhen({ dateChoice: e.target.value ? "other" : "", dateOther: e.target.value }); });
+  }
+  if (hotelBox && cfg.pickup !== false) {
+    hotelBox.hidden = false;
+    if (cfg.pickupLabel) $("[data-hotel-l]", hotelBox).textContent = cfg.pickupLabel;
+    if (cfg.pickupHint) $("[data-hotel-h]", hotelBox).textContent = cfg.pickupHint;
+    $("[data-hotel-i]", hotelBox).addEventListener("input", function (e) { setWhen({ pickup: e.target.value }, "hotel"); });
+  }
+  drawWhen();
 
   // ---------- Commandes du bloc ----------
   var sec = $("#options");

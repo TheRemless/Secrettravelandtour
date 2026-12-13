@@ -1,8 +1,10 @@
 ---
 permalink: /
 ---
-{#- Accueil, design v4 (prototype « mouvement » et liste de sorties). Tout est rendu au build ;
-    v4.js et v4-home.js n'ajoutent que le comportement. -#}
+{#- Accueil, refonte C2b (13.12.2026) : la photo d'abord, puis trois onglets (At sea, On land, Getting around) et la
+    carte des îles : on touche une île pour voir ses sorties. Tout est rendu au build ; v4-home.js n'ajoute que les
+    onglets, la place des étiquettes sur la carte et l'ouverture des volets. Sans JavaScript, les trois parties se
+    suivent et la carte (qui a besoin du script) est masquée : les sorties restent dans les grilles et le pied de page. -#}
 {% import "components/v4.njk" as v4 %}
 {% from "components/icons.njk" import icon %}
 {% import "components/taxi-home.njk" as taxiHome %}
@@ -13,83 +15,121 @@ permalink: /
 {%- set seo = h.seo -%}
 {%- set pageUrl = "/" -%}
 {%- set jsonLd = pages.jsonLd.home -%}
-{%- set heroSizes = "(min-width: 900px) 58vw, 100vw" -%}
-{%- set preloadImg = h.heroTrips[0].photo -%}
-{%- set preloadSizes = heroSizes -%}
+{%- set preloadImg = h.hero -%}
+{%- set preloadSizes = "100vw" -%}
 <!DOCTYPE html>
 <html lang="en-GB" data-refonte data-page="home">
 <head>
 {% include "v4-head.njk" %}
 </head>
 <body>
-{{ v4.header(c, d.emblem, "", waText) }}
+{{ v4.header(c, d.emblem, "home", waText) }}
 <main id="main">
-
-  {#- Premier écran du téléphone : titre, une phrase, photo basse et les trois sorties avec leur prix. Chaque ligne est
-      un lien vers sa fiche ; sur bureau, le survol ou le focus d'une ligne montre sa photo. -#}
-  <section class="wrap hero" aria-labelledby="h1">
-    <div class="hero__text">
-      <h1 id="h1">{{ h.h1 }}</h1>
-      <p class="lead">{{ h.lead }}</p>
-    </div>
-    <figure class="hero__ph">
-      <div class="hero__stack" data-hero-stack>
-        {{ v4.photo(h.heroTrips[0].photo, heroSizes, true, "is-on", "trip-photo") }}
-        {%- for t in h.heroTrips %}{% if not loop.first %}
-        <template data-hero-tpl="{{ loop.index0 }}">{{ v4.photo(t.photo, heroSizes) }}</template>
-        {%- endif %}{% endfor %}
-      </div>
-    </figure>
-    <div class="hero__ctl">
-      <ul class="hrows" data-hrows>
-        {%- for t in h.heroTrips %}
-        <li><a class="hrow press" href="{{ t.href }}" data-track="home_hero" data-track-cta="hero_trip" data-hero-i="{{ loop.index0 }}"{% if loop.first %} aria-current="true"{% endif %}>
-          <span class="hrow__t"><b>{{ t.title }}{% if t.bestSeller %} <span class="bs bs--opt">Best seller</span>{% endif %}</b><small>{{ t.promise | keephy | safe }}</small></span>
-          <span class="hrow__p"><b>from {{ t.price.amount }}</b><small>{{ t.price.unit }}</small></span>
-        </a></li>
-        {%- endfor %}
-      </ul>
-      <a class="link hero__all" href="/tours/" data-track="home_hero" data-track-cta="see_all_trips">See all trips and activities</a>
-    </div>
-  </section>
-
-  {%- macro rail(id, title, href, linkText, items, what) %}
-  <section class="sec sec--tight" id="{{ id }}" aria-labelledby="{{ id }}-h" data-track="home_{{ id }}">
-    <div class="wrap rail-wrap">
-      <div class="sec__head"><h2 id="{{ id }}-h">{{ title }}</h2><a class="link" href="{{ href }}">{{ linkText }}</a></div>
-      <div class="rail" data-rail tabindex="0" role="region" aria-label="{{ title }}, scroll sideways">
-        {%- for t in items %}{{ v4.card(t, "(min-width: 1024px) 360px, (min-width: 700px) 45vw, 74vw") }}{% endfor %}
-      </div>
-      <div class="rail-ctl" data-rail-ctl hidden>
-        <div class="rail-bar" aria-hidden="true"><i></i></div>
-        <div class="arrows">
-          <button class="arrow" type="button" data-rail-prev>{{ icon("chevron-left") }}<span class="sr">Previous {{ what }}</span></button>
-          <button class="arrow" type="button" data-rail-next>{{ icon("chevron-right") }}<span class="sr">Next {{ what }}</span></button>
-        </div>
+  <section class="hh" aria-labelledby="h1">
+    {{ v4.photo(h.hero, "100vw", true, "hh__ph") }}
+    <div class="wrap hh__wrap">
+      <div class="hh__box">
+        <h1 id="h1">{{ h.h1 }}</h1>
+        <p>{{ h.lead }}</p>
+        <a class="btn btn--lg press" href="/tours/" data-track="home_hero" data-track-cta="see_all_trips">See the {{ d.counts.all }} trips</a>
       </div>
     </div>
   </section>
-  {%- endmacro %}
-  {%- for g in h.groups %}
-  {{ rail(g.id, g.title, "/tours/#" ~ g.hash, "See all", g.items, g.title | lower) }}
-  {%- endfor %}
 
-  {#- Se déplacer : le bloc taxi de VIP Taxi Lanta, puis le speedboat. La location de scooters et de voitures est retirée depuis le 02.12.2026. -#}
-  {%- set ar = h.around -%}
-  {{ taxiHome.block(ar.transfers) }}
-  <section class="sec sec--tight" id="around" aria-labelledby="around-h">
+  {#- Les onglets ne restent collés que le long de leurs trois parties. #}
+  <div class="hsecs" data-hsecs>
+  <nav class="htabs" aria-label="What are you looking for">
+    <div class="wrap htabs__in" data-htabs>
+      <a href="#sea" id="tab-sea" data-tab="sea" data-track="home_tabs" data-track-cta="tab_sea">At sea</a>
+      <a href="#land" id="tab-land" data-tab="land" data-track="home_tabs" data-track-cta="tab_land">On land</a>
+      <a href="#around" id="tab-around" data-tab="around" data-track="home_tabs" data-track-cta="tab_around">Getting around</a>
+    </div>
+  </nav>
+
+  <section class="hpanel" id="sea" data-panel="sea" aria-labelledby="sea-h">
     <div class="wrap">
-      <h2 id="around-h">Getting here and around</h2>
-      {%- if ar.transfers.speedboat %}
-      <ul class="lrows">
-        <li><a class="lrow press" href="{{ ar.transfers.speedboat.href }}" data-track="home_getting_around" data-track-cta="speedboat_timetable"><span><b>{{ ar.transfers.speedboat.title }}</b><small>{{ ar.transfers.speedboat.text }}</small></span></a></li>
-      </ul>
-      {%- endif %}
+      {%- set m = h.chart %}
+      <div class="chart" data-chart data-bounds="{{ m.bounds | join(',') }}" role="group" aria-label="Map of the islands around Koh Lanta. Choose an island to see its trips.">
+        <svg viewBox="{{ m.viewBox }}" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+          {#- Halos sous les îles, puis les îles sans sortie, puis les zones. #}
+          <g class="chart__areas">
+            {%- for z in m.zones %}{% for i in z.isles %}<path class="chart__area" data-z="{{ z.id }}" d="{{ i.d }}"/>{% endfor %}{% if z.haa %}<circle class="chart__area" data-z="{{ z.id }}" cx="{{ z.haa.x }}" cy="{{ z.haa.y }}" r=".1"/>{% endif %}{% endfor %}
+          </g>
+          {%- for p in m.plain %}<path class="chart__isle chart__isle--plain" d="{{ p }}"/>{% endfor %}
+          {%- for z in m.zones %}
+          <g class="chart__zone" data-zone="{{ z.id }}">
+            {%- for i in z.isles %}<path class="chart__isle" data-isle="{{ i.key }}" d="{{ i.d }}"/>{% endfor %}
+            {%- if z.haa %}<circle class="chart__isle" data-haa cx="{{ z.haa.x }}" cy="{{ z.haa.y }}" r="2"/><circle class="chart__hit" cx="{{ z.haa.x }}" cy="{{ z.haa.y }}" r="4"/>{% endif %}
+            {%- for i in z.isles %}<path class="chart__hit" d="{{ i.d }}"/>{% endfor %}
+            {%- if z.hit %}<circle class="chart__hit" cx="{{ z.hit.x }}" cy="{{ z.hit.y }}" r="4"/>{% endif %}
+          </g>
+          {%- endfor %}
+        </svg>
+        <p class="chart__hint">Tap an island to see its trips.</p>
+        {%- for z in m.zones %}
+        <a class="place" href="{{ z.href }}" data-zone-btn="{{ z.id }}" aria-haspopup="dialog" data-track="home_map" data-track-cta="zone_{{ z.id }}">
+          <span><span class="place__n">{{ z.label }}</span><small>from <b>{{ z.from }}</b></small><span class="sr">, see the trips</span></span>
+          {{ icon("chevron-right") }}
+        </a>
+        {%- endfor %}
+        <p class="chart__credit">Not for navigation. © OpenStreetMap contributors</p>
+      </div>
+      <div class="sec__head hpanel__head"><h2 id="sea-h">Trips on the water</h2></div>
+      <div class="grid grid--sea" data-track="home_sea">
+        {%- for t in h.seaMain %}{{ v4.card(t, "(min-width: 1024px) 380px, (min-width: 700px) 46vw, 92vw") }}{% endfor %}
+      </div>
+      <p class="hpanel__more"><a class="btn btn--ghost btn--lg press" href="/tours/" data-track="home_sea" data-track-cta="see_all_trips">See all {{ d.counts.all }} trips</a></p>
     </div>
   </section>
+
+  <section class="hpanel" id="land" data-panel="land" aria-labelledby="land-h">
+    <div class="wrap">
+      <div class="sec__head hpanel__head"><div><h2 id="land-h">On land</h2><p class="lead">Activities on Koh Lanta itself.</p></div></div>
+      <div class="grid" data-track="home_land">
+        {%- for t in h.land %}{{ v4.card(t, "(min-width: 1024px) 380px, (min-width: 700px) 46vw, 92vw") }}{% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="hpanel" id="around" data-panel="around" aria-labelledby="around-h">
+    <div class="wrap"><div class="sec__head hpanel__head"><h2 id="around-h">Getting around</h2></div></div>
+    {{ taxiHome.block(h.around.transfers) }}
+    <div class="wrap">
+      <div class="grid grid--around" data-track="home_getting_around">
+        {%- for x in h.cards %}
+        <article class="card">
+          <a class="card__link press" href="{{ x.href }}" data-track-cta="{{ 'speedboat_timetable' if x.href == '/tours/speedboat/' else 'transfers' }}">
+            {{ v4.photo(x.photo, "(min-width: 1024px) 380px, (min-width: 700px) 46vw, 92vw", false, "ph--43") }}
+            <span class="card__body">
+              <span class="card__title">{{ x.title }}</span>
+              <span class="card__line">{{ x.promise }}</span>
+              <span class="card__price"><b class="card__req">{{ x.price }}</b></span>
+            </span>
+          </a>
+        </article>
+        {%- endfor %}
+      </div>
+      <p class="hpanel__links"><a class="link" href="/transfers/" data-track="home_getting_around" data-track-cta="transfers">Compare the transfers</a></p>
+    </div>
+  </section>
+
+  </div>
 
   {{ v4.endBand(h.final, c) }}
 </main>
+
+{%- for z in h.chart.zones %}
+<dialog class="zsheet" id="zone-{{ z.id }}" aria-labelledby="zone-{{ z.id }}-h" data-track="home_map">
+  <div class="zsheet__head"><h2 id="zone-{{ z.id }}-h" tabindex="-1">{{ z.title }}</h2><button class="x" type="button" data-close>{{ icon("close") }}<span class="sr">Close</span></button></div>
+  <div class="zsheet__body">
+    <p class="lead">{{ z.lede }}</p>
+    <div class="zsheet__list">
+      {%- for t in z.trips %}{{ v4.card(t, "(min-width: 700px) 420px, 92vw") }}{% endfor %}
+    </div>
+  </div>
+</dialog>
+{%- endfor %}
+
 {{ v4.footer(site, c, d.emblem, d.boats, d.activities, waText) }}
 {{ v4.tripsRoot() }}
 {{ v4.scripts(build, "home") }}

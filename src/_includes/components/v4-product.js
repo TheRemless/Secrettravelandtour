@@ -477,6 +477,8 @@ function productPage(p, ctx) {
     seo: p.seo, h1: nb(p.h1), lead: p.lead, promise: p.promise || "",
     keyFacts: facts.hero,
     price: pr ? { amount: pr.amount, unit: p.price.unit } : null,
+    // Sous le prix du haut : ce qui se paie en plus, quand la fiche le dit (parc national, entrée de village).
+    extraNote: fee ? "National park fee extra" + (pick && pick.feesCash ? ", in cash" : "") : fact(p, "Village entrance fee") ? "Village entrance fee extra" : "",
     hero: ctx.hero,
     pick,
     programme: prog,

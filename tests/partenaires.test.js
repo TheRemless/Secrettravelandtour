@@ -127,7 +127,8 @@ test("galeries : chaque fiche montre sa photo déclarée, avec un texte alternat
   for (const [slug, id] of Object.entries(CARD)) {
     const doc = fs.readFileSync(path.join(site, "tours", slug, "index.html"), "utf8");
     const ph = photos.find((x) => x.id === id);
-    const hero = doc.split('class="phero__ph"')[1].split("</picture>")[0];
+    // Refonte C2b (13.12.2026) : la photo déclarée ouvre la rangée de photos du haut.
+    const hero = doc.split('class="pgal pgal--')[1].split("</picture>")[0];
     assert.ok(hero.includes(`alt="${ph.alt.replace(/'/g, "&#39;")}"`), `${slug} : photo du haut`);
   }
 });
