@@ -19,12 +19,12 @@ const PHOTOS = JSON.parse(fs.readFileSync(path.join(DATA, "photos-v3.json"), "ut
 const BEST_CARDS = require("./bestSellers.json").cards;
 
 // Dossier de chaque fiche : tours/ (bateaux) ou activities/.
-const BOATS = ["4-islands", "koh-rok-koh-haa", "koh-phi-phi", "sunset-dinner-raft", "sunset-plankton-kayak", "sunset-longtail-half-day", "sunrise-raft", "fishing-trip", "mangroves"];
+const BOATS = ["4-islands", "koh-rok-koh-haa", "koh-phi-phi", "around-koh-lanta", "sunset-dinner-raft", "sunset-plankton-kayak", "sunset-longtail-half-day", "sunrise-raft", "fishing-trip", "mangroves"];
 const ACTIVITIES = ["mangrove-kayaking", "scuba-diving", "kayak", "elephant-sanctuary", "atv", "cooking-class", "batik", "go-kart"];
 const { GROUPS, groupOf: groupFor } = require("../_includes/components/groups.js");
 const groupOf = (slug) => (groupFor(slug) || {}).id || "";
 const CARD_PHOTO = {
-  "4-islands": "card-4-islands", "koh-rok-koh-haa": "card-koh-rok", "koh-phi-phi": "card-koh-phi-phi",
+  "4-islands": "card-4-islands", "koh-rok-koh-haa": "card-koh-rok", "koh-phi-phi": "card-koh-phi-phi", "around-koh-lanta": "card-around-lanta",
   mangroves: "card-mangroves", "fishing-trip": "card-fishing",
   "scuba-diving": "card-scuba", atv: "card-atv", kayak: "card-kayak", "elephant-sanctuary": "card-elephant",
   "sunset-dinner-raft": "card-sunset-raft", "sunset-plankton-kayak": "card-sunset-plankton", "sunset-longtail-half-day": "card-longtail-half-day", "sunrise-raft": "card-sunrise-raft", "mangrove-kayaking": "card-mangrove-kayak",

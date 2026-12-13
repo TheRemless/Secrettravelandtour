@@ -25,7 +25,7 @@ function files(dir) {
 
 // Les pages et données qui montraient ces prix : les trois fiches, les listes de sorties, les guides, les données publiques et llms.
 // « index.html » prend toutes les pages : les fiches des radeaux, dont les tranches valent 5,900 et 7,900 THB, en sont retirées.
-const CIBLES = () => files(SITE).filter((f) => !RADEAUX.some((r) => f.replace(SITE, "") === `/tours/${r}/index.html`)).filter((f) => /\/(tours\/(4-islands|koh-phi-phi|koh-rok-koh-haa)\/index\.html|tours\/index\.html|index\.html|guides\/[^/]+\/index\.html|cancellation\/index\.html|data\/catalog\.json|llms(-full)?\.txt)$/.test(f.replace(SITE, "")));
+const CIBLES = () => files(SITE).filter((f) => !RADEAUX.concat("around-koh-lanta").some((r) => f.replace(SITE, "") === `/tours/${r}/index.html`)).filter((f) => /\/(tours\/(4-islands|koh-phi-phi|koh-rok-koh-haa)\/index\.html|tours\/index\.html|index\.html|guides\/[^/]+\/index\.html|cancellation\/index\.html|data\/catalog\.json|llms(-full)?\.txt)$/.test(f.replace(SITE, "")));
 
 test("aucun ancien prix de longtail privé ni « +500 THB » dans les pages, les données publiques et llms.txt", () => {
   const all = CIBLES();
@@ -33,7 +33,9 @@ test("aucun ancien prix de longtail privé ni « +500 THB » dans les pages, les
   for (const f of all) {
     let s = fs.readFileSync(f, "utf8").replace(/cc698212e79400cca1a404ad4bf10b5f/g, "");
     // Radeaux privés (grille du 27.11.2026) : leurs tranches dans les données publiques et llms.txt sont hors de ce contrôle.
-    if (f.endsWith("catalog.json")) { const c = JSON.parse(s); for (const k of RADEAUX) delete c[k]; s = JSON.stringify(c); }
+    if (f.endsWith("catalog.json")) { const c = JSON.parse(s); for (const k of RADEAUX.concat("around-koh-lanta")) delete c[k]; s = JSON.stringify(c); }
+    // Tour de l'île en longtail privé (11.12.2026) : prix publié, +500 THB par personne en plus, 7 400 pour 5.
+    s = s.replace(/- Private longtail around Koh Lanta: .*\n.*\n/g, "");
     s = s.replace(/\b\d+ to \d+ people: [\d,]+ THB per raft/g, "");
     assert.doesNotMatch(s, ANCIENS, path.relative(SITE, f));
   }

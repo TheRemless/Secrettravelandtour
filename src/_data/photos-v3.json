@@ -956,6 +956,20 @@
       "url": "",
       "shot": "Guests eating on the longtail bow at sunset.",
       "ratio": "4:3"
+    },
+    {
+      "id": "card-around-lanta",
+      "usage": "Around Koh Lanta card",
+      "file": "secret/v3/card-around-lanta.webp",
+      "ratio": "4:3",
+      "position": "50% 60%",
+      "alt": "Wooden shophouses along the main street of Lanta Old Town",
+      "placeholder": false,
+      "source": "Photo déjà présente sur le site (secret/lanta-old-town.webp)",
+      "author": "Secret Travel & Tour",
+      "licence": "Propriété du client ou du partenaire, usage autorisé",
+      "url": "",
+      "shot": "Longtail off the coast of Koh Lanta, guests on board."
     }
   ]
 }
