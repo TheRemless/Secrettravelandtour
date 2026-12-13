@@ -530,7 +530,7 @@ html:not(.js) .map__lit { stroke-dashoffset: 0; }
   .map svg { height: clamp(270px, 40vh, 340px); }
   .story__map figcaption { font-size: 11px; margin-top: 4px; }
   .map__lbl { font-size: 23px; stroke-width: 7px; }
-  .map__lbl--big { font-size: 34px; }
+  .map__lbl--big { font-size: 26px; }
   .map__lbl.is-on { stroke-width: 13px; }
   .map__scale-t { font-size: 20px; }
   .story__step { padding-bottom: 40px; }
