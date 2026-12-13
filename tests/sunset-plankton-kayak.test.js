@@ -61,3 +61,10 @@ test("tour de l'île : 6 900 pour 1 à 4, 500 par personne en plus, page avec pr
   const html = fs.readFileSync(path.join(__dirname, "..", "_site", "tours", "around-koh-lanta", "index.html"), "utf8");
   for (const s of ["6,900", "500", "07:00", "15:00", "Lanta Old Town", "Kantiang", "Lung Sod", "Siri Lanta"]) assert.ok(html.includes(s), s);
 });
+
+test("tour de l'île : 10 personnes au plus, bébés compris, aucun total au-delà", () => {
+  assert.equal(atotal(10, []), 9900);
+  assert.equal(atotal(11, []), undefined);
+  assert.equal(P.tooMany(around.options[0], 9, [2, 6]), 11);
+  assert.equal(P.tooMany(around.options[0], 4, []), 0);
+});

@@ -329,6 +329,8 @@
     var tiered = q && (option.prices || []).filter(function (r) { return r.group; }).length > 1;
     if (q && tiered && q.lines.length === 1) return "Estimated total: " + thb(q.total) + " (" + q.lines[0][0] + ")";
     if (q) return "Estimated total: " + thb(q.total);
+    var full = option && PRICE && PRICE.tooMany ? PRICE.tooMany(option, state.adults, state.childAges) : 0;
+    if (full) return "Group of " + full + " people, the boat takes " + option.maxPeople + " at most";
     // Au-delà de la dernière tranche (radeau à plus de 8) : pas de prix écrit, il est donné sur WhatsApp.
     var over = option && PRICE && PRICE.overTiers ? PRICE.overTiers(option, state.adults, state.childAges) : 0;
     if (over) return "Price: on request, group of " + over + " people";

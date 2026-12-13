@@ -25,6 +25,14 @@
       "value": "Longtail, for your group only"
     },
     {
+      "label": "Group",
+      "value": "Up to 10 people"
+    },
+    {
+      "label": "Park and entrance fees",
+      "value": "None to pay"
+    },
+    {
       "label": "Lunch",
       "value": "Included, at Kantiang Bay"
     }
@@ -40,7 +48,7 @@
       "label": "Private longtail around Koh Lanta",
       "kind": "private",
       "boat": "longtail",
-      "note": "The price covers the boat for 1 to 4 people. Each extra person adds 500 THB, so 5 people pay 7,400 THB.",
+      "note": "The price covers the boat for 1 to 4 people. Each extra person adds 500 THB, up to 10 people on board.",
       "prices": [
         {
           "label": "1 to 4 people, the boat",
@@ -57,7 +65,8 @@
           "supplement": true,
           "unit": "per person"
         }
-      ]
+      ],
+      "maxPeople": 10
     }
   ],
   "day": [
@@ -112,7 +121,7 @@
   "faq": [
     {
       "q": "How much for a bigger group?",
-      "a": "6,900 THB covers the boat for up to 4 people. Each extra person adds 500 THB."
+      "a": "6,900 THB covers the boat for up to 4 people. Each extra person adds 500 THB. The boat takes 10 people at most."
     },
     {
       "q": "Do we share the boat?",
@@ -121,6 +130,10 @@
     {
       "q": "Is lunch included?",
       "a": "Yes. Lunch at Kantiang Bay is included, with drinking water and seasonal fruit."
+    },
+    {
+      "q": "Is there a park or entrance fee to pay?",
+      "a": "No. This trip has no park fee and no entrance fee."
     },
     {
       "q": "What time does the day start and end?",
@@ -166,12 +179,14 @@
     {
       "field": "photos",
       "from": "photo de Lanta Old Town déjà présente sur le site ; le flyer est un visuel généré, non repris"
+    },
+    {
+      "field": "options[].maxPeople, facts[Group, Park and entrance fees]",
+      "from": "Jérémy, 13.12.2026 : 10 personnes au plus, aucun droit d'entrée ni frais de parc"
     }
   ],
   "todo": [
-    "TODO(client): nombre maximum de personnes sur le bateau.",
-    "TODO(client): droit d'entrée du village ou frais de parc éventuels, inclus ou non.",
-    "TODO(client): vraies photos du prestataire (bateau, mangrove)."
+    "TODO(client): vraies photos du prestataire (bateau, sortie). La photo de Old Town ne représente pas l'activité, ne pas publier avec."
   ],
   "refPrefix": "ARKL"
 }
