@@ -703,5 +703,13 @@
   "prestation": null,
   "gestion": null,
   "note": "Prestation à créer dans Gestion (uuid à venir), prix de vente fixé par Jérémy le 26.11.2026"
+ },
+ "around-koh-lanta|Private longtail around Koh Lanta|1 to 4 people, the boat": {
+  "prestation": "c3b86bba-8eb6-41c5-a554-ecd86110901c",
+  "gestion": "Around Koh Lanta by private longtail, full day, private (1-4 guests)"
+ },
+ "around-koh-lanta|Private longtail around Koh Lanta|Each extra person": {
+  "prestation": "81ce39c5-c247-4b0e-a8a0-9b81f1b9a321",
+  "gestion": "Around Koh Lanta by private longtail, additional person"
  }
 }

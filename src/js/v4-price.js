@@ -47,10 +47,18 @@
     return n > max ? n : 0;
   }
 
-  // option : { prices: [{label, amount, ages?, group?, supplement?}], priceOnRequest?, groupFrom? }
+  // Capacité écrite d'un bateau (option.maxPeople) : chaque personne à bord compte, bébés compris. Au-delà, aucun total
+  // n'est donné. Renvoie la taille du groupe dans ce cas, sinon 0.
+  function tooMany(option, adults, ages) {
+    var max = option && option.maxPeople;
+    var n = (adults || 0) + (ages || []).length;
+    return max && n > max ? n : 0;
+  }
+
+  // option : { prices: [{label, amount, ages?, group?, supplement?}], priceOnRequest?, groupFrom?, maxPeople? }
   // Renvoie { total, lines: [[libellé, montant]], unpriced: [âges], perBoat } ou null (prix sur WhatsApp).
   function estimate(option, adults, ages, addons) {
-    if (!option || option.priceOnRequest || !(option.prices || []).length) return null;
+    if (!option || option.priceOnRequest || !(option.prices || []).length || tooMany(option, adults, ages)) return null;
     var rows = option.prices;
     var kids = (ages || []).filter(function (a) { return a !== "" && a !== null && a !== undefined; }).map(Number);
     var lines = [];
@@ -204,5 +212,5 @@
     return { total: total, text: parts.join(" + ") + " = " + thb(total) };
   }
 
-  return { thb: thb, estimate: estimate, quote: quote, parkCash: parkCash, adultFrom: adultFrom, groupSize: groupSize, overTiers: overTiers };
+  return { thb: thb, estimate: estimate, quote: quote, parkCash: parkCash, adultFrom: adultFrom, groupSize: groupSize, overTiers: overTiers, tooMany: tooMany };
 });

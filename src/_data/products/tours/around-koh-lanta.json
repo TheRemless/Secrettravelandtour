@@ -1,0 +1,192 @@
+{
+  "slug": "around-koh-lanta",
+  "url": "/tours/around-koh-lanta/",
+  "brand": "secret",
+  "template": "boat",
+  "name": "Around Koh Lanta by private longtail",
+  "seo": {
+    "title": "Around Koh Lanta by Longtail | Secret Travel & Tour",
+    "metaDescription": "A full day around Koh Lanta on your own longtail: mangrove, Lanta Old Town, bays and lunch at Kantiang Bay. 6,900 THB for 1 to 4 people."
+  },
+  "h1": "A full day around Koh Lanta on your own longtail",
+  "lead": "The mangrove, two hours on foot in Lanta Old Town, Bamboo Bay and Nui Bay, lunch at Kantiang Bay and the Siri Lanta Bridge. The boat and its captain are for your group only, from 07:00 to 15:00.",
+  "promise": "Mangrove, Old Town, bays and lunch at Kantiang",
+  "facts": [
+    {
+      "label": "Duration",
+      "value": "Full day"
+    },
+    {
+      "label": "Hours",
+      "value": "07:00 to 15:00"
+    },
+    {
+      "label": "Boat",
+      "value": "Longtail, for your group only"
+    },
+    {
+      "label": "Group",
+      "value": "Up to 10 people"
+    },
+    {
+      "label": "Park and entrance fees",
+      "value": "None to pay"
+    },
+    {
+      "label": "Lunch",
+      "value": "Included, at Kantiang Bay"
+    }
+  ],
+  "price": {
+    "from": 6900,
+    "currency": "THB",
+    "unit": "per boat, 1 to 4 people"
+  },
+  "options": [
+    {
+      "id": "private-longtail",
+      "label": "Private longtail around Koh Lanta",
+      "kind": "private",
+      "boat": "longtail",
+      "note": "The price covers the boat for 1 to 4 people. Each extra person adds 500 THB, up to 10 people on board.",
+      "prices": [
+        {
+          "label": "1 to 4 people, the boat",
+          "amount": 6900,
+          "group": {
+            "min": 1,
+            "max": 4
+          },
+          "unit": "per boat"
+        },
+        {
+          "label": "Each extra person",
+          "amount": 500,
+          "supplement": true,
+          "unit": "per person"
+        }
+      ],
+      "maxPeople": 10
+    }
+  ],
+  "day": [
+    {
+      "options": [
+        "private-longtail"
+      ],
+      "title": "The day around the island",
+      "steps": [
+        {
+          "time": "07:00",
+          "text": "Pickup at your hotel and transfer to the boat."
+        },
+        {
+          "label": "Mangrove",
+          "text": "Into the mangrove forest by longtail. Look out for monkeys."
+        },
+        {
+          "label": "Old Town",
+          "text": "About two hours on foot in Lanta Old Town."
+        },
+        {
+          "label": "Bays",
+          "text": "Bamboo Bay and Nui Bay."
+        },
+        {
+          "label": "Lunch",
+          "text": "Lunch on the beach at Kantiang Bay."
+        },
+        {
+          "label": "Koh Lanta Noi",
+          "text": "A stop at Lung Sod Beach."
+        },
+        {
+          "label": "Bridge",
+          "text": "A look at the Siri Lanta Bridge."
+        },
+        {
+          "time": "15:00",
+          "text": "Drop-off at your hotel."
+        }
+      ]
+    }
+  ],
+  "included": [
+    "Pickup and drop-off at your hotel",
+    "The longtail and its captain for your group only",
+    "Lunch",
+    "Drinking water and fresh seasonal fruit",
+    "Travel accident insurance"
+  ],
+  "faq": [
+    {
+      "q": "How much for a bigger group?",
+      "a": "6,900 THB covers the boat for up to 4 people. Each extra person adds 500 THB. The boat takes 10 people at most."
+    },
+    {
+      "q": "Do we share the boat?",
+      "a": "No. The longtail and its captain are for your group only."
+    },
+    {
+      "q": "Is lunch included?",
+      "a": "Yes. Lunch at Kantiang Bay is included, with drinking water and seasonal fruit."
+    },
+    {
+      "q": "Is there a park or entrance fee to pay?",
+      "a": "No. This trip has no park fee and no entrance fee."
+    },
+    {
+      "q": "What time does the day start and end?",
+      "a": "From 07:00 to 15:00, with transfers from and to your hotel."
+    }
+  ],
+  "photos": [
+    {
+      "slot": "hero",
+      "status": "keep",
+      "file": "secret/v3/card-around-lanta.webp",
+      "alt": "Bow of a longtail boat with flower garlands and coloured ribbons, moored in clear shallow water",
+      "shot": "Longtail off the coast of Koh Lanta, guests on board."
+    }
+  ],
+  "related": [
+    "/tours/4-islands/",
+    "/tours/mangroves/",
+    "/tours/sunset-longtail-half-day/"
+  ],
+  "schema": {
+    "type": "TouristTrip",
+    "places": [
+      "Lanta Old Town",
+      "Kantiang Bay",
+      "Koh Lanta Noi",
+      "Siri Lanta Bridge"
+    ]
+  },
+  "sources": [
+    {
+      "field": "price, options",
+      "from": "prix de vente donné par Anaïs le 11.12.2026 (6 900 pour 1 à 4, 500 par personne en plus), prix client des 500 confirmé par Jérémy le 13.12.2026"
+    },
+    {
+      "field": "facts, included",
+      "from": "message d'Anaïs du 11.12.2026 (07:00 à 15:00, déjeuner, fruits, transferts, eau, assurance, bateau privé avec capitaine) et flyer transmis le même jour"
+    },
+    {
+      "field": "day, lead",
+      "from": "flyer transmis par Jérémy le 13.12.2026 : mangrove et singes, deux heures à Old Town, Bamboo Bay et Nui Bay, déjeuner à Kantiang Bay, plage de Lung Sod, pont Siri Lanta"
+    },
+    {
+      "field": "photos",
+      "from": "Photo réelle déjà présente sur le site (secret/longtail-4x3.webp), en attendant celles du prestataire (13.12.2026) ; le flyer est un visuel généré, non repris"
+    },
+    {
+      "field": "options[].maxPeople, facts[Group, Park and entrance fees]",
+      "from": "Jérémy, 13.12.2026 : 10 personnes au plus, aucun droit d'entrée ni frais de parc"
+    }
+  ],
+  "todo": [
+    "TODO(client): vraies photos du prestataire (bateau, sortie). La photo actuelle montre un longtail d'un autre opérateur."
+  ],
+  "refPrefix": "ARKL"
+}
