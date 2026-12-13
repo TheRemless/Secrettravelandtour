@@ -253,7 +253,10 @@ module.exports = async function () {
   const homeData = {
     seo: {
       title: "Secret Travel & Tour | Koh Lanta Trips and Transfers",
-      metaDescription: `Boat trips, island activities and transfers on Koh Lanta. 4 Islands from ${bySlug["4-islands"].price.amount}, Koh Rok from ${bySlug["koh-rok-koh-haa"].price.amount}. Book on WhatsApp.`
+      // Une sortie sans prix d'appel (retiré ou sur demande depuis Gestion) n'est pas citée.
+      metaDescription: ["Boat trips, island activities and transfers on Koh Lanta.",
+        [["4 Islands", "4-islands"], ["Koh Rok", "koh-rok-koh-haa"]].filter(([, s]) => bySlug[s].price).map(([n, s]) => `${n} from ${bySlug[s].price.amount}`).join(", ").replace(/.$/, "$&."),
+        "Book on WhatsApp."].filter(Boolean).join(" ")
     },
     h1: home.h1.replace("Koh Lanta", "Koh\u00a0Lanta"),
     // Une phrase : le comment (site.json booking). Le quoi est dans le titre et dans les trois sorties juste dessous.
@@ -296,7 +299,7 @@ module.exports = async function () {
     product: four,
     seo: {
       title: "4 Islands Tour from Koh Lanta | Secret Travel & Tour",
-      metaDescription: `Emerald Cave, Koh Ngai and two snorkelling stops, by longtail or speedboat. Join-in from ${view.thb(four.price.from)}, private boats on request, hotel pickup included.`
+      metaDescription: `Emerald Cave, Koh Ngai and two snorkelling stops, by longtail or speedboat. ${four.price ? `Join-in from ${view.thb(four.price.from)}, private` : "Private"} boats on request, hotel pickup included.`
     },
     hero: await photo("four-hero"),
     // Galerie : la grande à gauche, quatre petites, la grotte en hauteur à droite (photo verticale, voir .gal--four).

@@ -55,7 +55,7 @@ eleventyExcludeFromCollections: true
       <p class="lead">{{ D.lead }}</p>
       <div class="hero-act">
         <a class="btn btn--gold" href="{{ fallback }}" data-book="" data-track="hero">Check availability</a>
-        <p class="hero-note"><span class="hero-price">{{ D.price.label }}</span> per vehicle, depending on stops and hours.</p>
+        <p class="hero-note">{% if D.price %}<span class="hero-price">{{ D.price.label }}</span> per vehicle, depending on stops and hours.{% else %}Price on WhatsApp.{% endif %}</p>
         {{ tx.googleLine(T.rating) }}
       </div>
     </div>

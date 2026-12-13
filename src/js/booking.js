@@ -294,8 +294,9 @@
   }
   function countsOf(state, option) {
     if (!option || !option.counts) return [];
+    var closed = option.counts.closed || [];
     return option.counts.rows.map(function (label, i) {
-      return { label: label, n: Number((state.counts || {})[option.id + "/" + i]) || 0 };
+      return { label: label, n: closed.indexOf(i) > -1 ? 0 : Number((state.counts || {})[option.id + "/" + i]) || 0 };
     }).filter(function (c) { return c.n > 0; });
   }
 

@@ -188,7 +188,7 @@
             <legend>{{ o.counts.label }}</legend>
             {%- for r in o.counts.rows %}
             {%- set nk = "n-" + o.id + "-" + loop.index0 %}
-            <div class="count">
+            <div class="count"{% if o.counts.closed and loop.index0 in o.counts.closed %} hidden{% endif %}>
               <label for="book-{{ nk }}">{{ r }}{% if o.counts.prices[loop.index0] %}<small>{{ o.counts.prices[loop.index0] }}</small>{% endif %}</label>
               <div class="stepper">
                 <button type="button" data-step="-1" data-for="{{ nk }}" aria-label="One less, {{ r | lower }}">&minus;</button>

@@ -51,6 +51,12 @@ const shared = P("secret-transfers/shared-minivan");
 const elephant = P("activities/elephant-sanctuary");
 const speedboat = P("secret-transfers/speedboat-ferry");
 
+// Un prix de ligne publié depuis Gestion peut être « sur demande » (pas de montant) ou retiré (pas de ligne) : la phrase
+// perd la partie qui le citait, un tableau dit « On request ».
+const amountOf = (r) => (typeof r.amount === "number" ? thb(r.amount) : "On request");
+const priced = (t) => (/THB$/.test(t || "") ? t : "");
+const num = (t) => (priced(t) ? Number(t.replace(/[^\d]/g, "")) : 0);
+
 // Prix « enfant » et gratuité d'une option, tels que la fiche les donne (libellés « Child, 4 to 11 », « Child under 4 »).
 function childOf(p, optionId) {
   const o = opt(p, optionId);
@@ -59,11 +65,11 @@ function childOf(p, optionId) {
   const ages = child ? (child.label.match(/(\d+) to (\d+)/) || []) : [];
   return {
     ages: ages.length ? `${ages[1]} to ${ages[2]}` : "",
-    price: child ? thb(child.amount) : "",
+    price: child ? amountOf(child) : "",
     free: free ? "Under " + (free.label.match(/under (\d+)/i) || [])[1] : ""
   };
 }
-const adultOf = (p, optionId) => thb(row(opt(p, optionId), /^(Adult|Per person)/).amount);
+const adultOf = (p, optionId) => { const r = row(opt(p, optionId), /^(Adult|Per person)/); return r.label ? amountOf(r) : ""; };
 const parkFee = (p) => fact(p, "National park fee").replace(/, not included$/, "");
 // « 400 THB per adult, 200 THB per child » : les deux montants du fait « National park fee », sans les âges.
 const feeShort = (p) => { const m = parkFee(p).match(/([\d,]+ THB) per adult.*?([\d,]+ THB) per child/); return m ? `${m[1]} per adult and ${m[2]} per child` : parkFee(p); };
@@ -156,12 +162,12 @@ const g1 = {
   short: "Krabi Airport to Koh Lanta",
   seo: {
     title: "Krabi Airport to Koh Lanta: How to Get There | Secret Travel",
-    metaDescription: `Private minivan from ${thb(kbv.price.thb)} per vehicle, about 2 to 3 hours door to door, or a shared minivan. How the transfer works, the ferry and the way back.`
+    metaDescription: `Private minivan${kbv.price ? ` from ${thb(kbv.price.thb)} per vehicle` : ""}, about 2 to 3 hours door to door, or a shared minivan. How the transfer works, the ferry and the way back.`
   },
   card: "Private or shared minivan, the ferry, the way back.",
   photo: "home-transfers",
   answer: [
-    `The simplest way is a private minivan from the arrivals hall to your hotel. The drive takes ${kbv.product.route.drive} and costs ${lc(kbv.price.label)} per vehicle.`,
+    `The simplest way is a private minivan from the arrivals hall to your hotel. The drive takes ${kbv.product.route.drive}${kbv.price ? ` and costs ${lc(kbv.price.label)} per vehicle` : ""}.`,
     "A shared minivan is the other option: you share the seats with other passengers, and we give you the price on WhatsApp."
   ],
   sections: [
@@ -174,7 +180,7 @@ const g1 = {
           head: ["", "Private minivan", "Shared minivan"],
           rows: [
             ["Who travels", "Your group only", "Other passengers too"],
-            ["Price", `${kbv.price.label} per vehicle`, "On WhatsApp"],
+            ["Price", kbv.price ? `${kbv.price.label} per vehicle` : "On WhatsApp", "On WhatsApp"],
             ["Seats", seatsLine(), "Per seat"],
             ["Drive time", cap(kbv.product.route.drive), "Longer if it stops for other passengers"],
             ["At the airport", "The driver waits in the arrivals hall with a sign showing your name", "The driver may not be able to wait for you"],
@@ -209,7 +215,7 @@ const g1 = {
       id: "phuket",
       h: "Landing in Phuket instead?",
       blocks: [
-        { p: `From Phuket Airport the private minivan takes ${hkt.product.route.drive}, ${lc(hkt.price.label)} per vehicle. Same meeting point in the arrivals hall.` }
+        { p: `From Phuket Airport the private minivan takes ${hkt.product.route.drive}${hkt.price ? `, ${lc(hkt.price.label)} per vehicle` : ""}. Same meeting point in the arrivals hall.` }
       ]
     }
   ],
@@ -230,38 +236,57 @@ const g1 = {
 
 const trip = (p, optionId) => ({ adult: adultOf(p, optionId), ...childOf(p, optionId) });
 const fourL = trip(four, "join-in-longtail"), fourS = trip(four, "join-in-speedboat"), rokS = trip(rok, "join-in-speedboat"), phiS = trip(phi, "join-in-speedboat");
+const islandMeta = [
+  priced(fourL.adult) && `4 Islands from ${fourL.adult}`,
+  ...(priced(rokS.adult) && rokS.adult === phiS.adult ? [`Koh Rok and Phi Phi from ${rokS.adult}`]
+    : [priced(rokS.adult) && `Koh Rok from ${rokS.adult}`, priced(phiS.adult) && `Phi Phi from ${phiS.adult}`])
+].filter(Boolean).join(", ");
+// « The cheapest » n'est écrit que si les trois prix sont connus et que la 4 Islands est bien la moins chère.
+const fourCheapest = num(fourL.adult) > 0 && [rokS, phiS].every((t) => num(t.adult) > num(fourL.adult));
+const byBoat = (parts) => parts.filter(([v]) => v).map(([v, boat]) => `${v} by ${boat}`).join(", ");
+const fourChildAges = fourL.ages || fourS.ages;
+const fourChild = byBoat([[fourL.price, "longtail"], [fourS.price, "speedboat"]]);
+const childCell = (t) => (t.price ? `${t.price}, ages ${t.ages}` : "On request");
+// Sortie partagée retirée depuis Gestion : sa colonne quitte le tableau (cols[i] va avec la colonne i + 1).
+const colonnes = (cols, lignes) => lignes.map((r) => r.filter((_, i) => i === 0 || cols[i - 1].offert));
+const joinIn = [
+  Boolean(opt(four, "join-in-longtail").id || opt(four, "join-in-speedboat").id),
+  Boolean(opt(rok, "join-in-speedboat").id),
+  Boolean(opt(phi, "join-in-speedboat").id)
+].map((offert) => ({ offert }));
+const nJoinIn = joinIn.filter((c) => c.offert).length;
 const g2 = {
   slug: "4-islands-koh-rok-or-koh-phi-phi",
   title: "Which island trip from Koh Lanta? 4 Islands, Koh Rok or Koh Phi Phi",
   short: "4 Islands, Koh Rok or Koh Phi Phi",
   seo: {
     title: "4 Islands, Koh Rok or Phi Phi? | Secret Travel & Tour",
-    metaDescription: `The three island days from Koh Lanta side by side: price, children, season and park fees. 4 Islands from ${fourL.adult}, Koh Rok and Phi Phi from ${rokS.adult}.`
+    metaDescription: `The three island days from Koh Lanta side by side: price, children, season and park fees.${islandMeta ? ` ${islandMeta}.` : ""}`
   },
   card: "The three island days side by side: price, children, season.",
   photo: "four-gallery-islets",
   answer: [
-    `All three are full days with hotel pickup, lunch and snorkelling gear. The 4 Islands is the cheapest, from ${fourL.adult} by longtail, with the Emerald Cave on Koh Mook.`,
+    `All three are full days with hotel pickup, lunch and snorkelling gear.${fourCheapest ? ` The 4 Islands is the cheapest, from ${fourL.adult} by longtail, with the Emerald Cave on Koh Mook.` : ""}`,
     `Koh Rok is the snorkelling trip and only runs from ${lc(fact(rok, "Season"))}. Koh Phi Phi is the trip for Maya Bay and Pileh Lagoon.`
   ],
   sections: [
     {
       id: "compare",
-      h: "The three trips side by side",
+      h: nJoinIn < 3 ? "The trips side by side" : "The three trips side by side",
       blocks: [
         { table: {
           caption: "Join-in island trips from Koh Lanta, prices per person",
-          head: ["", four.name, rok.name, phi.name],
-          rows: [
+          head: colonnes(joinIn, [["", four.name, rok.name, phi.name]])[0],
+          rows: colonnes(joinIn, [
             ["What you see", four.promise, rok.promise.replace(/, mid-October to mid-May$/, ""), phi.promise],
-            ["Adult, join-in", `${fourL.adult} by longtail, ${fourS.adult} by speedboat`, `${rokS.adult} by speedboat`, `${phiS.adult} by speedboat`],
-            ["Child", `${fourL.price} by longtail, ${fourS.price} by speedboat, ages ${fourL.ages}`, `${rokS.price}, ages ${rokS.ages}`, `${phiS.price}, ages ${phiS.ages}`],
-            ["Under 4", ...[fourL, rokS, phiS].map((t) => (t.free ? "Free" : "Child rate"))],
+            ["Adult, join-in", byBoat([[fourL.adult, "longtail"], [fourS.adult, "speedboat"]]) || "On request", byBoat([[rokS.adult, "speedboat"]]) || "On request", byBoat([[phiS.adult, "speedboat"]]) || "On request"],
+            ["Child", fourChild ? `${fourChild}${fourChildAges ? `, ages ${fourChildAges}` : ""}` : "On request", childCell(rokS), childCell(phiS)],
+            ["Under 4", ...[fourL, rokS, phiS].map((t) => (t.free ? "Free" : t.price ? "Child rate" : "On request"))],
             ["Boat", fact(four, "Boat"), fact(rok, "Boat"), fact(phi, "Boat")],
             ["Season", "Ask us for your dates", fact(rok, "Season"), "Ask us for your dates"],
             ["Hotel pickup", fact(four, "Hotel pickup"), fact(rok, "Hotel pickup"), fact(phi, "Hotel pickup")],
             ["National park fee, cash", parkFee(four), parkFee(rok), parkFee(phi)]
-          ]
+          ])
         } },
         { p: "Each of the three also runs as a private longtail for your group only, priced per boat on the trip page." }
       ]
@@ -271,7 +296,7 @@ const g2 = {
       h: "Which one for you",
       blocks: [
         { dl: [
-          ["A first island day, or a smaller budget", `The 4 Islands by longtail, from ${fourL.adult}. Children under 4 go free.`],
+          ...(opt(four, "join-in-longtail").id ? [["A first island day, or a smaller budget", `The 4 Islands by longtail${priced(fourL.adult) ? `, from ${fourL.adult}` : ""}. Children under 4 go free.`]] : []),
           ["Snorkelling first", `Koh Rok and Koh Haa, from ${lc(fact(rok, "Season"))}. The crossing takes ${lc(fact(rok, "Crossing"))}. Out of season, ask us which trip runs on your dates.`],
           ["Maya Bay and the famous views", `Koh Phi Phi, ${lc(fact(phi, "Crossing"))}. Maya Bay has its own rules set by the national park, and the stop depends on the day and the season.`]
         ] }
@@ -291,6 +316,7 @@ const g2 = {
   on: ["/tours/4-islands/", "/tours/koh-rok-koh-haa/", "/tours/koh-phi-phi/"]
 };
 
+const lantaFrom = routes.filter((r) => /Koh Lanta/.test(r.name) && r.price && !r.price.approx).map((r) => r.price.thb);
 const g3 = {
   slug: "getting-around-koh-lanta",
   title: "Getting around Koh Lanta: songthaew taxi and private minivan",
@@ -315,7 +341,7 @@ const g3 = {
           head: ["", "Price", "Book"],
           rows: [
             ["Songthaew taxi, your group only", "On WhatsApp", '<a class="link" href="/taxi/songthaew/">Songthaew taxis</a>'],
-            ["Private minivan, airports and other towns", "From " + thb(Math.min(...routes.filter((r) => /Koh Lanta/.test(r.name) && r.price && !r.price.approx).map((r) => r.price.thb))) + " per vehicle", '<a class="link" href="/taxi/">Private transfers</a>']
+            ["Private minivan, airports and other towns", lantaFrom.length ? "From " + thb(Math.min(...lantaFrom)) + " per vehicle" : "On WhatsApp", '<a class="link" href="/taxi/">Private transfers</a>']
           ]
         } }
       ]
@@ -332,7 +358,7 @@ const g3 = {
       id: "leave",
       h: "Leaving the island",
       blocks: [
-        { p: `Outside Koh Lanta we always book a private minivan. Krabi Airport is ${kbv.product.route.drive} away, ${lc(kbv.price.label)} per vehicle. The speedboats from Sala Dan pier go to ${fact(speedboat, "Destinations").split("; ")[0].split(", ").slice(0, 4).join(", ")} and more islands.` }
+        { p: `Outside Koh Lanta we always book a private minivan. Krabi Airport is ${kbv.product.route.drive} away${kbv.price ? `, ${lc(kbv.price.label)} per vehicle` : ""}. The speedboats from Sala Dan pier go to ${fact(speedboat, "Destinations").split("; ")[0].split(", ").slice(0, 4).join(", ")} and more islands.` }
       ]
     }
   ],
@@ -348,23 +374,35 @@ const g3 = {
 // Enfants : une ligne par sortie, prix et âges lus dans l'option la moins chère qui a un tarif enfant.
 const kidRow = (p, optionId, extra = "") => {
   const c = childOf(p, optionId);
-  return { slug: p.slug, name: p.name, url: p.url, adult: adultOf(p, optionId), child: c.price, ages: c.ages, free: c.free, extra };
+  // Option retirée depuis Gestion : la sortie quitte le tableau.
+  if (!opt(p, optionId).id) return null;
+  return { slug: p.slug, name: p.name, url: p.url, adult: adultOf(p, optionId) || "On request", child: c.price || "On request", ages: c.ages, free: c.free, extra };
 };
 const atv = P("activities/atv"), batik = P("activities/batik"), cooking = P("activities/cooking-class");
 const mangroves = P("tours/mangroves"), kayak = P("activities/mangrove-kayaking"), sunrise = P("tours/sunrise-raft"), kart = P("activities/go-kart");
 const atvPass = row(opt(atv, "track-30-min"), /^Child passenger/);
 // Radeau au lever du soleil (grille du 27.11.2026) : un prix par radeau selon la taille du groupe ; dès 3 ans, chaque enfant compte comme une personne, les moins de 3 ans sont gratuits.
-const raftTiers = opt(sunrise, "raft-sunrise").prices.filter((r) => r.group);
+const raftTiers = (opt(sunrise, "raft-sunrise").prices || []).filter((r) => r.group && typeof r.amount === "number");
 const raftLow = raftTiers[0], raftTop = raftTiers[raftTiers.length - 1];
+const raftFor = (r) => thb(r.amount) + " for " + r.group.min + " to " + r.group.max;
+const raftPrice = !raftLow ? "On request" : raftFor(raftLow) + " people" + (raftTop === raftLow ? "" : ", up to " + raftFor(raftTop));
 const kids = [
   kidRow(four, "join-in-longtail", "Full day, lunch on the beach"),
   kidRow(mangroves, "longtail-half-day", "Half day"),
   kidRow(kayak, "mangrove-kayak-half-day", "Half day"),
   kidRow(elephant, "programme-a", cap(fact(elephant, "Children").replace(/^4–10 child rate, under 4 free, /, ""))),
   kidRow(batik, "morning-or-afternoon", "Your canvas comes back the next day"),
-  { slug: "sunrise-raft", name: sunrise.name, url: sunrise.url, adult: thb(raftLow.amount) + " for " + raftLow.group.min + " to " + raftLow.group.max + " people, up to " + thb(raftTop.amount) + " for " + raftTop.group.min + " to " + raftTop.group.max, child: "Counts as one person from age 3", ages: "3 and over", free: "", extra: "Private raft, one price for the whole raft. Children under 3 are free. From age 3, each child counts as one person." },
-  { slug: "atv", name: atv.name, url: atv.url, adult: adultOf(atv, "track-30-min"), child: thb(atvPass.amount) + " as a passenger", ages: "3 to 12", free: "", extra: fact(atv, "Ages") }
-];
+  { slug: "sunrise-raft", name: sunrise.name, url: sunrise.url, adult: raftPrice, child: "Counts as one person from age 3", ages: "3 and over", free: "", extra: "Private raft, one price for the whole raft. Children under 3 are free. From age 3, each child counts as one person." },
+  opt(atv, "track-30-min").id ? { slug: "atv", name: atv.name, url: atv.url, adult: adultOf(atv, "track-30-min") || "On request", child: typeof atvPass.amount === "number" ? thb(atvPass.amount) + " as a passenger" : "On request", ages: "3 to 12", free: "", extra: fact(atv, "Ages") } : null
+].filter(Boolean);
+const kartDouble = row(opt(kart, "10-minutes"), /^Small double/);
+const snorkel = (() => {
+  const o = opt(P("activities/scuba-diving"), "snorkelling-on-dive-boat");
+  if (!o.id) return null;
+  const c = row(o, /^Child, \d/), n = row(o, /^Nanny/);
+  const children = typeof c.amount === "number" ? `Children from ${(c.label.match(/(\d+ to \d+)/) || [])[1]} pay ${thb(c.amount)}, under 5 come free` : "Children under 5 come free";
+  return children + (typeof n.amount === "number" ? `, and a nanny can stay on board for ${thb(n.amount)}.` : ".");
+})();
 const g4 = {
   slug: "koh-lanta-with-kids",
   title: "Koh Lanta with kids: trips that work for families",
@@ -388,7 +426,7 @@ const g4 = {
           caption: "Child rates from the trip pages, per person unless stated",
           byRow: true,
           head: ["Trip", "Adult", "Child", "Ages", "Note"],
-          rows: kids.map((k) => [`<a class="link" href="${k.url}">${k.name}</a>`, k.adult, k.child, k.ages + (k.free ? `, ${lc(k.free)} free` : ""), k.extra])
+          rows: kids.map((k) => [`<a class="link" href="${k.url}">${k.name}</a>`, k.adult, k.child, [k.ages, k.free && `${lc(k.free)} free`].filter(Boolean).join(", "), k.extra])
         } },
         { p: "National park fees on the island trips also have a child rate, paid in cash on the island. Each trip page lists them." }
       ]
@@ -399,8 +437,8 @@ const g4 = {
       blocks: [
         { dl: [
           [cooking.name, fact(cooking, "Children") + "."],
-          [kart.name, "Double-seat karts take an adult and a child side by side, " + thb(row(opt(kart, "10-minutes"), /^Small double/).amount) + " for 10 minutes."],
-          ["Snorkelling on the dive boat", (() => { const o = opt(P("activities/scuba-diving"), "snorkelling-on-dive-boat"); const c = row(o, /^Child, \d/), n = row(o, /^Nanny/); return `Children from ${(c.label.match(/(\d+ to \d+)/) || [])[1]} pay ${thb(c.amount)}, under 5 come free, and a nanny can stay on board for ${thb(n.amount)}.`; })()]
+          [kart.name, "Double-seat karts take an adult and a child side by side" + (typeof kartDouble.amount === "number" ? ", " + thb(kartDouble.amount) + " for 10 minutes." : ".")],
+          ...(snorkel ? [["Snorkelling on the dive boat", snorkel]] : [])
         ] }
       ]
     },
@@ -445,6 +483,9 @@ function words(g) {
   return parts.join(" ").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
 }
 
+// Plus aucune sortie partagée : le tableau n'a plus rien à comparer.
+if (!nJoinIn) g2.sections = g2.sections.filter((x) => x.id !== "compare");
+
 const list = [g1, g2, g3, g4].map((g) => ({
   ...g,
   url: `/guides/${g.slug}/`,
@@ -475,6 +516,7 @@ const jsonLd = {
 };
 
 module.exports = {
+  testables: { colonnes },
   about,
   jsonLd,
   hub,
