@@ -16,7 +16,7 @@ const nb = (s) => String(s).replace(/\b(Koh|Ko|Ao) (\S+)/g, "$1 $2");
 const { helpOf } = require("../src/_includes/components/v4-product.js");
 
 const FICHES = ["tours/4-islands", "tours/koh-rok-koh-haa", "tours/koh-phi-phi", "tours/around-koh-lanta", "tours/mangroves", "tours/fishing-trip", "tours/sunset-dinner-raft",
-  "tours/sunrise-raft", "activities/mangrove-kayaking", "activities/elephant-sanctuary", "activities/kayak", "activities/cooking-class",
+  "tours/sunrise-raft", "activities/mangrove-kayaking", "activities/sunset-mangrove-kayak", "activities/elephant-sanctuary", "activities/kayak", "activities/cooking-class",
   "activities/scuba-diving", "activities/atv", "activities/batik", "activities/go-kart", "secret-transfers/speedboat-ferry"].map(P);
 
 test("chaque question de la fiche est sur la page, dans les questions ou sous la journée de son cours", () => {

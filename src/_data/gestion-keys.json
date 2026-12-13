@@ -711,5 +711,9 @@
  "around-koh-lanta|Private longtail around Koh Lanta|Each extra person": {
   "prestation": "81ce39c5-c247-4b0e-a8a0-9b81f1b9a321",
   "gestion": "Around Koh Lanta by private longtail, additional person"
+ },
+ "sunset-mangrove-kayak|Sunset mangrove kayaking and glowing plankton|Adult": {
+  "prestation": "85639f2b-9442-4b54-befb-70dca5b397bb",
+  "gestion": "Sunset mangrove kayaking and glowing plankton"
  }
 }
