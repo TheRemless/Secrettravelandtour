@@ -144,6 +144,9 @@ html:has(.tray:not([hidden])) .toast { bottom: calc(88px + var(--bar)); }
   .brand { gap: 8px; flex: 0 1 auto; }
   .brand img { height: 38px; }
   .brand b { font-size: 21px; white-space: normal; }
+  /* Liste de sorties affichée : le nom reste sur une ligne. */
+  .has-trips .brand b { font-size: 18px; white-space: nowrap; }
+  .has-trips .brand img { height: 34px; }
   .menu-btn { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border: 0; background: none; border-radius: var(--r); }
   .menu-btn svg { width: 24px; height: 24px; }
   .tabbar { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; z-index: 39; left: 0; right: 0; bottom: 0; height: var(--bar); padding-bottom: env(safe-area-inset-bottom); background: var(--white); border-top: 1px solid var(--line); }
@@ -151,6 +154,7 @@ html:has(.tray:not([hidden])) .toast { bottom: calc(88px + var(--bar)); }
   .tabbar svg { width: 22px; height: 22px; }
   .tabbar a[aria-current="page"] { color: var(--sea); }
   .toast { bottom: calc(var(--bar) + 12px); }
+  .tray { bottom: calc(var(--bar) + 8px); }
 }
 
 /* Menu mobile : glisse depuis l'en-tête qui l'a ouvert */

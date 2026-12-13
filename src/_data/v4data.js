@@ -120,7 +120,7 @@ async function card(slug) {
     price: pr ? { amount: pr.amount, unit: p.price.unit, from: p.price.from } : null,
     bestSeller: BEST_CARDS.includes(slug),
     // Filtres de /tours/ (tripFilters.json) : une sortie absente arrête le build.
-    when: FILTERS[slug].when.join(" "), boats: FILTERS[slug].boat.join(" "),
+    when: FILTERS[slug].when.join(" "), boats: FILTERS[slug].boat.join(" "), pairs: (FILTERS[slug].pairs || []).join(" "),
     photo: await photo(CARD_PHOTO[slug])
   };
 }

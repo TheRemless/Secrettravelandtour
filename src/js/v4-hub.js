@@ -19,7 +19,10 @@
   var has = function (card, attr, v) { return !v || (" " + card.getAttribute(attr) + " ").indexOf(" " + v + " ") > -1; };
 
   function visible() {
-    var list = order.filter(function (c) { return has(c, "data-when", st.when) && has(c, "data-boats", st.boat); });
+    var list = order.filter(function (c) {
+      if (st.when && st.boat && c.hasAttribute("data-pairs")) return has(c, "data-pairs", st.when + ":" + st.boat);
+      return has(c, "data-when", st.when) && has(c, "data-boats", st.boat);
+    });
     if (st.sort) list = list.slice().sort(function (a, b) {
       var pa = Number(a.getAttribute("data-from")) || Infinity, pb = Number(b.getAttribute("data-from")) || Infinity;
       if (pa === pb) return 0;
