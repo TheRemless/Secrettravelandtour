@@ -145,7 +145,7 @@
       "slot": "hero",
       "status": "keep",
       "file": "secret/v3/card-around-lanta.webp",
-      "alt": "Wooden shophouses along the main street of Lanta Old Town",
+      "alt": "Bow of a longtail boat with flower garlands and coloured ribbons, moored in clear shallow water",
       "shot": "Longtail off the coast of Koh Lanta, guests on board."
     }
   ],
@@ -178,7 +178,7 @@
     },
     {
       "field": "photos",
-      "from": "photo de Lanta Old Town déjà présente sur le site ; le flyer est un visuel généré, non repris"
+      "from": "Photo réelle déjà présente sur le site (secret/longtail-4x3.webp), en attendant celles du prestataire (13.12.2026) ; le flyer est un visuel généré, non repris"
     },
     {
       "field": "options[].maxPeople, facts[Group, Park and entrance fees]",
@@ -186,7 +186,7 @@
     }
   ],
   "todo": [
-    "TODO(client): vraies photos du prestataire (bateau, sortie). La photo de Old Town ne représente pas l'activité, ne pas publier avec."
+    "TODO(client): vraies photos du prestataire (bateau, sortie). La photo actuelle montre un longtail d'un autre opérateur."
   ],
   "refPrefix": "ARKL"
 }

@@ -24,4 +24,4 @@ Source : `src/_data/site.json`
 
 Source : `src/_data/products/tours/around-koh-lanta.json`
 
-- vraies photos du prestataire (bateau, sortie). La photo de Old Town ne représente pas l'activité, ne pas publier avec.
+- vraies photos du prestataire (bateau, sortie). La photo actuelle montre un longtail d'un autre opérateur.
