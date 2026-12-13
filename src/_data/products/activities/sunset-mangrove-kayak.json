@@ -6,19 +6,31 @@
   "name": "Sunset mangrove kayak and plankton",
   "seo": {
     "title": "Sunset Mangrove Kayak, Koh Lanta | Secret Travel & Tour",
-    "metaDescription": "Kayak the Thung Yee Peng mangrove on Koh Lanta at sunset, then look for glowing plankton once it is dark. 990 THB per adult."
+    "metaDescription": "Three hours by kayak in the Thung Yee Peng mangrove on Koh Lanta: sunset, then glowing plankton after dark. Hotel transfer included. 990 THB per adult."
   },
   "h1": "Sunset mangrove kayaking and glowing plankton",
-  "lead": "Paddle a kayak through the Thung Yee Peng mangrove as the sun goes down, then stay on the water after dark to look for the plankton that glows.",
+  "lead": "Three hours by kayak in the Thung Yee Peng mangrove. You paddle out in the late afternoon, watch the sun go down from the water, then look for the glowing plankton after dark. Hotel transfer is included.",
   "promise": "Kayak at sunset, glowing plankton after dark",
   "facts": [
+    {
+      "label": "Duration",
+      "value": "3 hours"
+    },
+    {
+      "label": "Hotel pickup",
+      "value": "Between 16:00 and 17:00"
+    },
     {
       "label": "Where",
       "value": "Thung Yee Peng, east coast of Koh Lanta"
     },
     {
-      "label": "When",
-      "value": "At sunset, then after dark"
+      "label": "Group",
+      "value": "From 2 people"
+    },
+    {
+      "label": "Village entrance fee",
+      "value": "40 THB per adult, 20 THB per child from 4 to 11, not included"
     }
   ],
   "price": {
@@ -36,21 +48,42 @@
           "amount": 990,
           "unit": "per person"
         }
+      ],
+      "note": "The trip runs from 2 people.",
+      "notIncludedFees": [
+        {
+          "label": "Village entrance fee, adults",
+          "amount": 40,
+          "unit": "per person"
+        },
+        {
+          "label": "Village entrance fee, children 4 to 11",
+          "amount": 20,
+          "unit": "per person"
+        }
       ]
     }
   ],
   "faq": [
     {
       "q": "Will we see the glowing plankton?",
-      "a": "The plankton is a natural sight that shows once it is dark. We cannot promise how bright it will be on your evening."
+      "a": "It shows once it is dark, and how much you see depends on natural conditions. We cannot promise how bright it will be on your evening."
+    },
+    {
+      "q": "Can one person book?",
+      "a": "The trip runs from 2 people. Send us your date on WhatsApp if you are travelling alone."
+    },
+    {
+      "q": "What time is the pickup?",
+      "a": "Between 16:00 and 17:00 at your hotel. The trip lasts 3 hours from 17:00."
+    },
+    {
+      "q": "Is the village entrance fee included?",
+      "a": "No. Thung Yee Peng village charges 40 THB per adult and 20 THB per child from 4 to 11, paid on the spot."
     },
     {
       "q": "How is it different from the longtail plankton trip?",
       "a": "The sunset longtail and plankton kayak is a private boat with a barbecue dinner, priced per boat. This one is a mangrove kayak trip priced per person."
-    },
-    {
-      "q": "What time do we start, and what is included?",
-      "a": "Send us your date on WhatsApp and we confirm the pickup time and what the price covers."
     }
   ],
   "photos": [
@@ -79,8 +112,8 @@
       "from": "demande de Jérémy du 13.12.2026 : « Sun set mangrove kayaking + glowing plankton », vente 990 THB ; « par adulte » à confirmer"
     },
     {
-      "field": "facts, lead",
-      "from": "lieu de l'annonce de référence donnée par Jérémy le 13.12.2026 (Thung Yee Peng, Koh Lanta) ; l'annonce elle-même n'a pas pu être lue et aucun texte ni photo n'en est repris"
+      "field": "lead, facts, options[].note, options[].notIncludedFees, day, included, beforeYouBook, faq",
+      "from": "annonce de référence donnée par Jérémy le 13.12.2026, lue dans le navigateur le même jour (durée 3 heures, départ 17:00 le 20.12, prise en charge 0 à 60 minutes avant sur Koh Lanta, guide anglophone, matériel de sécurité, éclairage, assurance, eau, roti, droit d'entrée non compris, 2 participants au moins, contre-indications, répulsif). Texte réécrit, aucune photo reprise. 20 THB enfant comme sur le reste du site."
     },
     {
       "field": "photos, photos-v3.json",
@@ -88,10 +121,51 @@
     }
   ],
   "todo": [
-    "TODO(client): nom du prestataire de cette sortie (obligatoire avant publication).",
+    "TODO(client): confirmer que le prestataire de l'annonce de référence est bien le nôtre : durée, horaires, inclus, minimum de 2 et contre-indications viennent de cette annonce (obligatoire avant publication).",
     "TODO(client): confirmer que 990 THB est par personne, tarif enfant et âge minimum.",
-    "TODO(client): horaires de prise en charge et de retour, ce qui est inclus, droit d'entrée du village de Thung Yee Peng, nombre maximum et minimum de personnes, sortie partagée ou privée.",
     "TODO(client): vraies photos de la sortie (kayaks au coucher du soleil ou de nuit). La photo actuelle est prise de jour."
   ],
-  "refPrefix": "SMKP"
+  "refPrefix": "SMKP",
+  "day": [
+    {
+      "options": [
+        "sunset-kayak-plankton"
+      ],
+      "title": "The evening by kayak",
+      "steps": [
+        {
+          "label": "Pickup",
+          "text": "We collect you at your hotel between 16:00 and 17:00 and drive to the mangrove."
+        },
+        {
+          "time": "17:00",
+          "text": "Into the kayaks with your guide, along the mangrove channels."
+        },
+        {
+          "label": "Sunset",
+          "text": "The sun goes down while you are still on the water."
+        },
+        {
+          "label": "After dark",
+          "text": "Kayaking at night to look for the glowing plankton."
+        },
+        {
+          "label": "Back",
+          "text": "Paddle back to the pier, then the transfer to your hotel."
+        }
+      ]
+    }
+  ],
+  "included": [
+    "Hotel transfer both ways, within the Koh Lanta area",
+    "English-speaking guide",
+    "Safety equipment and lights",
+    "Insurance",
+    "Drinking water",
+    "Roti, the Thai pancake"
+  ],
+  "beforeYouBook": {
+    "health": "Not suitable for people with heart problems or insect allergies.",
+    "bring": "Insect repellent for the mangrove."
+  }
 }

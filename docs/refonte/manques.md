@@ -2,13 +2,13 @@
 
 Fichier généré par `scripts/manques.mjs` à chaque `npm run build`, à partir des `TODO(client)` de `src/_data/site.json` et `src/_data/products/`. Ne pas le modifier à la main : corriger la donnée source, puis relancer le build.
 
-7 points sur 3 pages. Une information absente n'est pas affichée sur le site (00-BRIEF §9).
+6 points sur 3 pages. Une information absente n'est pas affichée sur le site (00-BRIEF §9).
 
 | Page | Points |
 |---|---|
 | Commun aux deux marques | 2 |
 | Around Koh Lanta by private longtail (/tours/around-koh-lanta/) | 1 |
-| Sunset mangrove kayak and plankton (/tours/sunset-mangrove-kayak/) | 4 |
+| Sunset mangrove kayak and plankton (/tours/sunset-mangrove-kayak/) | 3 |
 
 ## Commun
 
@@ -31,7 +31,6 @@ Source : `src/_data/products/tours/around-koh-lanta.json`
 
 Source : `src/_data/products/activities/sunset-mangrove-kayak.json`
 
-- nom du prestataire de cette sortie (obligatoire avant publication).
+- confirmer que le prestataire de l'annonce de référence est bien le nôtre : durée, horaires, inclus, minimum de 2 et contre-indications viennent de cette annonce (obligatoire avant publication).
 - confirmer que 990 THB est par personne, tarif enfant et âge minimum.
-- horaires de prise en charge et de retour, ce qui est inclus, droit d'entrée du village de Thung Yee Peng, nombre maximum et minimum de personnes, sortie partagée ou privée.
 - vraies photos de la sortie (kayaks au coucher du soleil ou de nuit). La photo actuelle est prise de jour.
