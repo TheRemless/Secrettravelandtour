@@ -20,14 +20,14 @@ const BEST_CARDS = require("./bestSellers.json").cards;
 
 // Dossier de chaque fiche : tours/ (bateaux) ou activities/.
 const BOATS = ["4-islands", "koh-rok-koh-haa", "koh-phi-phi", "around-koh-lanta", "sunset-dinner-raft", "sunset-plankton-kayak", "sunset-longtail-half-day", "sunrise-raft", "fishing-trip", "mangroves"];
-const ACTIVITIES = ["mangrove-kayaking", "scuba-diving", "kayak", "elephant-sanctuary", "atv", "cooking-class", "batik", "go-kart"];
+const ACTIVITIES = ["mangrove-kayaking", "sunset-mangrove-kayak", "scuba-diving", "kayak", "elephant-sanctuary", "atv", "cooking-class", "batik", "go-kart"];
 const { GROUPS, groupOf: groupFor } = require("../_includes/components/groups.js");
 const groupOf = (slug) => (groupFor(slug) || {}).id || "";
 const CARD_PHOTO = {
   "4-islands": "card-4-islands", "koh-rok-koh-haa": "card-koh-rok", "koh-phi-phi": "card-koh-phi-phi", "around-koh-lanta": "card-around-lanta",
   mangroves: "card-mangroves", "fishing-trip": "card-fishing",
   "scuba-diving": "card-scuba", atv: "card-atv", kayak: "card-kayak", "elephant-sanctuary": "card-elephant",
-  "sunset-dinner-raft": "card-sunset-raft", "sunset-plankton-kayak": "card-sunset-plankton", "sunset-longtail-half-day": "card-longtail-half-day", "sunrise-raft": "card-sunrise-raft", "mangrove-kayaking": "card-mangrove-kayak",
+  "sunset-dinner-raft": "card-sunset-raft", "sunset-plankton-kayak": "card-sunset-plankton", "sunset-longtail-half-day": "card-longtail-half-day", "sunrise-raft": "card-sunrise-raft", "mangrove-kayaking": "card-mangrove-kayak", "sunset-mangrove-kayak": "card-sunset-mangrove-kayak",
   "cooking-class": "card-cooking", batik: "card-batik", "go-kart": "card-go-kart"
 };
 // Galerie de chaque fiche : ids de photos-v3.json, dans l'ordre d'affichage (la première est la grande vignette).

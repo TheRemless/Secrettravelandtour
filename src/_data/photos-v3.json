@@ -970,6 +970,20 @@
       "licence": "Propriété du client ou du partenaire, usage autorisé",
       "url": "",
       "shot": "Longtail off the coast of Koh Lanta, guests on board."
+    },
+    {
+      "id": "card-sunset-mangrove-kayak",
+      "usage": "Sunset mangrove kayak card",
+      "file": "secret/v3/card-sunset-mangrove-kayak.webp",
+      "ratio": "4:3",
+      "position": "50% 50%",
+      "alt": "Kayaks side by side on the water along the mangrove roots at Thung Yee Peng",
+      "placeholder": false,
+      "source": "Recadrage de card-mangrove-kayak (site du partenaire kayak, accord donné à Jérémy le 10.11.2026)",
+      "author": "Secret Travel & Tour",
+      "licence": "Propriété du client ou du partenaire, usage autorisé",
+      "url": "",
+      "shot": "Kayaks in the mangrove at dusk."
     }
   ]
 }
