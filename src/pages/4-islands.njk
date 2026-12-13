@@ -18,7 +18,7 @@ permalink: /tours/4-islands/
 {%- set withBooking = true -%}
 {%- set fallback = v4.waHref(c.number, t.fallback) -%}
 {%- set preloadImg = f4.hero -%}
-{%- set preloadSizes = "(min-width: 900px) 56vw, 100vw" -%}
+{%- set preloadSizes = d.heroSizes[f4.photos.top.length] -%}
 <!DOCTYPE html>
 <html lang="en-GB" data-refonte data-page="four">
 <head>
@@ -32,7 +32,7 @@ permalink: /tours/4-islands/
   {#- Une seule visionneuse pour toutes les photos. La réservation d'abord ; puis la journée du bateau choisi, qui
       se suit sur la carte en faisant défiler (v4-four.js), et les infos pratiques en onglets. -#}
   <div class="pc" data-gal data-gal-lb>
-  {{ vp.hero(t, c, fallback, t.single, "Choose a date", "", f4.photos) }}
+  {{ vp.hero(t, c, fallback, t.single, "Choose a date", "", f4.photos, preloadSizes) }}
   {{ vp.pick(t, c) }}
   <section class="sec story" id="day" aria-labelledby="day-h"><div class="wrap">
     <div class="story__head">

@@ -100,6 +100,7 @@
   if (saved) { fromDraft(saved); if (saved.option || saved.adults !== 2 || (saved.childAges || []).length) touched = true; }
   function writeDraft() {
     var draft = readDraft() || B.emptyState({});
+    delete draft.whenOnly;
     draft.option = st.option; draft.adults = st.adults; draft.childAges = st.childAges.slice(); draft.addons = st.addons.slice();
     draft.choices = Object.assign({}, draft.choices || {}, st.choices);
     draft.counts = draft.counts || {};
@@ -144,7 +145,9 @@
   }
   function setWhen(patch, from) {
     Object.keys(patch).forEach(function (k) { when[k] = patch[k]; });
-    var draft = readDraft() || B.emptyState({});
+    var draft = readDraft();
+    // Brouillon né de la date ou de l'hôtel seuls : la feuille garde le droit de reprendre le groupe donné ailleurs.
+    if (!draft) { draft = B.emptyState({}); draft.whenOnly = true; }
     draft.dateChoice = when.dateChoice; draft.dateOther = when.dateOther; draft.pickup = when.pickup;
     try { localStorage.setItem(KEY, B.makeDraft(draft, new Date())); } catch (e) { /* stockage indisponible */ }
     drawWhen(from);

@@ -986,7 +986,8 @@
       if (saved) Object.keys(saved).forEach(function (k) { if (k in state) state[k] = saved[k]; });
       // Brouillon d'avant le 17.11.2026 : un seul champ « name », partagé en prénom et nom.
       if (saved && saved.name && !saved.firstName && !saved.lastName) Object.assign(state, splitName(saved.name));
-      return Boolean(saved);
+      // « whenOnly » : la page n'a noté que la date ou l'hôtel (v4-product.js), le groupe n'a pas été choisi.
+      return Boolean(saved) && !saved.whenOnly;
     }
 
     // Première ouverture de cette fiche : le nom, l'hôtel et le groupe déjà donnés ailleurs dans la visite ne se retapent pas.

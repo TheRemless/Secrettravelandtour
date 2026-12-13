@@ -102,6 +102,8 @@ https://wa.me/{{ number }}{% if text %}?text={{ text | urlencode }}{% endif %}
   {%- set more = [
     { id: "home", label: "Home", href: "/" },
     { id: "trips", label: "All trips", href: "/tours/" },
+    { id: "islands", label: "Islands", href: "/tours/#islands" },
+    { id: "mangrove", label: "Mangroves", href: "/tours/#mangroves" },
     { id: "land", label: "On land", href: "/tours/#on-land" },
     { id: "speedboat", label: "Speedboat", href: "/tours/speedboat/" },
     { id: "transfers", label: "Transfers", href: "/transfers/" }

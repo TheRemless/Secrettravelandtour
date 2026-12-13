@@ -40,7 +40,7 @@
       e.preventDefault();
       var id = t.getAttribute("data-tab");
       if (id === current) return;
-      history.replaceState(null, "", id === "sea" ? location.pathname : "#" + id);
+      history.replaceState(null, "", location.pathname + location.search + (id === "sea" ? "" : "#" + id));
       show(id);
       toTop();
     });

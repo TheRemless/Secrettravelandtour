@@ -351,6 +351,7 @@ html:not(.js) .chart { display: none; }
 .place:hover small, .place:hover small b, .place.is-on small, .place.is-on small b, .place:hover svg, .place.is-on svg { color: var(--white); }
 .chart__hint { position: absolute; left: 32px; top: 24px; font-size: 15px; color: var(--ink-mute); pointer-events: none; }
 .chart__credit { position: absolute; right: 12px; bottom: 8px; font-size: 12px; color: var(--ink-mute); pointer-events: none; }
+@media (max-height: 500px) and (min-width: 700px) { .chart { height: 340px; margin-top: 16px; } }
 @media (max-width: 699px) {
   .chart { height: 440px; margin-top: 16px; }
   .place { gap: 6px; padding: 4px 6px 4px 8px; }

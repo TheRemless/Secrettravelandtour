@@ -12,16 +12,16 @@
 
 {#- Haut de fiche (refonte C2b) : jusqu'à trois photos, puis le titre avec son accroche et ses faits à gauche, le prix
     d'appel et le bouton à droite (dessous au téléphone). Les photos sont numérotées pour la visionneuse. -#}
-{% macro hero(t, c, fallback, book, cta="Choose a date", side="", ph="") %}
+{% macro hero(t, c, fallback, book, cta="Choose a date", side="", ph="", sizes="(min-width: 900px) 400px, 100vw") %}
 <section class="wrap phero{% if not t.hero %} phero--np{% endif %}" aria-labelledby="h1">
   {%- if ph and ph.top.length > 1 %}
   <div class="pgal pgal--{{ ph.top.length }}">
     {%- for p in ph.top %}
-    <a class="gal__item press" href="{{ p.fallback or p.src }}" data-gal-i="{{ loop.index0 }}" data-full="{{ p.fallback or p.src }}" data-w="{{ p.width }}" data-h="{{ p.height }}" aria-label="Open photo {{ loop.index }} of {{ ph.all.length }}: {{ p.alt }}">{{ v4.photo(p, "(min-width: 900px) 400px, 100vw", loop.first) }}</a>
+    <a class="gal__item press" href="{{ p.fallback or p.src }}" data-gal-i="{{ loop.index0 }}" data-full="{{ p.fallback or p.src }}" data-w="{{ p.width }}" data-h="{{ p.height }}" aria-label="Open photo {{ loop.index }} of {{ ph.all.length }}: {{ p.alt }}">{{ v4.photo(p, sizes, loop.first, "", "trip-photo" if loop.first else "") }}</a>
     {%- endfor %}
   </div>
   {%- elif t.hero %}
-  <div class="pgal pgal--1">{{ v4.photo(t.hero, "(min-width: 900px) 1200px, 100vw", true, "", "trip-photo") }}</div>
+  <div class="pgal pgal--1">{{ v4.photo(t.hero, sizes, true, "", "trip-photo") }}</div>
   {%- endif %}
   <div class="phero__row">
     <div class="phero__text">
