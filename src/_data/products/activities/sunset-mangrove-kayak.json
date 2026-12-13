@@ -113,7 +113,7 @@
     },
     {
       "field": "lead, facts, options[].note, options[].notIncludedFees, day, included, beforeYouBook, faq",
-      "from": "annonce de référence donnée par Jérémy le 13.12.2026, lue dans le navigateur le même jour (durée 3 heures, départ 17:00 le 20.12, prise en charge 0 à 60 minutes avant sur Koh Lanta, guide anglophone, matériel de sécurité, éclairage, assurance, eau, roti, droit d'entrée non compris, 2 participants au moins, contre-indications, répulsif). Texte réécrit, aucune photo reprise. 20 THB enfant comme sur le reste du site."
+      "from": "annonce de référence donnée par Jérémy le 13.12.2026, publiée par le prestataire de la sortie (confirmé par Jérémy le même jour), lue dans le navigateur : durée 3 heures, départ 17:00 le 20.12, prise en charge 0 à 60 minutes avant sur Koh Lanta, guide anglophone, matériel de sécurité, éclairage, assurance, eau, roti, droit d'entrée non compris, 2 participants au moins, contre-indications, répulsif. Texte réécrit, aucune photo reprise. 20 THB enfant : contrat 2026-2027 du prestataire."
     },
     {
       "field": "photos, photos-v3.json",
@@ -121,7 +121,6 @@
     }
   ],
   "todo": [
-    "TODO(client): confirmer que le prestataire de l'annonce de référence est bien le nôtre : durée, horaires, inclus, minimum de 2 et contre-indications viennent de cette annonce (obligatoire avant publication).",
     "TODO(client): confirmer que 990 THB est par personne, tarif enfant et âge minimum.",
     "TODO(client): vraies photos de la sortie (kayaks au coucher du soleil ou de nuit). La photo actuelle est prise de jour."
   ],
