@@ -15,7 +15,7 @@ const thb = (n) => Number(n).toLocaleString("en-GB") + " THB";
 const cfgOf = (doc) => JSON.parse(doc.match(/<script type="application\/json" id="book-data">([\s\S]*?)<\/script>/)[1]);
 const outsideSheet = (doc) => doc.replace(/<dialog class="sheet" id="book"[\s\S]*?<\/dialog>/, "");
 
-const TOURS = ["tours/koh-rok-koh-haa", "tours/koh-phi-phi", "tours/mangroves", "tours/fishing-trip", "tours/sunset-dinner-raft", "tours/sunrise-raft", "activities/mangrove-kayaking", 
+const TOURS = ["tours/koh-rok-koh-haa", "tours/koh-phi-phi", "tours/around-koh-lanta", "tours/mangroves", "tours/fishing-trip", "tours/sunset-dinner-raft", "tours/sunrise-raft", "activities/mangrove-kayaking", "activities/sunset-mangrove-kayak", 
   "activities/elephant-sanctuary", "activities/kayak", "activities/cooking-class", "activities/scuba-diving", "activities/atv", "activities/batik", "activities/go-kart"].map(P);
 const RENTAL = P("rental");
 const SPEED = P("secret-transfers/speedboat-ferry");
@@ -109,7 +109,8 @@ test("message : chaque option donne le produit, l'option, ses sous-variantes et 
       const msg = B.buildMessage(cfg, st);
       const lines = msg.split("\n");
       // La demande ouvre le message ; ni référence ni page (10.11.2026).
-      assert.equal(lines[0], `Booking request: ${p.name} – ${o.title}`, `${p.slug} ${o.id}`);
+      // Une option peut porter son propre nom de demande (tour de l'île en songthaew, 14.12.2026).
+      assert.equal(lines[0], `Booking request: ${o.product || p.name} – ${o.title}`, `${p.slug} ${o.id}`);
       assert.doesNotMatch(msg, /Ref:|Page:/, `${p.slug} ${o.id} : ni référence ni page`);
       // Une option à compteurs (pilotes, karts) : ses compteurs disent qui vient, sans seconde ligne « Guests ».
       assert.match(msg, /\nDate: \w{3} \d+ Nov 2026\n/);

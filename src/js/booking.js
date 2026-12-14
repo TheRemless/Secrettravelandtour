@@ -330,6 +330,8 @@
     var tiered = q && (option.prices || []).filter(function (r) { return r.group; }).length > 1;
     if (q && tiered && q.lines.length === 1) return "Estimated total: " + thb(q.total) + " (" + q.lines[0][0] + ")";
     if (q) return "Estimated total: " + thb(q.total);
+    var full = option && PRICE && PRICE.tooMany ? PRICE.tooMany(option, state.adults, state.childAges) : 0;
+    if (full) return "Group of " + full + " people, the boat takes " + option.maxPeople + " at most";
     // Au-delà de la dernière tranche (radeau à plus de 8) : pas de prix écrit, il est donné sur WhatsApp.
     var over = option && PRICE && PRICE.overTiers ? PRICE.overTiers(option, state.adults, state.childAges) : 0;
     if (over) return "Price: on request, group of " + over + " people";
@@ -500,7 +502,7 @@
       if (clean(state.pickup)) lines.push("Hotel on Koh Lanta: " + clean(state.pickup));
     } else {
       var option = findOption(config, state.option);
-      lines.push("Booking request: " + config.product + (option ? " – " + option.title : ""));
+      lines.push("Booking request: " + ((option && option.product) || config.product) + (option ? " – " + option.title : ""));
       if (option && option.departure) lines.push("Departure: from " + option.departure + ", pickup at your hotel in " + option.departure);
       choiceLines(option, state).forEach(function (l) { lines.push(l); });
       if (date) lines.push("Date: " + formatDate(date));
@@ -556,7 +558,7 @@
         lines.push("");
         lines.push(day ? formatDate(day) : "Date to choose");
       } else lines.push(""); // deux sorties le même jour : une ligne vide entre elles
-      lines.push(p.name + (option ? " – " + option.title : (p.options || []).length > 1 ? " – option to choose" : ""));
+      lines.push(((option && option.product) || p.name) + (option ? " – " + option.title : (p.options || []).length > 1 ? " – option to choose" : ""));
       choiceLines(option, it).forEach(function (l) { lines.push(l); });
       var extras = addonsOf(option, it.addons);
       if (extras.length) lines.push("Extras: " + extras.join(", "));
@@ -687,8 +689,8 @@
     var time = clean(state.time);
     return withPhone({
       brand: /VIP Taxi/i.test(config.brand || "") ? "taxi" : "secret",
-      product_id: config.productId || "",
-      product: config.product || "",
+      product_id: (option && option.productId) || config.productId || "",
+      product: (option && option.product) || config.product || "",
       option: state.option || state.route || "",
       option_label: option ? option.title : "",
       date: config.variant === "rental" ? state.dateFrom || "" : resolveDate(state.dateChoice, state.dateOther, state.today) || "",
@@ -728,8 +730,8 @@
       var q = option && PRICE && Array.isArray(option.prices) ? quoteOf(option, tripState(list, it)) : null;
       return fitBody(withPhone({
         brand: "secret",
-        product_id: String(it.slug || ""),
-        product: p.name || "",
+        product_id: String((option && option.productId) || it.slug || ""),
+        product: (option && option.product) || p.name || "",
         option: option ? option.id : "",
         option_label: option ? option.title : "",
         date: /^\d{4}-\d{2}-\d{2}$/.test(it.date || "") ? it.date : "",
@@ -985,7 +987,8 @@
       if (saved) Object.keys(saved).forEach(function (k) { if (k in state) state[k] = saved[k]; });
       // Brouillon d'avant le 17.11.2026 : un seul champ « name », partagé en prénom et nom.
       if (saved && saved.name && !saved.firstName && !saved.lastName) Object.assign(state, splitName(saved.name));
-      return Boolean(saved);
+      // « whenOnly » : la page n'a noté que la date ou l'hôtel (v4-product.js), le groupe n'a pas été choisi.
+      return Boolean(saved) && !saved.whenOnly;
     }
 
     // Première ouverture de cette fiche : le nom, l'hôtel et le groupe déjà donnés ailleurs dans la visite ne se retapent pas.
@@ -1709,6 +1712,14 @@
       showErrors({});
       show("form");
       goStep(liveSteps()[0], false);
+      // Depuis le bloc de prix d'une fiche : l'option et la date déjà choisies ne sont pas redemandées, la feuille
+      // s'ouvre sur l'étape suivante (« Back » y ramène).
+      if (trigger && trigger.hasAttribute && trigger.hasAttribute("data-calc-book")) {
+        state.today = today();
+        state.nowTime = bangkokTime(new Date());
+        var live = liveSteps();
+        if (live.length > 1 && pickStep(validate(config, state), keysByStep(live)).step !== 0) goStep(live[1], false);
+      }
       markOptions();
       doc.documentElement.classList.add("sheet-open");
       dialog.showModal();

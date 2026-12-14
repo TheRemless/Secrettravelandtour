@@ -50,6 +50,10 @@ const four = P("tours/4-islands"), rok = P("tours/koh-rok-koh-haa"), phi = P("to
 const shared = P("secret-transfers/shared-minivan");
 const elephant = P("activities/elephant-sanctuary");
 const speedboat = P("secret-transfers/speedboat-ferry");
+const rental = P("rental");
+// Traversées Phuket -> Koh Lanta, les mêmes que sur /tours/speedboat/.
+const fromPhuket = require("../_includes/components/v4-product.js").speedboatRoutes(speedboat).routes.find((r) => r.id === "from-phuket");
+if (!fromPhuket) throw new Error("guides.js : aucun départ de Phuket dans la grille des speedboats");
 
 // Un prix de ligne publié depuis Gestion peut être « sur demande » (pas de montant) ou retiré (pas de ligne) : la phrase
 // perd la partie qui le citait, un tableau dit « On request ».
@@ -323,7 +327,7 @@ const g3 = {
   short: "Getting around Koh Lanta",
   seo: {
     title: "Getting Around Koh Lanta | Secret Travel & Tour",
-    metaDescription: `How to get around Koh Lanta: songthaew taxis for your group and private minivans to leave the island.`
+    metaDescription: `How to get around Koh Lanta: songthaew taxis, scooter and car rental from ${thb(rental.price.from)} per 24 hours, and private minivans to leave the island.`
   },
   card: "Songthaew taxis on the island, minivans off the island.",
   photo: "home-transfers",
@@ -341,6 +345,7 @@ const g3 = {
           head: ["", "Price", "Book"],
           rows: [
             ["Songthaew taxi, your group only", "On WhatsApp", '<a class="link" href="/taxi/songthaew/">Songthaew taxis</a>'],
+            ["Scooter or car rental, you drive", "From " + thb(rental.price.from) + " per 24 hours", '<a class="link" href="/tours/rental/">Scooter and car rental</a>'],
             ["Private minivan, airports and other towns", lantaFrom.length ? "From " + thb(Math.min(...lantaFrom)) + " per vehicle" : "On WhatsApp", '<a class="link" href="/taxi/">Private transfers</a>']
           ]
         } }
@@ -368,6 +373,7 @@ const g3 = {
     { href: "/guides/krabi-airport-to-koh-lanta/", label: "Krabi Airport to Koh Lanta" }
   ],
   book: { title: "Need a ride?", text: "Tell us where you are staying and what you need. We reply with the price.", wa: "Hello, I need to get around Koh Lanta.\nWhere we stay: \nWhat we need: ", label: "Ask on WhatsApp" },
+  updated: "2026-12-14",
   on: ["/transfers/"]
 };
 
@@ -467,6 +473,157 @@ const g4 = {
   on: ["/tours/elephant-sanctuary/", "/tours/mangroves/", "/tours/mangrove-kayaking/", "/tours/batik/", "/tours/atv/", "/tours/go-kart/", "/tours/cooking-class/", "/tours/sunrise-raft/", "/tours/4-islands/"]
 };
 
+// Bateaux privés (14.12.2026) : un tableau de toutes les sorties où le bateau ou le radeau est pour le groupe seul.
+const around = P("tours/around-koh-lanta"), talabeng = P("tours/sunset-longtail-half-day"), plankton = P("tours/sunset-plankton-kayak");
+const fishing = P("tours/fishing-trip"), dinner = P("tours/sunset-dinner-raft");
+// Prix d'appel retiré ou sur demande depuis Gestion : le tableau dit « On WhatsApp », les phrases se passent du montant.
+const from = (p) => (p.price ? `From ${thb(p.price.from)} ${p.price.unit}` : "On WhatsApp");
+const aMontant = (p, avant) => (p.price ? `${avant}${thb(p.price.from)}` : "");
+// Phrases du guide des bateaux privés quand un seul des deux montants cités reste connu.
+const privesSeuls = [
+  around.price && `A private longtail around Koh Lanta costs from ${thb(around.price.from)} for 1 to 4 people.`,
+  fishing.price && `A private raft costs from ${thb(fishing.price.from)}.`
+].filter(Boolean);
+const tripLink = (p, label) => `<a class="link" href="${p.url}">${label || p.displayName || p.name}</a>`;
+const speedNote = opt(four, "private-speedboat").note.match(/takes up to (\d+) passengers/);
+if (!speedNote) throw new Error("guides.js : capacité du speedboat privé introuvable");
+const g5 = {
+  slug: "private-boat-tour-koh-lanta",
+  title: "Private boat tours on Koh Lanta: longtail, speedboat and raft",
+  short: "Private boat tours",
+  seo: {
+    title: "Koh Lanta Private Boat Tours: Prices | Secret Travel",
+    metaDescription: ["Private longtail, speedboat or raft on Koh Lanta, for your group only.",
+      fishing.price && around.price ? `Rafts from ${thb(fishing.price.from)}, a longtail around the island ${thb(around.price.from)} per boat.`
+        : fishing.price || around.price ? `${fishing.price ? aMontant(fishing, "Rafts from ") : aMontant(around, "A longtail around the island from ")} per boat.` : "Ask us for the price on WhatsApp."].join(" ")
+  },
+  card: "A longtail, a speedboat or a raft for your group only, with prices.",
+  photo: "gal-rok-longtail-bow",
+  updated: "2026-12-14",
+  answer: [
+    "On Koh Lanta you can have a boat to yourself: a wooden longtail, a speedboat or a wooden raft.",
+    around.price && fishing.price
+      ? `A private longtail around Koh Lanta costs from ${thb(around.price.from)} for 1 to 4 people, and a private raft from ${thb(fishing.price.from)}. The island days by private boat are priced on WhatsApp.`
+      : [...(privesSeuls.length ? privesSeuls : ["We give you the price on WhatsApp for your date and group."]), "The island days by private boat are priced on WhatsApp."].join(" ")
+  ],
+  sections: [
+    {
+      id: "prices",
+      h: "Private trips and prices",
+      blocks: [
+        { table: {
+          caption: "Private boat and raft trips from Koh Lanta",
+          byRow: true,
+          head: ["Trip", "Boat", "Price"],
+          rows: [
+            [tripLink(around), "Longtail, full day", from(around)],
+            [tripLink(talabeng), "Longtail, afternoon and sunset", from(talabeng)],
+            [tripLink(plankton), "Longtail, sunset and night kayak", from(plankton)],
+            [tripLink(sunrise), "Wooden raft, sunrise", from(sunrise)],
+            [tripLink(dinner), "Wooden raft, sunset", from(dinner)],
+            [tripLink(fishing), "Wooden raft, fishing", from(fishing)],
+            [tripLink(four), "Longtail or speedboat, full day", "On WhatsApp"],
+            [tripLink(rok), `Longtail or speedboat, ${lc(fact(rok, "Season"))}`, "On WhatsApp"],
+            [tripLink(phi), "Longtail or speedboat, full day", "On WhatsApp"]
+          ]
+        } },
+        { p: "National park fees on the island trips are not included. You pay them in cash on the island." }
+      ]
+    },
+    {
+      id: "boats",
+      h: "Longtail, speedboat or raft",
+      blocks: [
+        { dl: [
+          ["Longtail", "The wooden boat of the Andaman coast, the whole boat for your group. On the island days you choose the order of the stops."],
+          ["Speedboat", `You choose the departure time, back by 16:00 at the latest. It takes up to ${speedNote[1]} passengers plus the crew.`],
+          ["Raft", "A wooden raft for your group only, in the calm water of the mangrove and Ao Lanta, for sunrise, dinner or fishing."]
+        ] }
+      ]
+    },
+    { id: "cards", h: "Three to start with", blocks: [{ cards: ["4-islands", "koh-rok-koh-haa", "koh-phi-phi"] }] }
+  ],
+  links: [
+    { href: "/tours/", label: "Every boat trip and activity" },
+    { href: "/guides/4-islands-koh-rok-or-koh-phi-phi/", label: "4 Islands, Koh Rok or Koh Phi Phi" }
+  ],
+  book: { title: "Which boat for your group?", text: "Send your date, your group and what you would like to see. We reply with the price.", wa: "Hello, we would like a private boat.\nOur date: \nWho is coming: \nWhat we would like to see: ", label: "Ask on WhatsApp" },
+  faq: [
+    { q: "How much is a private boat tour on Koh Lanta?", a: [
+      fishing.price ? `A private raft starts at ${thb(fishing.price.from)}.` : "",
+      around.price ? `A private longtail around Koh Lanta starts at ${thb(around.price.from)} for 1 to 4 people.` : "",
+      "Island days by private longtail or speedboat are priced on WhatsApp for your date and group."
+    ].filter(Boolean).join(" ") },
+    { q: "Is the national park fee included?", a: "No. No boat operator on Koh Lanta includes it. You pay it in cash on the island." },
+    { q: "Can we go to Koh Rok by private longtail?", a: `Yes, as a private trip only, from ${lc(fact(rok, "Season"))}.` }
+  ],
+  on: ["/tours/around-koh-lanta/", "/tours/sunset-longtail-half-day/", "/tours/fishing-trip/", "/tours/sunset-plankton-kayak/"]
+};
+
+const hm = (t) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3));
+const crossings = fromPhuket.deps.map((d) => hm(d.arrives) - hm(d.time));
+if (crossings.some((m) => m !== 90)) throw new Error("guides.js : la durée Phuket -> Koh Lanta n'est plus de 1 h 30 partout");
+const g6 = {
+  slug: "phuket-to-koh-lanta",
+  title: "Phuket to Koh Lanta: speedboat or private minivan",
+  short: "Phuket to Koh Lanta",
+  seo: {
+    title: "Phuket to Koh Lanta: Speedboat and Minivan | Secret Travel",
+    metaDescription: `Speedboat from Phuket to Koh Lanta in about 1 hr 30 min, with departure times, or a private minivan from Phuket Airport${hkt.price ? ` from ${thb(hkt.price.thb)} per vehicle` : ""}.`
+  },
+  card: "Speedboat times, or a private minivan from the airport.",
+  photo: "home-final",
+  updated: "2026-12-14",
+  answer: [
+    `There are two good ways: a speedboat from Phuket, about 1 hr 30 min, or a private minivan from Phuket Airport to your hotel, ${hkt.product.route.drive}.`,
+    hkt.price ? `The speedboat fare is given on WhatsApp. The minivan costs ${lc(hkt.price.label)} per vehicle.` : "The speedboat fare and the minivan price are given on WhatsApp."
+  ],
+  sections: [
+    {
+      id: "boat",
+      h: "By speedboat",
+      blocks: [
+        { table: {
+          caption: "Speedboats from Phuket to Koh Lanta, 2026-2027 season",
+          head: ["", "Arrives on Koh Lanta"],
+          rows: fromPhuket.deps.map((d) => [`Leaves ${d.time}${d.season ? `, ${d.season} only` : ""}`, d.arrives])
+        } },
+        { p: `Most boats run from mid-October to the end of April or May. Send us your date and we tell you which ones sail. Check-in is ${lc(speedboat.timetable.checkIn.default)}.` }
+      ]
+    },
+    {
+      id: "van",
+      h: "By private minivan",
+      blocks: [
+        { p: `The minivan picks you up in the arrivals hall of Phuket Airport and drives you to your hotel, ${hkt.product.route.drive} door to door${hkt.price ? `, ${lc(hkt.price.label)} per vehicle` : ""}.` },
+        { p: faq("Is the ferry to Koh Lanta included?").replace(/^Yes, for up to (\d+) people\. /, "The ferry to Koh Lanta is included for up to $1 people. ") }
+      ]
+    },
+    {
+      id: "pick",
+      h: "Which one to take",
+      blocks: [
+        { dl: [
+          ["You land at Phuket Airport with luggage", "The minivan: one ride, from the arrivals hall to your hotel."],
+          ["You are already near Rassada pier in high season", "The speedboat: less time on the road, and the sea view."]
+        ] }
+      ]
+    }
+  ],
+  links: [
+    { href: hkt.url, label: "Phuket Airport to Koh Lanta, private minivan" },
+    { href: "/tours/speedboat/", label: "Full speedboat timetable" },
+    { href: "/guides/krabi-airport-to-koh-lanta/", label: "Krabi Airport to Koh Lanta" }
+  ],
+  book: { title: "Coming from Phuket?", text: "Send your date, your arrival time and your hotel. We reply with the price.", href: "/tours/speedboat/", label: "Book a speedboat", cta: "guide_route" },
+  faq: [
+    { q: "How long does it take from Phuket to Koh Lanta?", a: `About 1 hr 30 min by speedboat from Phuket, and ${hkt.product.route.drive} by private minivan from Phuket Airport.` },
+    { q: "Is there a speedboat from Phuket to Koh Lanta all year?", a: "Most boats run from mid-October to the end of April or May. Send us your date and we tell you which ones sail." },
+    { q: "What does the private minivan cost?", a: hkt.price ? `${cap(lc(hkt.price.label))} per vehicle from Phuket Airport.` : "We give you the price on WhatsApp." }
+  ],
+  on: ["/transfers/"]
+};
+
 // Temps de lecture : 200 mots par minute, texte visible seulement (balises retirées).
 function words(g) {
   const parts = [g.title, ...g.answer];
@@ -486,11 +643,11 @@ function words(g) {
 // Plus aucune sortie partagée : le tableau n'a plus rien à comparer.
 if (!nJoinIn) g2.sections = g2.sections.filter((x) => x.id !== "compare");
 
-const list = [g1, g2, g3, g4].map((g) => ({
+const list = [g1, g2, g3, g4, g5, g6].map((g) => ({
   ...g,
   url: `/guides/${g.slug}/`,
-  updated: UPDATED,
-  updatedLabel: new Date(UPDATED + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
+  updated: g.updated || UPDATED,
+  updatedLabel: new Date((g.updated || UPDATED) + "T12:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }),
   minutes: Math.max(2, Math.round(words(g) / 200))
 }));
 

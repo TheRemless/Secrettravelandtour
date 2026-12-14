@@ -18,7 +18,8 @@ test("/taxi/ : balise title de 60 caractères au plus, avec le mot-clé, la zone
   const title = decode(njk.match(/<title>(.*?)<\/title>/)[1]);
   assert.ok(title.length <= 60, `${title.length} caractères : ${title}`);
   assert.match(title, /Taxi/i);
-  assert.match(title, /Southern Thailand/);
+  // Search Console du 14.12.2026 : « taxi koh lanta » et « transfer krabi koh lanta » sont les recherches de la page ; la zone reste dans le h1 et la méta.
+  assert.match(title, /Krabi Airport Transfers/);
   assert.match(title, /VIP Taxi Lanta/);
 });
 
@@ -38,9 +39,8 @@ test("/taxi/ : un seul h1, qui contient le mot-clé principal", () => {
 
 test("/taxi/ : le service couvre tout le sud de la Thaïlande, Koh Lanta est la base", () => {
   assert.match(taxi.hero.lead, /Southern Thailand/);
-  // Jérémy, 11.11.2026 : la phrase des songthaews ne redit pas où on est basé ; le titre le dit.
   assert.match(taxi.hero.title, /Koh Lanta/);
-  assert.match(taxi.hero.lead, /songthaew/);
+  assert.doesNotMatch(taxi.hero.lead, /songthaew/);
   assert.match(njk, /h-routes">[^<]*Southern Thailand/);
   // Aucune question ne présente l'offre comme limitée au départ de Koh Lanta.
   // Exceptions : « to and from Koh Lanta » (les deux sens) et « Do you only drive from Koh Lanta? » (réponse : No).
@@ -136,7 +136,7 @@ test("données structurées : catalogue des services sans prix", () => {
   const ld = taxiView().jsonLd["@graph"].find((n) => n["@type"] === "TaxiService");
   assert.equal(ld.hasOfferCatalog["@type"], "OfferCatalog");
   const items = ld.hasOfferCatalog.itemListElement;
-  assert.ok(items.length >= 3);
+  assert.ok(items.length >= 2);
   assert.doesNotMatch(JSON.stringify(ld), /"price"|priceCurrency/i);
 });
 

@@ -44,19 +44,21 @@
 }
 
 :root {
-  /* Palette (§2.1) */
-  --ink: #14262B;
-  --ink-soft: #3B5551;
-  --ink-mute: #546A65;
-  --deep: #0B3B3C;
-  --deep-soft: #124B4C;
-  --sea: #0F6B61;
-  --sand: #F6EFE4;
-  --shell: #EFE2D0;
-  --line: #E3DACB;
-  --field: #7A8884;
-  --on-dark: #EEF3F1;
-  --on-dark-mute: #B5CBC6;
+  /* Palette (refonte C2b, 13.12.2026) : du blanc et un seul bleu mer avec ses nuances. Les noms d'avant restent
+     (--deep, --sand…) pour les feuilles de réservation, les guides et les pages de service. */
+  --ink: #08303F;
+  --ink-soft: #2F5364;
+  --ink-mute: #496878;
+  --deep: #0A5C7E;
+  --deep-soft: #073F57;
+  --sea: #0A5C7E;
+  --sand: #EBF4F8;
+  --shell: #DCEBF3;
+  --line: #D8E6ED;
+  --mid: #9CC2D3;
+  --field: #66899A;
+  --on-dark: #EBF4F8;
+  --on-dark-mute: #B9D5E2;
   --white: #FFFFFF;
   --wa: #25D366; /* uniquement le point de 8 px de la pastille WhatsApp */
 
@@ -80,8 +82,8 @@
   --gutter: 20px;
   --section: 56px;
   --gap: 28px;
-  --radius: 12px;
-  --radius-btn: 14px;
+  --radius: 8px;
+  --radius-btn: 8px;
   --header-h: 76px;
   --bar-h: 64px;
 }

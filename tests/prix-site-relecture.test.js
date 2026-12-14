@@ -118,7 +118,7 @@ test("S73-10 : fonction absente alors que le site en ligne porte une publication
 });
 
 test("S73-11 : un trajet d'exemple sans prix dit « Price on WhatsApp »", () => {
-  for (const f of ["src/pages/transfers.njk", "src/_includes/components/taxi-home.njk"]) assert.match(fs.readFileSync(path.join(ROOT, f), "utf8"), /\{% else %\}<(b|span class="pr")>Price on WhatsApp</, f);
+  for (const f of ["src/pages/transfers.njk", "src/_includes/components/taxi-home.njk"]) assert.match(fs.readFileSync(path.join(ROOT, f), "utf8"), /\{% else %\}(<b>|<span class="(pr|card__price)">(<b>)?)Price on WhatsApp</, f);
 });
 
 test("prix-site.json porte about_fichier par ligne", async () => {

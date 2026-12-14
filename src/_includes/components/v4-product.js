@@ -286,7 +286,7 @@ function pickOf(p, site, opts = {}) {
   const json = {
     slug: p.slug, name: p.name, sel, adultFrom: adultFrom || 12, mode: counts ? "counts" : "people",
     options: list.map((o) => ({
-      id: o.id, label: o.label, kind: o.kind || "", prices: prixCalcul(o), ...(typeof o.groupFrom === "number" ? { groupFrom: o.groupFrom } : {}), priceOnRequest: surDemande(o), feesToConfirm: Boolean(o.feesToConfirm),
+      id: o.id, label: o.label, kind: o.kind || "", prices: prixCalcul(o), ...(typeof o.groupFrom === "number" ? { groupFrom: o.groupFrom } : {}), ...(o.maxPeople ? { maxPeople: o.maxPeople } : {}), priceOnRequest: surDemande(o), feesToConfirm: Boolean(o.feesToConfirm),
       counts: o.counts ? o.counts.rows : null, ...(o.counts && o.counts.closed ? { closed: o.counts.closed } : {}), cash: o.feesToConfirm ? null : cashOf(o.notIncludedFees), advice: adviceOf(o)
     }))
   };
@@ -424,8 +424,9 @@ function includedGroups(p, optLabels) {
   if (!own) return null;
   const rest = Object.keys(optLabels).filter((id) => !own[id]);
   return [
-    // Plusieurs options partagent la liste commune (Koh Rok) : leurs noms ont déjà des virgules, le titre dit « Other trips ».
-    ...(rest.length ? [{ label: rest.length === 1 ? optLabels[rest[0]] : "Other trips", items: p.included || [] }] : []),
+    // Plusieurs options partagent la liste commune (Koh Rok) : leurs noms ont déjà des virgules, le titre nomme plutôt
+    // celles qui ont leur propre liste.
+    ...(rest.length ? [{ label: rest.length === 1 ? optLabels[rest[0]] : "All options except " + listJoin(Object.keys(own).map((id) => optLabels[id].toLowerCase())), items: p.included || [] }] : []),
     ...Object.keys(own).map((id) => ({ label: optLabels[id], items: own[id] }))
   ];
 }
@@ -474,7 +475,7 @@ function productPage(p, ctx) {
   const help = helpOf(p);
   const pick = pickOf(p, site, { help: help ? help.a : "" });
   return {
-    slug: p.slug, kind: p.template, url: p.url, name: p.name,
+    slug: p.slug, kind: p.template, url: p.url, name: p.displayName || p.name,
     // Groupe de la vignette (îles, mangrove, sur terre) : menu marqué et fil d'Ariane vers son filtre du hub.
     nav: ctx.group ? ctx.group.id : p.template === "boat" ? "boats" : "activities",
     crumb: ctx.group ? { label: ctx.group.nav, href: "/tours/#" + ctx.group.hash }
@@ -482,6 +483,8 @@ function productPage(p, ctx) {
     seo: p.seo, h1: nb(p.h1), lead: p.lead, promise: p.promise || "",
     keyFacts: facts.hero,
     price: pr ? { amount: pr.amount, unit: p.price.unit } : null,
+    // Sous le prix du haut : ce qui se paie en plus, quand la fiche le dit (parc national, entrée de village).
+    extraNote: fee ? "National park fee extra" + (pick && pick.feesCash ? ", in cash" : "") : fact(p, "Village entrance fee") ? "Village entrance fee extra" : "",
     hero: ctx.hero,
     pick,
     programme: prog,
@@ -509,12 +512,13 @@ function bookingOf(p, site) {
   const optional = /^not included/i.test(fact(p, "Transfer"));
   return {
     ...b, tripList: true,
+    ...(p.displayName ? { title: p.displayName } : {}),
     ...(optional ? { pickupRequired: false, pickupLabel: "Hotel, if you want a transfer", pickupHint: "Optional. The transfer is not included, we quote it on WhatsApp." } : {}),
     options: withForms(p, b.options).map((o) => {
       const src = (p.options || []).find((x) => x.id === o.id) || {};
       const adv = adviceOf(src);
       return {
-        ...o, prices: prixCalcul(src), ...(typeof src.groupFrom === "number" ? { groupFrom: src.groupFrom } : {}), ...(surDemande(src) ? { priceOnRequest: true } : {}),
+        ...o, prices: prixCalcul(src), ...(typeof src.groupFrom === "number" ? { groupFrom: src.groupFrom } : {}), ...(src.maxPeople ? { maxPeople: src.maxPeople } : {}), ...(surDemande(src) ? { priceOnRequest: true } : {}), ...(src.product ? { product: src.product } : {}), ...(src.productId ? { productId: src.productId } : {}),
         cash: src.feesToConfirm ? null : cashOf(src.notIncludedFees),
         ...(adv ? { advice: adv } : {}),
         ...(o.counts ? { people: o.counts.rows.every((r) => /rider|passenger|adult|child/i.test(r)) } : {})

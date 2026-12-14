@@ -1,7 +1,6 @@
-/* Hub /tours/ v4 : type et tri (les cartes qui restent glissent à leur place), titre de la grille qui compte, état dans
-   l'adresse (?type=boat&sort=asc). « Boat trips » et « Activities » du menu filtrent aussi quand on est déjà sur le hub
-   (#boat-trips, #activities, hashchange) ; le menu marque le filtre courant. Comparateur : un mode, jusqu'à trois
-   sorties, tiroir et tableau. */
+/* Hub /tours/, refonte C2b : une ligne de filtres (moment de la journée, bateau privé ou partagé), tri, nombre de
+   sorties, état dans l'adresse (?when=sunset&boat=private&sort=asc). Les cartes qui restent glissent à leur place.
+   Comparateur : un mode, jusqu'à trois sorties, tiroir et tableau. */
 (function () {
   "use strict";
   var V = window.V4;
@@ -11,20 +10,19 @@
   if (!grid) return;
   var cards = $$(".card", grid);
   var order = cards.slice();
-  // Ancres des groupes ; « boat-trips » et « activities » (anciens liens) restent comprises.
-  var HASH = { islands: "islands", mangroves: "mangrove", "on-land": "land", "boat-trips": "islands", activities: "land" };
+  var WHEN = ["", "sunrise", "full", "half", "sunset"], BOAT = ["", "private", "shared"], SORT = ["", "asc", "desc"];
   var q = new URLSearchParams(location.search);
-  var hash = location.hash.slice(1);
-  var st = { type: q.get("type") || HASH[hash] || "all", sort: q.get("sort") || "" };
-  if (["all", "islands", "mangrove", "land"].indexOf(st.type) < 0) st.type = "all";
-  if (["", "asc", "desc"].indexOf(st.sort) < 0) st.sort = "";
-  var sortEl = $("[data-sort]"), sortV = $("[data-sort-v]"), n = $("[data-hub-n]"), bar = $("[data-bar]");
+  var pick = function (list, v) { return list.indexOf(v) > -1 ? v : ""; };
+  var st = { when: pick(WHEN, q.get("when") || ""), boat: pick(BOAT, q.get("boat") || ""), sort: pick(SORT, q.get("sort") || "") };
+  var sortEl = $("[data-sort]"), sortV = $("[data-sort-v]"), n = $("[data-hub-n]"), bar = $("[data-bar]"), empty = $("[data-empty]");
   sortEl.value = st.sort;
-  // Titre de la liste selon le filtre, sans nombre (demande de Jérémy du 10.11.2026).
-  var LABEL = { all: "All trips and activities", islands: "Island trips", mangrove: "Mangrove trips", land: "On land" };
+  var has = function (card, attr, v) { return !v || (" " + card.getAttribute(attr) + " ").indexOf(" " + v + " ") > -1; };
 
   function visible() {
-    var list = order.filter(function (c) { return st.type === "all" || c.getAttribute("data-group") === st.type; });
+    var list = order.filter(function (c) {
+      if (st.when && st.boat && c.hasAttribute("data-pairs")) return has(c, "data-pairs", st.when + ":" + st.boat);
+      return has(c, "data-when", st.when) && has(c, "data-boats", st.boat);
+    });
     if (st.sort) list = list.slice().sort(function (a, b) {
       var pa = Number(a.getAttribute("data-from")) || Infinity, pb = Number(b.getAttribute("data-from")) || Infinity;
       if (pa === pb) return 0;
@@ -33,11 +31,10 @@
     });
     return list;
   }
-  // Menu (en-tête et tiroir) : « Boat trips » ou « Activities » marqué selon le filtre, rien sur « All ».
-  function markNav() {
-    var cur = st.type === "all" ? "" : st.type;
-    $$("[data-nav]").forEach(function (a) {
-      if (a.getAttribute("data-nav") === cur) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  function paintFilters() {
+    ["when", "boat"].forEach(function (k) {
+      $$('[data-seg="' + k + '"] button').forEach(function (b) { b.setAttribute("aria-pressed", b.value === st[k] ? "true" : "false"); });
+      $('[data-sel="' + k + '"]').value = st[k];
     });
   }
   function apply() {
@@ -45,51 +42,52 @@
     cards.forEach(function (c) { c.hidden = list.indexOf(c) < 0; });
     list.forEach(function (c) { grid.appendChild(c); });
     cards.filter(function (c) { return c.hidden; }).forEach(function (c) { grid.appendChild(c); });
-    n.textContent = LABEL[st.type];
+    n.textContent = list.length + (list.length === 1 ? " trip" : " trips");
+    empty.hidden = list.length > 0;
     sortV.textContent = sortEl.options[sortEl.selectedIndex].text;
-    markNav();
+    paintFilters();
     var u = new URLSearchParams();
-    if (st.type !== "all") u.set("type", st.type);
+    if (st.when) u.set("when", st.when);
+    if (st.boat) u.set("boat", st.boat);
     if (st.sort) u.set("sort", st.sort);
-    history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : ""));
+    history.replaceState(null, "", location.pathname + (u.toString() ? "?" + u : "") + location.hash);
   }
-  // Noms de transition posés le temps du réagencement (sinon les 13 cartes s'animeraient en quittant la page).
+  // Noms de transition posés le temps du réagencement (sinon les cartes s'animeraient en quittant la page).
   function reflow() {
     var name = function (on) { cards.forEach(function (c) { c.style.viewTransitionName = on ? "c-" + c.getAttribute("data-slug") : ""; }); };
     name(true);
     return V.vt(apply).then(function () { name(false); });
   }
-  var typeSeg = V.seg($('[data-seg="type"]'), function (v) { st.type = v; reflow(); });
-  typeSeg.select(st.type, true);
+  ["when", "boat"].forEach(function (k) {
+    $('[data-seg="' + k + '"]').addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (b && b.value !== st[k]) { st[k] = b.value; reflow(); }
+    });
+    $('[data-sel="' + k + '"]').addEventListener("change", function (e) { st[k] = e.target.value; reflow(); });
+  });
+  $("[data-clear]").addEventListener("click", function () { st.when = st.boat = ""; reflow(); });
   sortEl.addEventListener("change", function () { st.sort = sortEl.value; reflow(); });
   apply();
-  // Arrivée par #boat-trips ou #activities : la page s'arrête sur les filtres, pas sur la première carte.
-  var toBar = function () {
-    var hd = document.getElementById("hd");
-    scrollTo(0, bar.parentNode.getBoundingClientRect().top + scrollY - (hd ? hd.offsetHeight : 0));
-    if (V.hdSync) V.hdSync();
-  };
-  if (HASH[hash]) requestAnimationFrame(toBar);
 
-  // Menu cliqué sur le hub même : même filtre que le segment, sans recharger.
-  function fromMenu(type) {
-    if (st.type !== type) { st.type = type; typeSeg.select(type, true); reflow(); }
-    else apply();
-    toBar();
+  // #islands, #mangroves, #on-land (liens du pied de page, du menu et des fils d'Ariane) : la page descend sur le groupe,
+  // tous les filtres retirés. « boat-trips » et « activities » (anciens liens) restent comprises.
+  var OLD = { "boat-trips": "islands", activities: "on-land" };
+  function toGroup(hash) {
+    var id = OLD[hash] || hash;
+    if (["islands", "mangroves", "on-land"].indexOf(id) < 0) return false;
+    if (st.when || st.boat || st.sort) { st.when = st.boat = st.sort = ""; sortEl.value = ""; apply(); }
+    var el = document.getElementById(id), hd = $("#hd");
+    if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - (hd ? hd.offsetHeight : 0) - bar.offsetHeight - 16, behavior: "instant" });
+    return true;
   }
-  addEventListener("hashchange", function () {
-    var t = HASH[location.hash.slice(1)];
-    if (t) fromMenu(t);
-  });
+  if (location.hash) requestAnimationFrame(function () { toGroup(location.hash.slice(1)); });
+  addEventListener("hashchange", function () { toGroup(location.hash.slice(1)); });
   document.addEventListener("click", function (e) {
     var a = e.target.closest && e.target.closest('a[href^="/tours/#"]');
     if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
-    var t = HASH[a.getAttribute("href").split("#")[1]];
-    if (!t) return;
-    e.preventDefault();
     var menu = $("#menu");
     if (menu && menu.open) menu.close();
-    fromMenu(t);
+    if (toGroup(a.getAttribute("href").split("#")[1])) e.preventDefault();
   });
 
   // ---------- Comparateur : un mode ; jusqu'à trois sorties, la vignette s'envole jusqu'au tiroir ----------

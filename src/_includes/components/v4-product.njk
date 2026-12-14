@@ -10,29 +10,40 @@
 </ol></nav>
 {% endmacro %}
 
-{#- Hero : titre, faits clés (durée, prise en charge), prix d'appel et bouton dans le premier écran du téléphone,
-    puis l'accroche. Sans photo déclarée, la colonne de droite porte un autre contenu (cta). -#}
-{% macro hero(t, c, fallback, book, cta="Choose a date", side="") %}
+{#- Haut de fiche (refonte C2b) : jusqu'à trois photos, puis le titre avec son accroche et ses faits à gauche, le prix
+    d'appel et le bouton à droite (dessous au téléphone). Les photos sont numérotées pour la visionneuse. -#}
+{% macro hero(t, c, fallback, book, cta="Choose a date", side="", ph="", sizes="(min-width: 900px) 400px, 100vw", rating=none) %}
 <section class="wrap phero{% if not t.hero %} phero--np{% endif %}" aria-labelledby="h1">
-  <div class="phero__text">
-    <h1 id="h1">{{ t.h1 }}</h1>
-    {%- if t.keyFacts.length %}
-    <dl class="keyf{% if t.kind == 'rental' or t.kind == 'speedboat' %} keyf--rows{% endif %}">{% for f in t.keyFacts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}</dl>
-    {%- endif %}
+  {%- if ph and ph.top.length > 1 %}
+  <div class="pgal pgal--{{ ph.top.length }}">
+    {%- for p in ph.top %}
+    <a class="gal__item press" href="{{ p.fallback or p.src }}" data-gal-i="{{ loop.index0 }}" data-full="{{ p.fallback or p.src }}" data-w="{{ p.width }}" data-h="{{ p.height }}" aria-label="Open photo {{ loop.index }} of {{ ph.all.length }}: {{ p.alt }}">{{ v4.photo(p, sizes, loop.first, "", "trip-photo" if loop.first else "") }}</a>
+    {%- endfor %}
+  </div>
+  {%- elif t.hero %}
+  <div class="pgal pgal--1">{{ v4.photo(t.hero, sizes, true, "", "trip-photo") }}</div>
+  {%- endif %}
+  <div class="phero__row">
+    <div class="phero__text">
+      <h1 id="h1">{{ t.h1 }}</h1>
+      <p class="lead">{{ t.lead }}</p>
+      {%- if t.keyFacts.length %}
+      <dl class="keyf{% if t.kind == 'rental' or t.kind == 'speedboat' %} keyf--rows{% endif %}">{% for f in t.keyFacts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}</dl>
+      {%- endif %}
+      <a class="link phero__ask" href="{{ v4.waHref(c.number, t.ask) }}" data-track="hero_ask">Ask a question on WhatsApp</a>
+    </div>
     <div class="phero__buy">
       {%- if t.price %}
       <p class="price price--big"><span>from</span><b>{{ t.price.amount }}</b><span>{{ t.price.unit }}</span></p>
       {%- else %}
       <p class="price price--big price--req"><b>Price on WhatsApp</b></p>
       {%- endif %}
+      {%- if t.extraNote %}<p class="phero__note">{{ t.extraNote }}</p>{% endif %}
       <a class="btn btn--lg press" href="{{ fallback }}" data-book="{{ book }}" data-cta data-track="hero"{% if book %} data-book-sel{% endif %}>{{ cta }}</a>
+      {{ v4.stars(rating) }}
     </div>
-    <p class="lead">{{ t.lead }}</p>
-    <a class="link phero__ask" href="{{ v4.waHref(c.number, t.ask) }}" data-track="hero_ask">Ask a question on WhatsApp</a>
   </div>
-  {%- if t.hero %}
-  <div class="phero__ph">{{ v4.photo(t.hero, "(min-width: 900px) 56vw, 100vw", true, "", "trip-photo") }}</div>
-  {%- elif side %}
+  {%- if not t.hero and side %}
   <div class="phero__side">{{ side | safe }}</div>
   {%- endif %}
 </section>
@@ -92,13 +103,12 @@
 {#- Choisir et réserver : chaque option avec son prix d'appel, le détail de l'option choisie juste dessous, puis le
     groupe, le total estimé et le bouton. Sans JavaScript, les options restent des boutons radio (le détail suit le
     choix en CSS) et le bouton ouvre WhatsApp. Grille durée × ligne quand les options partagent leurs lignes (ATV, karts). -#}
-{% macro pick(t, c) %}
+{% macro pick(t, c, rating=none) %}
 {%- set pk = t.pick -%}
-<section class="sec sec--sand pick-sec" id="options" aria-labelledby="opt-h">
-  <div class="wrap pick">
+<section class="sec pick-sec" id="options" aria-labelledby="opt-h">
+  <div class="wrap pick" data-calc>
     <div class="pick__main">
       <h2 id="opt-h">{{ pk.title }}</h2>
-      {%- if pk.help %}<p class="pick__help">{{ pk.help }}</p>{% endif %}
       {%- if pk.when.length %}
       <dl class="pick__when">{% for w in pk.when %}<div><dt>{{ w.label }}</dt><dd>{{ w.value }}</dd></div>{% endfor %}</dl>
       {%- endif %}
@@ -141,6 +151,8 @@
         {%- endfor %}
       </fieldset>
       {%- endif %}
+      {#- L'aide au choix suit les options : au téléphone, le premier choix se voit tout de suite. #}
+      {%- if pk.help %}<p class="pick__help">{{ pk.help }}</p>{% endif %}
       {%- if pk.common.length %}{{ feeBlock(pk.common, pk.thai, pk.feesCash) }}{% endif %}
       {%- for x in pk.extra %}
       <details class="pick__extra">
@@ -149,31 +161,56 @@
         <ul class="opts__prices">{% for r in x.rows %}<li><span>{{ r.label }}</span><span class="opts__amt"><b>{{ r.amount }}</b>{% if r.unit %} <small>{{ r.unit }}</small>{% endif %}</span></li>{% endfor %}</ul>
       </details>
       {%- endfor %}
+      {{ who(pk, c) }}
     </div>
-    {{ calc(pk, c) }}
+    {{ calc(pk, c, rating) }}
   </div>
 </section>
 {% endmacro %}
 
-{#- Groupe et total : adultes et âge de chaque enfant, ou les compteurs propres à l'option (pilotes, karts). -#}
-{% macro calc(pk, k) %}
+{#- La date, le groupe (adultes et âge de chaque enfant, ou les compteurs propres à l'option : pilotes, karts) et l'hôtel.
+    La date et l'hôtel s'écrivent dans le brouillon de la feuille (v4-product.js) : elle s'ouvre déjà remplie. -#}
+{% macro who(pk, k) %}
 {%- set cl = pk.calc -%}
-<div class="calc" role="group" aria-labelledby="h-prices" data-calc>
-  <h3 class="calc__h" id="h-prices">Your group</h3>
-  <p class="calc__opt" data-calc-opt>{{ cl.selLabel }}</p>
-  <div class="calc__gs">
-    {%- if cl.mode == "counts" %}
-    {%- for r in cl.countRows %}
-    {%- set rp = r.split(", ") %}
-    <div class="stp-row"{% if cl.countClosed and loop.index0 in cl.countClosed %} hidden{% endif %}><span><b id="c-n{{ loop.index0 }}">{{ rp[0] }}</b>{% if rp[1] %}<small id="c-n{{ loop.index0 }}s">{{ rp[1] }}</small>{% endif %}</span><span class="stp" role="group" aria-labelledby="c-n{{ loop.index0 }}{% if rp[1] %} c-n{{ loop.index0 }}s{% endif %}"><button type="button" data-step="n" data-i="{{ loop.index0 }}" data-d="-1" disabled>−<span class="sr">One less</span></button><output data-out="n{{ loop.index0 }}">0</output><button type="button" data-step="n" data-i="{{ loop.index0 }}" data-d="1">+<span class="sr">One more</span></button></span></div>
-    {%- endfor %}
-    {%- else %}
-    <div class="stp-row"><span><b id="c-a">Adults</b>{% if cl.adultFrom %}<small>{{ cl.adultFrom }} and over</small>{% endif %}</span><span class="stp" role="group" aria-labelledby="c-a"><button type="button" data-step="adults" data-d="-1">−<span class="sr">One adult less</span></button><output data-out="adults">2</output><button type="button" data-step="adults" data-d="1">+<span class="sr">One adult more</span></button></span></div>
-    <div class="stp-row"><span><b id="c-c">Children</b><small>0 to {{ cl.kidMax }}, we ask each age</small></span><span class="stp" role="group" aria-labelledby="c-c"><button type="button" data-step="children" data-d="-1" disabled>−<span class="sr">One child less</span></button><output data-out="children">0</output><button type="button" data-step="children" data-d="1">+<span class="sr">One child more</span></button></span></div>
-    <div class="calc__ages" data-ages></div>
-    <p class="calc__note" data-advice hidden></p>
-    {%- endif %}
+<div class="pwho">
+  <div class="pwho__date" role="group" aria-labelledby="h-date" data-date hidden>
+    <h3 class="pwho__h" id="h-date">Date</h3>
+    <div class="pwho__chips">
+      <button type="button" class="chip" data-day-pick="today" aria-pressed="false">Today</button>
+      <button type="button" class="chip" data-day-pick="tomorrow" aria-pressed="false">Tomorrow</button>
+      <input type="date" class="pwho__input" data-clarity-mask="True" data-date-other aria-label="Another date">
+    </div>
   </div>
+  <div role="group" aria-labelledby="h-group">
+    <h3 class="pwho__h" id="h-group">Your group</h3>
+    <div class="calc__gs">
+      {%- if cl.mode == "counts" %}
+      {%- for r in cl.countRows %}
+      {%- set rp = r.split(", ") %}
+      <div class="stp-row"{% if cl.countClosed and loop.index0 in cl.countClosed %} hidden{% endif %}><span><b id="c-n{{ loop.index0 }}">{{ rp[0] }}</b>{% if rp[1] %}<small id="c-n{{ loop.index0 }}s">{{ rp[1] }}</small>{% endif %}</span><span class="stp" role="group" aria-labelledby="c-n{{ loop.index0 }}{% if rp[1] %} c-n{{ loop.index0 }}s{% endif %}"><button type="button" data-step="n" data-i="{{ loop.index0 }}" data-d="-1" disabled>−<span class="sr">One less</span></button><output data-out="n{{ loop.index0 }}">0</output><button type="button" data-step="n" data-i="{{ loop.index0 }}" data-d="1">+<span class="sr">One more</span></button></span></div>
+      {%- endfor %}
+      {%- else %}
+      <div class="stp-row"><span><b id="c-a">Adults</b>{% if cl.adultFrom %}<small>{{ cl.adultFrom }} and over</small>{% endif %}</span><span class="stp" role="group" aria-labelledby="c-a"><button type="button" data-step="adults" data-d="-1">−<span class="sr">One adult less</span></button><output data-out="adults">2</output><button type="button" data-step="adults" data-d="1">+<span class="sr">One adult more</span></button></span></div>
+      <div class="stp-row"><span><b id="c-c">Children</b><small>0 to {{ cl.kidMax }}, we ask each age</small></span><span class="stp" role="group" aria-labelledby="c-c"><button type="button" data-step="children" data-d="-1" disabled>−<span class="sr">One child less</span></button><output data-out="children">0</output><button type="button" data-step="children" data-d="1">+<span class="sr">One child more</span></button></span></div>
+      <div class="calc__ages" data-ages></div>
+      <p class="calc__note" data-advice hidden></p>
+      {%- endif %}
+    </div>
+  </div>
+  <div class="pwho__hotel" data-hotel hidden>
+    <label class="pwho__h" for="pick-hotel" data-hotel-l>Hotel or address</label>
+    <input type="text" class="pwho__input" id="pick-hotel" autocomplete="off" data-clarity-mask="True" data-hotel-i aria-describedby="pick-hotel-h">
+    <p class="calc__note" id="pick-hotel-h" data-hotel-h>We pick you up here.</p>
+  </div>
+</div>
+{% endmacro %}
+
+{#- Total et envoi, à droite (collant sur ordinateur). -#}
+{% macro calc(pk, k, rating=none) %}
+{%- set cl = pk.calc -%}
+<div class="calc" role="group" aria-labelledby="h-prices" data-calc-box>
+  <h3 class="calc__h" id="h-prices">Your price</h3>
+  <p class="calc__opt" data-calc-opt>{{ cl.selLabel }}</p>
   <div class="calc__total" aria-live="polite">
     <small data-calc-lbl>{% if cl.total %}Estimated total{% else %}Total{% endif %}</small>
     <b data-calc-sum{% if not cl.total %} hidden{% endif %}><span class="odo" data-odo="total">{{ cl.total | replace(" THB", "") }}</span> THB</b>
@@ -182,7 +219,9 @@
     <p class="calc__note" data-calc-unpriced hidden></p>
     <p class="calc__note calc__cash" data-calc-cash hidden></p>
   </div>
-  <a class="btn btn--lg press" href="{{ v4.waHref(k.number, cl.fallback) }}" data-book="{{ pk.sel }}" data-book-sel data-calc-book data-track="price_calculator">Choose a date</a>
+  <a class="btn btn--lg press" href="{{ v4.waHref(k.number, cl.fallback) }}" data-book="{{ pk.sel }}" data-book-sel data-calc-book data-track="price_calculator">Book on WhatsApp</a>
+  <p class="calc__note">Nothing is booked until we confirm.</p>
+  {{ v4.stars(rating) }}
 </div>
 <script type="application/json" id="pick-data">{{ pk.json | dump | safe }}</script>
 {% endmacro %}
@@ -206,7 +245,7 @@
 {% macro day(t, ph) %}
 {%- set pg = t.programme -%}
 {%- set seg = pg.seg -%}
-<section class="sec sec--sand trip" id="day" aria-labelledby="day-h"><div class="wrap">
+<section class="sec trip" id="day" aria-labelledby="day-h"><div class="wrap">
   <div class="trip__head">
     <div class="trip__t">
       <h2 id="day-h">{{ pg.title }}</h2>
@@ -220,7 +259,7 @@
     </div>
     {%- endif %}
   </div>
-  {%- if ph and ph.mos.length %}<div class="trip__media">{{ mosaic(ph.mos, 0, ph.all.length) }}</div>{% endif %}
+  {%- if ph and ph.mos.length %}<div class="trip__media">{{ mosaic(ph.mos, ph.top.length, ph.all.length) }}</div>{% endif %}
   {%- for b in pg.blocks %}
   <div class="dayb" data-day-ids="{{ b.ids | join(' ') }}" data-day-i="{{ loop.index0 }}">
     {%- if b.title or b.note %}
@@ -244,7 +283,7 @@
 {% endmacro %}
 
 {% macro photoBand(ph, name, sand=true) %}
-<section class="sec{% if sand %} sec--sand{% endif %} trip trip--ph" aria-label="Photos of {{ name }}"><div class="wrap">{{ mosaic(ph.mos, 0, ph.all.length) }}</div></section>
+<section class="sec trip trip--ph" aria-label="Photos of {{ name }}"><div class="wrap">{{ mosaic(ph.mos, ph.top.length, ph.all.length) }}</div></section>
 {% endmacro %}
 
 {#- Infos pratiques : ce que couvre le prix, avant de réserver, questions. Bureau : onglets, le premier ouvert, les

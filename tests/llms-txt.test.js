@@ -27,7 +27,7 @@ test("llms.txt au format llmstxt.org : H1, résumé en citation, sections H2 de 
   assert.ok(quote.includes(`TAT licence ${site.brands.secret.licence}`));
   assert.ok(quote.includes(site.whatsapp.display) && quote.includes(site.replyTime.usual));
   assert.match(short, /^Updated: \d{4}-\d{2}-\d{2}\./m);
-  assert.deepEqual(lines.filter((l) => l.startsWith("## ")), ["## Boat trips", "## Activities", "## Transfers and taxi", "## Practical info", "## Optional"]);
+  assert.deepEqual(lines.filter((l) => l.startsWith("## ")), ["## Boat trips", "## Activities", "## Transfers and taxi", "## Guides", "## Practical info", "## Optional"]);
   for (const l of lines.filter((x) => x.startsWith("- "))) assert.match(l, /^- \[[^\]]+\]\(https:\/\/secrettravelandtour\.com\/[^)]*\): \S/, l);
 });
 

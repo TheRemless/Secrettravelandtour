@@ -40,10 +40,10 @@ function walk(value, where, visit) {
   else if (value && typeof value === "object") for (const [k, v] of Object.entries(value)) walk(v, `${where}.${k}`, visit);
 }
 
-test("produits : 33 fichiers dans les bons dossiers (découpage du 11.11.2026, snorkeling dans la plongée le 12.11, taxi 13)", () => {
+test("produits : 35 fichiers dans les bons dossiers (découpage du 11.11.2026, snorkeling dans la plongée le 12.11, taxi 13)", () => {
   const count = (f) => files.filter((x) => x.folder === f).length;
-  assert.equal(count("tours"), 9); // + sunset-plankton-kayak (23.11.2026), sunset-longtail-half-day (26.11.2026)
-  assert.equal(count("activities"), 8);
+  assert.equal(count("tours"), 10); // + sunset-plankton-kayak (23.11.2026), sunset-longtail-half-day (26.11.2026)
+  assert.equal(count("activities"), 9); // + sunset-mangrove-kayak (13.12.2026)
   assert.equal(count(""), 1);
   assert.equal(count("secret-transfers"), 2);
   assert.equal(count("taxi"), 13); // + Koh Lanta ↔ Phuket et Pak Bara Pier (10.11.2026)

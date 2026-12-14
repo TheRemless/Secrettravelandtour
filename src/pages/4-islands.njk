@@ -18,7 +18,7 @@ permalink: /tours/4-islands/
 {%- set withBooking = true -%}
 {%- set fallback = v4.waHref(c.number, t.fallback) -%}
 {%- set preloadImg = f4.hero -%}
-{%- set preloadSizes = "(min-width: 900px) 56vw, 100vw" -%}
+{%- set preloadSizes = d.heroSizes[f4.photos.top.length] -%}
 <!DOCTYPE html>
 <html lang="en-GB" data-refonte data-page="four">
 <head>
@@ -28,28 +28,27 @@ permalink: /tours/4-islands/
 {{ v4.header(c, d.emblem, "islands", waText) }}
 <main id="main">
   {{ vp.crumbs([{ label: "Home", href: "/" }, { label: "Islands", href: "/tours/#islands" }, { label: "4 Islands" }]) }}
-  {{ vp.hero(t, c, fallback, t.single) }}
-  {{ vp.pick(t, c) }}
 
-  {#- Après les options : la journée du bateau choisi, ses photos et la carte du trajet (bureau ; sur téléphone la
-      journée suffit, les noms de la carte seraient illisibles), puis les infos pratiques en onglets. Une seule
-      visionneuse pour toutes les photos. Sur bureau, l'étape pointée allume l'île sur la carte (v4-four.js). -#}
+  {#- Une seule visionneuse pour toutes les photos. La réservation d'abord ; puis la journée du bateau choisi, qui
+      se suit sur la carte en faisant défiler (v4-four.js), et les infos pratiques en onglets. -#}
   <div class="pc" data-gal data-gal-lb>
-  <section class="sec sec--sand trip" id="day" aria-labelledby="day-h"><div class="wrap">
-    <div class="trip__head">
-      <div class="trip__t">
-        <h2 id="day-h">{{ f4.day.title }}</h2>
+  {{ vp.hero(t, c, fallback, t.single, "Choose a date", "", f4.photos, preloadSizes, d.rating) }}
+  {{ vp.pick(t, c, d.rating) }}
+  <section class="sec story" id="day" aria-labelledby="day-h"><div class="wrap">
+    <div class="story__head">
+      <div>
+        <h2 id="day-h">Your day on the map</h2>
+        <p class="lead">Scroll and the boat follows. Times with ≈ move with the sea and the season.</p>
         {%- for b in f4.day.boats %}
-        <p class="trip__note" data-day-for="{{ b.boat }}"{% if not loop.first %} hidden{% endif %}>{{ b.title }}. {{ b.note }}</p>
+        <p class="story__note" data-day-for="{{ b.boat }}"{% if not loop.first %} hidden{% endif %}>{{ b.title }}. {{ b.note }}</p>
         {%- endfor %}
       </div>
-      <div class="seg trip__seg" role="group" aria-label="Choose the boat" data-boat-seg hidden>
+      <div class="seg story__seg" role="group" aria-label="Boat shown on the map" data-boat-seg hidden>
         {%- for b in f4.day.boats %}<button type="button" data-day-btn="{{ b.boat }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ b.boat | capitalize }}</button>{% endfor %}
       </div>
     </div>
-    <div class="trip__media trip__media--map">
-      {{ vp.mosaic(f4.photos.mos, 0, f4.photos.all.length, "(min-width: 900px) 400px, 72vw", "(min-width: 900px) 200px, 72vw") }}
-      <figure class="map" id="route-map" data-map>
+    <div class="story__grid">
+      <figure class="map story__map" id="route-map" data-map>
         {%- set m = f4.map -%}
         <svg viewBox="0 0 {{ m.W }} {{ m.H }}" role="img" aria-labelledby="map-t">
           <title id="map-t">Sketch map of the 4 Islands route</title>
@@ -66,19 +65,26 @@ permalink: /tours/4-islands/
           {%- for l in m.labels %}<text class="map__lbl{% if l.big %} map__lbl--big{% endif %}{% if l.gone %} is-gone{% endif %}" data-lbl="{{ l.text }}" x="{{ l.x }}" y="{{ l.y }}" text-anchor="{{ l.anchor }}">{{ l.text }}</text>{% endfor %}
           <line class="map__scale" x1="{{ m.scale.x1 }}" y1="{{ m.scale.y }}" x2="{{ m.scale.x2 }}" y2="{{ m.scale.y }}"/>
           <text class="map__scale-t" x="{{ m.scale.x2 }}" y="{{ m.scale.y - 8 }}" text-anchor="end">{{ m.scale.km }} km</text>
-          <g class="map__boat" data-map-boat transform="translate({{ m.pier.x }} {{ m.pier.y }})"><path d="M-12 -1 L12 -1 L8 6 L-8 6 Z"/><path d="M0 -1 V-12 L7 -4 Z"/></g>
+          <g class="map__boat" data-map-boat transform="translate({{ m.pier.x }} {{ m.pier.y }})"><path d="M-15 0 L11 0 Q17 -2 20 -13 L15 -4 L7 -4 L4 -10 L-9 -10 L-11 -4 L-19 -2 Z"/></g>
         </svg>
         <figcaption>Sketch map, not for navigation. Positions are approximate. Island outlines © OpenStreetMap contributors.</figcaption>
       </figure>
+      <div class="story__days">
+        {%- for b in f4.day.boats %}
+        <ol class="story__steps" data-tl="{{ b.boat }}"{% if not loop.first %} hidden{% endif %}>
+          {%- for s in b.steps %}
+          <li class="story__step" data-place="{{ s.place }}">
+            <time class="{{ 'fixed' if s.fixed }}">{% if not s.fixed %}≈ {% endif %}{{ s.t }}</time><b>{{ s.place }}</b><p>{{ s.text }}</p>
+            {%- if s.photo %}
+            {%- if s.gi >= 0 %}<a class="gal__item story__ph press" href="{{ s.photo.fallback or s.photo.src }}" data-gal-i="{{ s.gi }}" data-full="{{ s.photo.fallback or s.photo.src }}" data-w="{{ s.photo.width }}" data-h="{{ s.photo.height }}" aria-label="Open photo {{ s.gi + 1 }} of {{ f4.photos.all.length }}: {{ s.photo.alt }}">{{ v4.photo(s.photo, "(min-width: 900px) 360px, 100vw") }}</a>
+            {%- else %}<div class="story__ph">{{ v4.photo(s.photo, "(min-width: 900px) 360px, 100vw") }}</div>{% endif %}
+            {%- endif %}
+          </li>
+          {%- endfor %}
+        </ol>
+        {%- endfor %}
+      </div>
     </div>
-    {%- for b in f4.day.boats %}
-    <ol class="route route--{{ b.steps.length }}" data-tl="{{ b.boat }}"{% if not loop.first %} hidden{% endif %}>
-      {%- for s in b.steps %}
-      <li class="route__step" data-place="{{ s.place }}"><time class="{{ 'fixed' if s.fixed }}">{% if not s.fixed %}≈ {% endif %}{{ s.t }}</time><b>{{ s.place }}</b><p>{{ s.text }}</p></li>
-      {%- endfor %}
-    </ol>
-    <button type="button" class="route__more" data-more hidden>Show the whole day</button>
-    {%- endfor %}
   </div></section>
   {{ vp.know(t, f4.photos) }}
   </div>

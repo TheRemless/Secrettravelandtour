@@ -124,3 +124,11 @@
   to = "/tours/"
   status = 302
   force = true
+
+# L'adresse technique de Netlify servait les mêmes pages que le domaine : une seule adresse pour Google (14.12.2026).
+# Les aperçus (deploy-preview-…) ont d'autres noms d'hôte et ne sont pas touchés.
+[[redirects]]
+  from = "https://steady-capybara-eb28c9.netlify.app/*"
+  to = "https://secrettravelandtour.com/:splat"
+  status = 301
+  force = true

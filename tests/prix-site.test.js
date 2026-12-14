@@ -305,3 +305,28 @@ test("Netlify : un build hook construit toujours ; en-têtes de prix-site.json ;
   assert.match(bloc, /Cache-Control = "no-cache"/);
   assert.match(lireJson(path.join(ROOT, "package.json")).scripts.build, /^node scripts\/build-site\.mjs && /);
 });
+
+// Refonte du 14.12.2026 : une publication extrême ne doit ni casser le build ni laisser un « from » vide.
+// Le build réécrit les fiches le temps de tourner : il se fait dans une copie, les autres tests lisent le dépôt.
+test("tout sur demande ou tout retiré : les guides et l'accueil se construisent sans montant retiré", async () => {
+  const M = await modules();
+  const cles = M.pagesDe(M.chargerFichiers(DATA)).flatMap((p) => p.lignes.map((l) => l.cle));
+  const copie = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "prix-extreme-"));
+  try {
+    for (const x of ["src", "scripts", "assets", ".eleventy.js", "package.json", "docs/refonte/design-v4", "docs/refonte/taxi-v1"]) {
+      if (fs.existsSync(path.join(ROOT, x))) fs.cpSync(path.join(ROOT, x), path.join(copie, x), { recursive: true });
+    }
+    fs.symlinkSync(path.join(ROOT, "node_modules"), path.join(copie, "node_modules"));
+    for (const mode of ["demande", "masque"]) {
+      const f = path.join(copie, `${mode}.json`);
+      fs.writeFileSync(f, JSON.stringify({ version: 1, publication: mode, lignes: Object.fromEntries(cles.map((c) => [c, { mode }])), phrases: {} }));
+      const r = spawnSync(process.execPath, ["scripts/build-site.mjs"], { cwd: copie, encoding: "utf8", env: { ...process.env, STT_PRIX_FICHIER: f, NETLIFY: "" }, maxBuffer: 1e8 });
+      assert.equal(r.status, 0, (r.stdout + r.stderr).slice(-2000));
+      const accueil = fs.readFileSync(path.join(copie, "_site", "index.html"), "utf8");
+      assert.match(accueil, /<small>Price on WhatsApp<\/small>/);
+      assert.ok(!/from <b><\/b>/.test(accueil), `${mode} : « from » sans montant`);
+    }
+  } finally {
+    fs.rmSync(copie, { recursive: true, force: true });
+  }
+});

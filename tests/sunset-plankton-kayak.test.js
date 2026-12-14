@@ -48,3 +48,23 @@ test("demi-journée : après la sortie plancton dans le groupe mangrove, page av
   const html = fs.readFileSync(path.join(__dirname, "..", "_site", "tours", "sunset-longtail-half-day", "index.html"), "utf8");
   for (const s of ["7,000", "1,400", "700", "13:00", "18:30", "Koh Talabeng", "Koh Por", "weather and the sea"]) assert.ok(html.includes(s), s);
 });
+
+// Tour de Koh Lanta en longtail privé (prix donné par Anaïs le 11.12.2026).
+const around = require("../src/_data/products/tours/around-koh-lanta.json");
+const atotal = (a, k) => (P.estimate(around.options[0], a, k) || {}).total;
+
+test("tour de l'île : 6 900 pour 1 à 4, 500 par personne en plus, page avec prix et déroulé", () => {
+  assert.equal(atotal(2, []), 6900);
+  assert.equal(atotal(4, []), 6900);
+  assert.equal(atotal(5, []), 7400);
+  assert.equal(atotal(4, [6]), 7400);
+  const html = fs.readFileSync(path.join(__dirname, "..", "_site", "tours", "around-koh-lanta", "index.html"), "utf8");
+  for (const s of ["6,900", "500", "07:00", "15:00", "Lanta Old Town", "Kantiang", "Lung Sod", "Siri Lanta"]) assert.ok(html.includes(s), s);
+});
+
+test("tour de l'île : 10 personnes au plus, bébés compris, aucun total au-delà", () => {
+  assert.equal(atotal(10, []), 9900);
+  assert.equal(atotal(11, []), undefined);
+  assert.equal(P.tooMany(around.options[0], 9, [2, 6]), 11);
+  assert.equal(P.tooMany(around.options[0], 4, []), 0);
+});

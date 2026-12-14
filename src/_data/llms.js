@@ -9,6 +9,7 @@ const site = require("./site.json");
 const view = require("../_includes/components/view.js");
 const booking = require("../js/booking.js");
 const songthaew = require("./songthaew.json");
+const guides = require("./guides.js");
 const taxi = require("./taxi.json");
 
 const DATA = __dirname;
@@ -23,7 +24,7 @@ const joinList = (a) => (a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[
 
 // Fiches dans l'ordre du site (groupes du hub /tours/) : bateaux, puis activités.
 const { GROUPS } = require("../_includes/components/groups.js");
-const BOATS = ["4-islands", "koh-rok-koh-haa", "koh-phi-phi", "sunset-dinner-raft", "sunset-plankton-kayak", "sunset-longtail-half-day", "sunrise-raft", "fishing-trip", "mangroves"];
+const BOATS = ["4-islands", "koh-rok-koh-haa", "koh-phi-phi", "around-koh-lanta", "sunset-dinner-raft", "sunset-plankton-kayak", "sunset-longtail-half-day", "sunrise-raft", "fishing-trip", "mangroves"];
 const tours = Object.fromEntries(list("tours").map((p) => [p.slug, p]));
 const acts = Object.fromEntries(list("activities").map((p) => [p.slug, p]));
 const order = GROUPS.flatMap((g) => g.slugs);
@@ -94,9 +95,11 @@ function shortFile() {
   L.push(link(`${vip.name}, private minivan transfers`, "/taxi/", `Private minivans for your group only, between airports, piers, national parks and towns across Southern Thailand. Price per vehicle. ${payTransfers}`));
   routes.forEach((r) => L.push(link(r.name, r.url, `Private minivan for your group, ${r.drive}${r.price ? `, ${lc(r.price.label)} per vehicle` : ""}.`)));
   L.push(link(dayTrip.name, dayTrip.url, `${dayTrip.lead}${dayTrip.price ? ` ${dayTrip.price.label} per vehicle.` : ""}`));
-  L.push(link("Songthaew taxis on Koh Lanta", "/taxi/songthaew/", `On Koh Lanta the taxis are songthaews. ${songthaew.sections[0].p[0]} Booked for your group only. Price on WhatsApp.`));
+  L.push(link("Songthaew taxis on Koh Lanta", "/taxi/songthaew/", `On Koh Lanta the taxis are songthaews. ${songthaew.sections[0].p[0]} Arranged by ${brand.name} with local drivers, for your group only. Price on WhatsApp, depending on the hours and the distance.`));
   L.push(link("Shared minivan and all transfer options", "/transfers/", `${fact(shared, "Shared minivan")}. ${fact(shared, "Shared transfers")}.`));
   L.push(link("Speedboat timetable", speedboat.url, `From ${fact(speedboat, "Departure pier")} to ${fact(speedboat, "Destinations")}. ${dot(fact(speedboat, "Hotel pickup").replace(/^Included on Koh Lanta/, "Hotel pickup included on Koh Lanta"))} Fare on WhatsApp.`));
+  L.push("", "## Guides", "");
+  guides.list.forEach((g) => L.push(link(g.title, g.url, g.card)));
   L.push("", "## Practical info", "");
   L.push(link("How to book", "/", `Send the trip, the date, the number of adults and the age of each child on ${site.booking.channel} (${wa}). The team replies ${site.replyTime.usual}, with the price and the pickup time. ${payTrips}`));
   L.push(link("Cancellation rules", cancellation.url, cancellation.summary));
@@ -117,7 +120,7 @@ function productBlock(p) {
   if (opts.length) {
     L.push("", "Options and prices:");
     opts.forEach((o) => {
-      L.push(`- ${o.title}: ` + (o.videe ? "price on WhatsApp" : o.rows.map((r) => `${r.label}: ${r.price}${r.unit ? " " + r.unit : ""}`).join("; ")) + ".");
+      L.push(`- ${o.title}: ` + (o.videe ? "price on WhatsApp" : o.rows.map((r) => `${r.label}: ${r.price}${r.unit ? " " + r.unit : ""}`).join("; ") || "price on WhatsApp") + ".");
       if (o.note) L.push(`  ${dot(o.note)}`);
     });
   } else if (p.priceOnRequest) L.push("", "Price: on WhatsApp.");

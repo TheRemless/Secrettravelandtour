@@ -120,6 +120,12 @@
             "Full day"
           ]
         }
+      },
+      "rating": {
+        "value": 5.0,
+        "count": 11,
+        "readOn": "2026-12-14",
+        "url": "https://maps.google.com/?cid=9417984697980129551"
       }
     },
     "vip": {
@@ -128,8 +134,7 @@
       "owner": "Mr. Brown",
       "url": "/taxi/",
       "offer": [
-        "Private minivan transfers across Southern Thailand",
-        "Taxi rides on Koh Lanta"
+        "Private minivan transfers across Southern Thailand"
       ],
       "address": {
         "street": "292 Moo 2, Sala Dan",
@@ -154,7 +159,7 @@
         "readOn": "2026-11-10",
         "url": "https://maps.app.goo.gl/hnm3donEq7uR56Dr6"
       },
-      "vehicles": "Minivans only. Taxis only for rides on Koh Lanta itself; outside the island, always a minivan.",
+      "vehicles": "Private minivans only (Jérémy, 14.12.2026).",
       "private": true,
       "payment": "Cash to the driver on the day. No prepayment.",
       "childSeats": "Child seats and baby seats on request, only if confirmed in writing.",
@@ -274,10 +279,10 @@
       ],
       "legacyText": {
         "title": "Minivan Transfers & Taxi, Southern Thailand | VIP Taxi Lanta",
-        "metaDescription": "Private minivan transfers across Southern Thailand and taxis on Koh Lanta: Krabi, Phuket, Surat Thani, Khao Lak and Trang. Request a price on WhatsApp.",
-        "tagline": "Private minivans and Koh Lanta taxis",
-        "heroTitle": "Private minivans across Southern Thailand, local taxis on Koh Lanta",
-        "heroLead": "Private minivan transfers between airports, piers, national parks and towns across Southern Thailand. Taxi rides on Koh Lanta, where we are based.",
+        "metaDescription": "Private minivan transfers across Southern Thailand: Krabi, Phuket, Surat Thani, Khao Lak and Trang. Request a price on WhatsApp.",
+        "tagline": "Private minivans",
+        "heroTitle": "Private minivans across Southern Thailand",
+        "heroLead": "Private minivan transfers between airports, piers, national parks and towns across Southern Thailand.",
         "heroNote": "Private transfers, no sharing, no hidden fees.",
         "rating": "Rated 5 stars on Google by international travelers",
         "services": [
@@ -290,11 +295,6 @@
             "id": "long-distance",
             "title": "Long-distance private transfers",
             "text": "Between any two places in Southern Thailand: Krabi Town, Ao Nang, Phuket, Khao Lak, Khao Sok, Surat Thani, Trang, Hat Yai, Donsak Pier, Cheow Lan Pier, with or without Koh Lanta on the way."
-          },
-          {
-            "id": "local",
-            "title": "Local taxi on Koh Lanta",
-            "text": "Private taxi rides around the island, for your group only."
           }
         ],
         "why": [
@@ -308,7 +308,7 @@
           },
           {
             "title": "Clean and comfortable vehicles",
-            "text": "Private minivans for your transfer, and taxis on Koh Lanta."
+            "text": "Private minivans for your transfer."
           },
           {
             "title": "Direct confirmation",
@@ -417,6 +417,10 @@
     {
       "field": "brands.vip.caseByCase",
       "from": "04-questions-client.md Q28 (« Ça dépend vraiment de chaque situation »)"
+    },
+    {
+      "field": "brands.secret.rating",
+      "from": "Fiche Google de Secret Travel & Tour, lien donné par Jérémy, lue le 14.12.2026 : 5,0 sur 11 avis"
     },
     {
       "field": "brands.vip.rating",

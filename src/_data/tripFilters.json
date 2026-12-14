@@ -1,0 +1,24 @@
+{
+  "_source": "Filtres de /tours/ (refonte C2b, 13.12.2026). Lus dans les fiches de src/_data/products : « full », « half » = durée ou déroulé ; « sunset » = option ou sortie au coucher du soleil ; « sunrise » = départ avant le jour ; « private » = option kind private ou bateau « for your group only » ; « shared » = bateau partagé vendu à la place (4 Islands, Koh Rok, Phi Phi). « pairs » : quand tous les bateaux n'existent pas à tous les moments (le coucher du soleil de Koh Rok et Phi Phi est partagé). Sorties sans bateau ou sans mention : liste vide, elles ne paraissent que sous « Any boat ».",
+  "trips": {
+    "4-islands": { "when": ["full"], "boat": ["shared", "private"] },
+    "koh-rok-koh-haa": { "when": ["full", "sunset"], "boat": ["shared", "private"], "pairs": ["full:shared", "full:private", "sunset:shared"] },
+    "koh-phi-phi": { "when": ["full", "sunset"], "boat": ["shared", "private"], "pairs": ["full:shared", "full:private", "sunset:shared"] },
+    "around-koh-lanta": { "when": ["full"], "boat": ["private"] },
+    "scuba-diving": { "when": ["full"], "boat": [] },
+    "mangrove-kayaking": { "when": ["half"], "boat": [] },
+    "sunset-dinner-raft": { "when": ["sunset"], "boat": ["private"] },
+    "sunset-plankton-kayak": { "when": ["sunset"], "boat": ["private"] },
+    "sunset-longtail-half-day": { "when": ["half", "sunset"], "boat": ["private"] },
+    "sunset-mangrove-kayak": { "when": ["half", "sunset"], "boat": [] },
+    "sunrise-raft": { "when": ["sunrise"], "boat": ["private"] },
+    "fishing-trip": { "when": ["half"], "boat": ["private"] },
+    "mangroves": { "when": ["half"], "boat": [] },
+    "kayak": { "when": ["half", "full"], "boat": [] },
+    "elephant-sanctuary": { "when": ["half", "full"], "boat": [] },
+    "atv": { "when": ["half"], "boat": [] },
+    "cooking-class": { "when": ["half"], "boat": [] },
+    "batik": { "when": ["half"], "boat": [] },
+    "go-kart": { "when": ["half"], "boat": [] }
+  }
+}
