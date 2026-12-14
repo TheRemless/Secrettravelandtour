@@ -419,8 +419,9 @@ function includedGroups(p, optLabels) {
   if (!own) return null;
   const rest = Object.keys(optLabels).filter((id) => !own[id]);
   return [
-    // Plusieurs options partagent la liste commune (Koh Rok) : leurs noms ont déjà des virgules, le titre dit « Other trips ».
-    ...(rest.length ? [{ label: rest.length === 1 ? optLabels[rest[0]] : "Other trips", items: p.included || [] }] : []),
+    // Plusieurs options partagent la liste commune (Koh Rok) : leurs noms ont déjà des virgules, le titre nomme plutôt
+    // celles qui ont leur propre liste.
+    ...(rest.length ? [{ label: rest.length === 1 ? optLabels[rest[0]] : "All options except " + listJoin(Object.keys(own).map((id) => optLabels[id].toLowerCase())), items: p.included || [] }] : []),
     ...Object.keys(own).map((id) => ({ label: optLabels[id], items: own[id] }))
   ];
 }

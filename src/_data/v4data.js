@@ -304,6 +304,13 @@ module.exports = async function () {
     { href: "/tours/speedboat/", title: "Speedboat from Sala Dan", promise: "Phi Phi, Phuket, Ngai, Mook, Lipe, Langkawi", price: "Price on WhatsApp", photo: await photo("four-hero") }
   ];
 
+  // Cartes VIP Taxi Lanta de l'accueil : trois photos de l'intérieur du minivan, dans l'ordre des trajets.
+  const VAN = [
+    { file: "van-welcome", alt: "Inside the VIP Taxi Lanta minivan, leather seats and a lit ceiling" },
+    { file: "van-seats", alt: "The open door of the VIP Taxi Lanta minivan showing its brown leather seats" },
+    { file: "hero-ceiling-1800", alt: "Lit ceiling with gold patterns above tan leather seats inside a VIP Taxi Lanta minivan" }
+  ].map((v) => ({ src: `/images/taxi/${v.file}.webp`, width: v.file.endsWith("1800") ? 1800 : 900, height: v.file.endsWith("1800") ? 1350 : 675, alt: v.alt }));
+
   const homeData = {
     hero: await photo("gal-rok-beach-island"),
     chart: homeChart(bySlug),
@@ -328,7 +335,7 @@ module.exports = async function () {
           // ferry et accueil à l'aéroport.
           facts: [cap(taxiP.how.find((x) => x.title === "Always private").text.split(". ")[0].replace(/^.*?, with /, "")) + ".", taxiP.ferry.text, taxiP.meet.text],
           routes: MAIN_ROUTES.map((u) => taxiP.routes.find((r) => r.url === u)).filter(Boolean)
-            .map((r) => ({ href: r.url, name: r.name, drive: cap(r.drive.replace(/^about /, "")), price: r.price && r.price.thb ? r.price.thb.toLocaleString("en-US") : "", approx: Boolean(r.price && r.price.approx) }))
+            .map((r, i) => ({ photo: VAN[i], href: r.url, name: r.name, drive: cap(r.drive.replace(/^about /, "")), price: r.price && r.price.thb ? r.price.thb.toLocaleString("en-US") : "", approx: Boolean(r.price && r.price.approx) }))
         },
         // Le texte de home.json sans sa dernière phrase (la prise en charge est dite sur la page du speedboat).
         speedboat: LIVE.has("/tours/speedboat/") ? (({ title, text }) => ({ href: "/tours/speedboat/", title, text: text.split(". ")[0].replace(/, on the [^,]*$/, "") }))(home.transfers.items.find((i) => i.href === "/tours/speedboat/")) : null
@@ -471,7 +478,7 @@ module.exports = async function () {
   // AVIF et WebP, jamais au-delà de la largeur native. Cartes plus petites que les photos du haut.
   await view.responsive([data.boats, data.activities], { widths: [400, 560, 720, 960], avif: 40, webp: 68 });
   await view.responsive([homeData.hero], { widths: [480, 640, 768, 960, 1280, 1600, 2000], avif: 45, webp: 68 });
-  await view.responsive([around[1].photo], { widths: [400, 560, 720, 960], avif: 40, webp: 68 });
+  await view.responsive([around[1].photo, VAN], { widths: [400, 560, 720, 960], avif: 40, webp: 68 });
   await view.responsive([homeData.final, hubData.final, fourData.hero, fourData.gallery], { widths: [480, 640, 768, 960, 1280, 1600, 2000], avif: 45, webp: 68 });
   await view.responsive([Object.values(data.pics)], { widths: [480, 640, 960, 1280], avif: 45, webp: 68 });
   await view.responsive(productPages.map((x) => x.hero), { widths: [480, 640, 768, 960, 1280, 1600], avif: 45, webp: 68 });
