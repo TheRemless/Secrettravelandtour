@@ -48,8 +48,7 @@ test("aucun téléphone, aucun prix inventé, plus de « Minivan Taxi » sur le 
   for (const url of ["/taxi/"].concat(T.routes.map((r) => r.url))) {
     const doc = page(url);
     assert.doesNotMatch(doc, /href="tel:|mailto:/, url);
-    // « Minivan Taxi » écarté des pages trajet (audit du 2.11.2026). Le titre du hub le reprend depuis le 14.12.2026.
-    if (url !== "/taxi/") assert.doesNotMatch(doc, /minivan taxi/i, url);
+    assert.doesNotMatch(doc, /minivan taxi/i, url);
   }
   // Prix d'appel (10.11.2026) : le montant de la grille sur la page, dans la barre et dans le message ; sinon « Price on WhatsApp ».
   for (const r of T.routes) {
@@ -126,7 +125,8 @@ test("taxi : page songthaew liée depuis le hub, pancarte aux arrivées, Phuket 
   assert.match(hub, /href="\/taxi\/songthaew\/"/);
   assert.match(hub, /arrivals hall with a sign showing your name/);
   const song = fs.readFileSync(path.join(SITE, "taxi", "songthaew", "index.html"), "utf8");
-  assert.match(song, /<h1[^>]*>What is a songthaew\?<\/h1>/);
+  assert.match(song, /<h1[^>]*>Songthaew taxi on Koh Lanta<\/h1>/);
+  assert.match(song, /<h2[^>]*>What is a songthaew\?<\/h2>/);
   for (const id of ["koh-lanta-phuket", "koh-lanta-pak-bara-pier"]) assert.ok(T.byId[id], id);
   const krabi = fs.readFileSync(path.join(SITE, "taxi", "krabi-airport-koh-lanta", "index.html"), "utf8");
   assert.match(krabi, /Met at arrivals/);

@@ -319,7 +319,7 @@ module.exports = async function () {
     land: GROUPS.find((g) => g.id === "land").slugs.map((s) => bySlug[s]),
     cards: around,
     seo: {
-      title: "Secret Travel & Tour | Koh Lanta Trips and Transfers",
+      title: "Koh Lanta Boat Tours and Transfers | Secret Travel & Tour",
       metaDescription: `Boat trips, island activities and transfers on Koh Lanta. 4 Islands from ${bySlug["4-islands"].price.amount}, Koh Rok from ${bySlug["koh-rok-koh-haa"].price.amount}. Book on WhatsApp.`
     },
     h1: home.h1.replace("Koh Lanta", "Koh\u00a0Lanta"),
@@ -403,7 +403,7 @@ module.exports = async function () {
   // ----- Hub -----
   const nBoats = boats.length, nActs = activities.length;
   const hubData = {
-    seo: { title: "Koh Lanta Boat Trips and Activities | Secret Travel & Tour", metaDescription: "All the boat trips and activities we book on Koh Lanta, with prices: 4 Islands, Koh Rok, Phi Phi, mangrove rafts, kayaks, diving and elephants." },
+    seo: { title: "Koh Lanta Tours: Boat Trips and Activities | Secret Travel", metaDescription: "All the boat trips and activities we book on Koh Lanta, with prices: 4 Islands, Koh Rok, Phi Phi, mangrove rafts, kayaks, diving and elephants." },
     h1: "Boat trips and activities on Koh\u00a0Lanta",
     lead: `Each trip with its price. You book on ${site.booking.channel}.`,
     final: { photo: await photo("hub-final"), title: "Still deciding?", text: "Tell us your dates and a little about your group: ages, what you enjoy, how much time you have. We'll suggest the trips that suit you best.", message: homeData.final.message }

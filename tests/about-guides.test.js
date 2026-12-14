@@ -23,7 +23,7 @@ test("pages générées, dans le sitemap, avec leur titre et une description", (
     assert.equal((h.match(/<h1\b/g) || []).length, 1, u);
     assert.ok(map.includes(`<loc>https://secrettravelandtour.com${u}</loc>`), "sitemap : " + u);
   }
-  assert.equal(G.list.length, 4);
+  assert.equal(G.list.length, 6);
 });
 
 test("About : licence TAT, délai de réponse et langues lus dans site.json ; ni adresse, ni photo d'équipe, ni nom de partenaire", () => {
@@ -68,7 +68,7 @@ test("guides : réponse d'abord, date de mise à jour, temps de lecture, Article
     assert.equal(ld.some((x) => x["@type"] === "FAQPage"), Boolean(g.faq && g.faq.length), g.url);
   }
   const hub = jsonLd(read("/guides/")).find((x) => x["@type"] === "CollectionPage");
-  assert.equal(hub.mainEntity.itemListElement.length, 4);
+  assert.equal(hub.mainEntity.itemListElement.length, 6);
 });
 
 test("guides : chaque prix est celui de la fiche (données des produits, jamais recopié)", () => {

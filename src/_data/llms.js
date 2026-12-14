@@ -9,6 +9,7 @@ const site = require("./site.json");
 const view = require("../_includes/components/view.js");
 const booking = require("../js/booking.js");
 const songthaew = require("./songthaew.json");
+const guides = require("./guides.js");
 const taxi = require("./taxi.json");
 
 const DATA = __dirname;
@@ -97,6 +98,8 @@ function shortFile() {
   L.push(link("Songthaew taxis on Koh Lanta", "/taxi/songthaew/", `On Koh Lanta the taxis are songthaews. ${songthaew.sections[0].p[0]} Arranged by ${brand.name} with local drivers, for your group only. Price on WhatsApp, depending on the hours and the distance.`));
   L.push(link("Shared minivan and all transfer options", "/transfers/", `${fact(shared, "Shared minivan")}. ${fact(shared, "Shared transfers")}.`));
   L.push(link("Speedboat timetable", speedboat.url, `From ${fact(speedboat, "Departure pier")} to ${fact(speedboat, "Destinations")}. ${dot(fact(speedboat, "Hotel pickup").replace(/^Included on Koh Lanta/, "Hotel pickup included on Koh Lanta"))} Fare on WhatsApp.`));
+  L.push("", "## Guides", "");
+  guides.list.forEach((g) => L.push(link(g.title, g.url, g.card)));
   L.push("", "## Practical info", "");
   L.push(link("How to book", "/", `Send the trip, the date, the number of adults and the age of each child on ${site.booking.channel} (${wa}). The team replies ${site.replyTime.usual}, with the price and the pickup time. ${payTrips}`));
   L.push(link("Cancellation rules", cancellation.url, cancellation.summary));

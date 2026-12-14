@@ -1,12 +1,12 @@
 {
   "_source": "Jérémy, 14.12.2026 : VIP Taxi Lanta ne fait que des minivans privés. Le songthaew est vendu par Secret Travel & Tour, avec des partenaires locaux (jamais nommés sur le site), partout sur Koh Lanta, prix selon les heures et la distance. Remplace « With VIP Taxi Lanta you book a songthaew » (10.11.2026), qui était faux.",
-  "title": "What Is a Songthaew? Taxis on Koh Lanta | Secret Travel & Tour",
-  "metaDescription": "On Koh Lanta, the taxis are songthaews: pickup trucks with two benches in the back. Book one for your group only with Secret Travel & Tour.",
-  "h1": "What is a songthaew?",
+  "title": "Koh Lanta Songthaew Taxi | Secret Travel & Tour",
+  "metaDescription": "On Koh Lanta the taxis are songthaews. Book one for your group only: hotel, beach, Old Town or island tour. The price depends on hours and distance.",
+  "h1": "Songthaew taxi on Koh Lanta",
   "lead": "On Koh Lanta, the taxis are songthaews. If you have never seen one, here is what to expect.",
   "sections": [
     {
-      "h": "A pickup truck with two benches",
+      "h": "What is a songthaew?",
       "p": [
         "A songthaew is a pickup truck with a roof over the back and two benches facing each other. The name is Thai for two rows, after those benches.",
         "You climb in at the back and sit on the benches, open to the air."
@@ -36,6 +36,20 @@
       "height": 597,
       "alt": "A white songthaew with two purple benches in the back, parked in the main street of Lanta Old Town",
       "caption": "A songthaew in Lanta Old Town, Koh Lanta."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How much does a songthaew cost on Koh Lanta?",
+      "a": "There is no fixed price. It depends on the hours and the distance. Send your request and we reply on WhatsApp with the price."
+    },
+    {
+      "q": "Can a songthaew take us around the island?",
+      "a": "Yes. Book it by the hour, for half a day or for a full day, with the stops you choose."
+    },
+    {
+      "q": "Can a songthaew drive us to Krabi or Phuket?",
+      "a": "No. A songthaew stays on Koh Lanta. For an airport or another town you need a private minivan."
     }
   ]
 }

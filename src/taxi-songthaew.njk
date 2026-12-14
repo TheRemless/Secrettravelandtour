@@ -27,6 +27,7 @@ eleventyExcludeFromCollections: true
 {% include "v4-head.njk" %}
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":{{ S.h1 | dump | safe }},"description":{{ S.metaDescription | dump | safe }},"image":{{ (site.url + ogImage) | dump | safe }},"mainEntityOfPage":{{ (site.url + pageUrl) | dump | safe }},"publisher":{"@id":{{ (site.url + "/#agency") | dump | safe }}}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Secret Travel & Tour","item":{{ (site.url + "/") | dump | safe }}},{"@type":"ListItem","position":2,"name":"Transfers","item":{{ (site.url + "/transfers/") | dump | safe }}},{"@type":"ListItem","position":3,"name":{{ S.h1 | dump | safe }},"item":{{ (site.url + pageUrl) | dump | safe }}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in S.faq %}{"@type":"Question","name":{{ f.q | dump | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | dump | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}</script>
 </head>
 <body>
 {{ v4.header(c, d.emblem, "transfers", waText) }}
@@ -56,6 +57,14 @@ eleventyExcludeFromCollections: true
         {%- for para in S.sections[1].p %}<p>{{ para }}</p>{% endfor %}
         <p><a class="link" href="{{ v4.waHref(c.number, T.roundFallback.songthaew) }}" data-track="round_trip" data-book="" data-ride="round">Ask for a round trip</a></p>
         <p>For an airport or another town, you need a <a href="/taxi/" data-track="other_routes">private minivan with VIP Taxi Lanta</a>.</p>
+      </div>
+    </div>
+    <div class="sgp__row sgp__row--text faq">
+      <div class="sgp__text">
+        <h2>Questions</h2>
+        {%- for f in S.faq %}
+        <details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+        {%- endfor %}
       </div>
     </div>
   </section>
