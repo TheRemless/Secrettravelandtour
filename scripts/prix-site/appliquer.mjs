@@ -1,5 +1,5 @@
 // Assemble : les fiches telles que le site doit les montrer, et le contenu de /prix-site.json.
-import { pagesDe, objetDe, ligneAdulte } from "./lignes.mjs";
+import { pagesDe, objetDe, ligneAdulte, appelDeFiche, appelDeTrajet } from "./lignes.mjs";
 import { etats } from "./montants.mjs";
 import { ecrireMontants } from "./fiches.mjs";
 import { BANNED_TEXT } from "../mots-bannis.mjs";
@@ -35,6 +35,8 @@ export function appliquer({ originaux, publication = null, keys = {}, regles = {
     nom: page.nom,
     url: page.url,
     appel: appels.get(page.id) || null,
+    // La ligne du prix d'appel des fichiers : remise en vente, elle le redevient.
+    appel_fichier: (page.type === "produit" ? (appelDeFiche(objetDe(originaux, page)) || {}).cle : appelDeTrajet(page.id, objetDe(originaux, page))) || null,
     lignes: page.lignes.map((l) => {
       const e = map.get(l.cle);
       const appelPossible = peutAppeler(page)(l.cle);

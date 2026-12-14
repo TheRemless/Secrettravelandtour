@@ -62,7 +62,7 @@ test("sans publication (ou publication vide) : aucune fiche ne change, prix-site
 test("prix-site.json : forme du contrat, prestation de gestion-keys, aucun libellé de partenaire ni net", async () => {
   const { site: s } = await appliquee(null);
   for (const p of s.pages) {
-    assert.deepEqual(Object.keys(p), ["id", "marque", "nom", "url", "appel", "lignes", "phrases"]);
+    assert.deepEqual(Object.keys(p), ["id", "marque", "nom", "url", "appel", "appel_fichier", "lignes", "phrases"]);
     assert.ok(["secret", "taxi"].includes(p.marque));
     assert.ok(p.appel === null || p.lignes.some((l) => l.cle === p.appel), p.id);
     for (const l of p.lignes) {
