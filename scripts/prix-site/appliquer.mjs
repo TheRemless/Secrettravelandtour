@@ -2,6 +2,7 @@
 import { pagesDe } from "./lignes.mjs";
 import { etats } from "./montants.mjs";
 import { ecrireMontants } from "./fiches.mjs";
+import { BANNED_TEXT } from "../mots-bannis.mjs";
 import { phrasesDe, resoudre, ecrirePhrases, elaguer } from "./phrases.mjs";
 
 export function appliquer({ originaux, publication = null, keys = {}, regles = {}, journal = () => {}, maintenant = new Date() }) {
@@ -32,15 +33,25 @@ export function appliquer({ originaux, publication = null, keys = {}, regles = {
         cle: l.cle, option: l.option, ligne: l.ligne,
         montant: e.montant, montant_fichier: l.montant_fichier,
         about: e.montant === null ? false : e.about, about_fichier: l.about_fichier,
-        mode: e.mode, prestation: (k && k.prestation) || null
+        mode: e.mode,
+        // `suivi: false` : le tarif relié ne dit pas le prix de cette ligne (un tarif pour 2 sous une ligne par personne).
+        prestation: (k && k.suivi !== false && k.prestation) || null,
+        // Autres tarifs que la même ligne couvre (matin et après-midi) : Gestion les surveille aussi.
+        ...(k && k.suivi !== false && k.aussi ? { aussi: k.aussi } : {})
       };
     }),
     phrases: phrases.filter((p) => p.page === page.id && p.cles.length)
-      .map((p) => ({ id: p.id, ou: p.ou, texte: p.texte, texte_publie: retiree(p) ? "" : p.texte_publie, cles: p.cles }))
+      .map((p) => ({
+        id: p.id, ou: p.ou, texte: p.texte, texte_publie: retiree(p) ? "" : p.texte_publie, cles: p.cles,
+        // Chaque montant du texte et les lignes qui le composent (null : hors lignes, par exemple des frais sur place).
+        montants: p.montants.map((o) => ({ valeur: o.valeur, termes: o.termes || null }))
+      }))
   }));
 
   return {
     fichiers,
-    site: { version: 1, construit_le: maintenant.toISOString().replace(/\.\d+Z$/, "Z"), publication: (publication && publication.publication) || null, pages }
+    site: { version: 1, construit_le: maintenant.toISOString().replace(/\.\d+Z$/, "Z"), publication: (publication && publication.publication) || null,
+      // Les tournures que le site refuse dans une réécriture : Gestion les signale avant de publier.
+      refus: BANNED_TEXT.map(([nom, re]) => [nom, re.source, re.flags]), pages }
   };
 }

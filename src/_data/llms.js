@@ -42,7 +42,9 @@ function childLine(p) {
   const opts = view.options(p).list;
   const main = opts.find((o) => o.id === (view.price(p) || {}).option) || opts[0];
   if (!main) return "";
-  const child = main.rows.find((r) => /^Child,? \d+ to \d+/.test(r.label));
+  // Tarif enfant de l'option d'appel retiré depuis Gestion (lignesRetirees) : celui d'une autre option qui le garde.
+  const retire = (p.options || []).some((o) => o.id === main.id && o.lignesRetirees);
+  const child = [main, ...(retire ? opts : [])].flatMap((o) => o.rows).find((r) => /^Child,? \d+ to \d+/.test(r.label));
   const free = main.rows.find((r) => /under \d+/i.test(r.label) && r.amount === 0);
   const ages = child ? child.label.match(/(\d+) to (\d+)/) : null;
   return [ages ? `Child rate from ${ages[1]} to ${ages[2]}` : "", free ? `under ${free.label.match(/under (\d+)/i)[1]} free` : ""].filter(Boolean).join(", ");

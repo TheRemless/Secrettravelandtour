@@ -66,11 +66,11 @@ test("prix-site.json : forme du contrat, prestation de gestion-keys, aucun libel
     assert.ok(["secret", "taxi"].includes(p.marque));
     assert.ok(p.appel === null || p.lignes.some((l) => l.cle === p.appel), p.id);
     for (const l of p.lignes) {
-      assert.deepEqual(Object.keys(l), ["cle", "option", "ligne", "montant", "montant_fichier", "about", "about_fichier", "mode", "prestation"]);
-      assert.equal(l.prestation, (keys[l.cle] && keys[l.cle].prestation) || null);
+      assert.deepEqual(Object.keys(l).filter((x) => x !== "aussi"), ["cle", "option", "ligne", "montant", "montant_fichier", "about", "about_fichier", "mode", "prestation"]);
+      assert.equal(l.prestation, (keys[l.cle] && keys[l.cle].suivi !== false && keys[l.cle].prestation) || null);
     }
     for (const f of p.phrases) {
-      assert.deepEqual(Object.keys(f), ["id", "ou", "texte", "texte_publie", "cles"]);
+      assert.deepEqual(Object.keys(f), ["id", "ou", "texte", "texte_publie", "cles", "montants"]);
       assert.ok(["titre", "meta", "chapeau", "accroche", "faits", "faq", "option", "journee", "accueil", "texte"].includes(f.ou), f.ou);
       assert.ok(f.cles.every((c) => p.lignes.some((l) => l.cle === c)), f.id);
     }
@@ -304,6 +304,37 @@ test("Netlify : un build hook construit toujours ; en-têtes de prix-site.json ;
   assert.match(bloc, /Access-Control-Allow-Origin = "https:\/\/gestion\.zwaldtravelplanner\.com"/);
   assert.match(bloc, /Cache-Control = "no-cache"/);
   assert.match(lireJson(path.join(ROOT, "package.json")).scripts.build, /^node scripts\/build-site\.mjs && /);
+});
+
+// Essai de bout en bout du 11.12.2026 (E-01, E-03, E-05, E-10).
+test("un tarif partagé par deux montants différents n'en propose qu'un : la ligne par personne du cours à deux", async () => {
+  const { site: s } = await appliquee(null);
+  const lignes = s.pages.flatMap((p) => p.lignes);
+  for (const l of lignes.filter((x) => x.prestation)) {
+    const autres = lignes.filter((x) => x.prestation === l.prestation && x.montant !== l.montant);
+    assert.deepEqual(autres.map((x) => x.cle), [], l.cle);
+  }
+  assert.equal(ligne(s, "cooking-class|Partner chef|Per person").prestation, null);
+  assert.equal(ligne(s, "cooking-class|Partner chef|For 2 people").prestation, keys["cooking-class|Partner chef|For 2 people"].prestation);
+  assert.deepEqual(ligne(s, "cooking-class|Single chef|Per person").aussi, keys["cooking-class|Single chef|Per person"].aussi);
+});
+
+test("prix-site.json dit les totaux de chaque phrase et les tournures refusées", async () => {
+  const { site: s } = await appliquee(null);
+  const { BANNED_TEXT } = await import("../scripts/mots-bannis.mjs");
+  assert.equal(s.refus.length, BANNED_TEXT.length);
+  assert.ok(s.refus.some(([nom, source, flags]) => nom === "in Koh Lanta" && new RegExp(source, flags).test("trips in Koh Lanta")));
+  const f = phrase(s, "tours/sunset-longtail-half-day#options.0.note");
+  assert.deepEqual(f.montants.map((m) => m.termes.length), [1, 1, 2]);
+});
+
+test("llms.txt garde le tarif enfant d'un autre programme quand celui du programme d'appel est retiré", async () => {
+  const M = await modules();
+  const originaux = M.chargerFichiers(DATA);
+  const fiche = originaux["activities/elephant-sanctuary"];
+  const enfant = fiche.options[0].prices.find((r) => /^Child,? \d/.test(r.label));
+  const r = M.appliquer({ originaux, keys, regles, publication: { version: 1, publication: "x", lignes: { [`elephant-sanctuary|${fiche.options[0].label}|${enfant.label}`]: { mode: "masque" } }, phrases: {} } });
+  assert.ok(r.fichiers["activities/elephant-sanctuary"].options[0].lignesRetirees);
 });
 
 // Refonte du 14.12.2026 : une publication extrême ne doit ni casser le build ni laisser un « from » vide.

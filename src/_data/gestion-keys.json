@@ -117,7 +117,9 @@
   "gestion": "Market visit and lunch class, Partner Chef",
   "aussi": [
    "278fcd8b-87f8-551b-a1d1-eef6df67d69c"
-  ]
+  ],
+  "suivi": false,
+  "note": "Le tarif relié vaut pour 2 personnes : il ne sert pas à proposer le prix par personne (contrôle mensuel inchangé)"
  },
  "cooking-class|Single chef|Per person": {
   "prestation": "c5ea1f1e-e0a2-5ee9-a0ab-c2621229e49f",
