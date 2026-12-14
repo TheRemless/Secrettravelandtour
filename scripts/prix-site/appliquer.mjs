@@ -1,5 +1,5 @@
 // Assemble : les fiches telles que le site doit les montrer, et le contenu de /prix-site.json.
-import { pagesDe } from "./lignes.mjs";
+import { pagesDe, objetDe, ligneAdulte } from "./lignes.mjs";
 import { etats } from "./montants.mjs";
 import { ecrireMontants } from "./fiches.mjs";
 import { BANNED_TEXT } from "../mots-bannis.mjs";
@@ -20,6 +20,15 @@ export function appliquer({ originaux, publication = null, keys = {}, regles = {
     return Boolean(ids && ids.has(originaux[p.fiche].options[Number(p.chemin[1])].id));
   };
 
+  // Les lignes qui peuvent devenir le prix d'appel de leur page (adulte, hors suppléments et options en plus) : Gestion
+  // annonce ainsi le nouveau prix d'appel avant de publier.
+  const peutAppeler = (page) => {
+    if (page.type !== "produit") return () => true;
+    const adultes = new Set((objetDe(originaux, page).options || []).filter((o) => o.kind !== "extra")
+      .flatMap((o) => (o.prices || []).filter((r) => ligneAdulte(o, r)).map((r) => `${page.id}|${o.label}|${r.label}`)));
+    return (cle) => adultes.has(cle);
+  };
+
   const pages = pagesDe(originaux).map((page) => ({
     id: page.id,
     marque: page.marque === "taxi" ? "taxi" : "secret",
@@ -28,12 +37,14 @@ export function appliquer({ originaux, publication = null, keys = {}, regles = {
     appel: appels.get(page.id) || null,
     lignes: page.lignes.map((l) => {
       const e = map.get(l.cle);
+      const appelPossible = peutAppeler(page)(l.cle);
       const k = keys[l.cle];
       return {
         cle: l.cle, option: l.option, ligne: l.ligne,
         montant: e.montant, montant_fichier: l.montant_fichier,
         about: e.montant === null ? false : e.about, about_fichier: l.about_fichier,
         mode: e.mode,
+        appel_possible: appelPossible,
         // `suivi: false` : le tarif relié ne dit pas le prix de cette ligne (un tarif pour 2 sous une ligne par personne).
         prestation: (k && k.suivi !== false && k.prestation) || null,
         // Autres tarifs que la même ligne couvre (matin et après-midi) : Gestion les surveille aussi.
