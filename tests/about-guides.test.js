@@ -23,7 +23,7 @@ test("pages générées, dans le sitemap, avec leur titre et une description", (
     assert.equal((h.match(/<h1\b/g) || []).length, 1, u);
     assert.ok(map.includes(`<loc>https://secrettravelandtour.com${u}</loc>`), "sitemap : " + u);
   }
-  assert.equal(G.list.length, 4);
+  assert.equal(G.list.length, 6);
 });
 
 test("About : licence TAT, délai de réponse et langues lus dans site.json ; ni adresse, ni photo d'équipe, ni nom de partenaire", () => {
@@ -68,7 +68,7 @@ test("guides : réponse d'abord, date de mise à jour, temps de lecture, Article
     assert.equal(ld.some((x) => x["@type"] === "FAQPage"), Boolean(g.faq && g.faq.length), g.url);
   }
   const hub = jsonLd(read("/guides/")).find((x) => x["@type"] === "CollectionPage");
-  assert.equal(hub.mainEntity.itemListElement.length, 4);
+  assert.equal(hub.mainEntity.itemListElement.length, 6);
 });
 
 test("guides : chaque prix est celui de la fiche (données des produits, jamais recopié)", () => {
@@ -93,7 +93,8 @@ test("intégration : pied de page et menu du téléphone, menu principal inchang
   assert.match(home, /<li><a href="\/guides\/">Koh Lanta guides<\/a><\/li><li><a href="\/about\/">About us<\/a><\/li>/);
   assert.match(home, /class="wrap drawer__more"><a class="link" href="\/guides\/"/);
   const nav = home.match(/<nav class="nav" aria-label="Main">([\s\S]*?)<\/nav>/)[1];
-  assert.equal((nav.match(/<li>/g) || []).length, 5);
+  // Refonte C2b (maquette validée le 13.12.2026) : Home, All trips, Transfers ; le menu du téléphone garde le reste.
+  assert.equal((nav.match(/<li>/g) || []).length, 3);
   assert.doesNotMatch(nav, /guides|about/);
   for (const [u, list] of Object.entries(G.byPage)) {
     const h = read(u);

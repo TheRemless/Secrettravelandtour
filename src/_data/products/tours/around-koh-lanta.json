@@ -5,36 +5,28 @@
   "template": "boat",
   "name": "Around Koh Lanta by private longtail",
   "seo": {
-    "title": "Around Koh Lanta by Longtail | Secret Travel & Tour",
-    "metaDescription": "A full day around Koh Lanta on your own longtail: mangrove, Lanta Old Town, bays and lunch at Kantiang Bay. 6,900 THB for 1 to 4 people."
+    "title": "Around Koh Lanta by Longtail or Songthaew | Secret Travel",
+    "metaDescription": "A day around Koh Lanta: by private longtail with lunch at Kantiang Bay, from 6,900 THB, or by songthaew with your own stops. Request it on WhatsApp."
   },
-  "h1": "A full day around Koh Lanta on your own longtail",
-  "lead": "The mangrove, two hours on foot in Lanta Old Town, Bamboo Bay and Nui Bay, lunch at Kantiang Bay and the Siri Lanta Bridge. The boat and its captain are for your group only, from 07:00 to 15:00.",
-  "promise": "Mangrove, Old Town, bays and lunch at Kantiang",
+  "h1": "A day around Koh Lanta, by longtail or by songthaew",
+  "lead": "By longtail: the mangrove, two hours in Lanta Old Town, Bamboo Bay and Nui Bay, lunch at Kantiang Bay and the Siri Lanta Bridge. By songthaew: the island by road, with the stops you choose.",
+  "promise": "By longtail with lunch, or by songthaew",
   "facts": [
     {
       "label": "Duration",
       "value": "Full day"
     },
     {
-      "label": "Hours",
-      "value": "07:00 to 15:00"
+      "label": "By longtail",
+      "value": "07:00 to 15:00, up to 10 people"
     },
     {
-      "label": "Boat",
-      "value": "Longtail, for your group only"
-    },
-    {
-      "label": "Group",
-      "value": "Up to 10 people"
-    },
-    {
-      "label": "Park and entrance fees",
-      "value": "None to pay"
+      "label": "By songthaew",
+      "value": "Your hours and your stops"
     },
     {
       "label": "Lunch",
-      "value": "Included, at Kantiang Bay"
+      "value": "Included by longtail, at Kantiang Bay"
     }
   ],
   "price": {
@@ -67,6 +59,15 @@
         }
       ],
       "maxPeople": 10
+    },
+    {
+      "id": "private-songthaew",
+      "label": "Private songthaew around Koh Lanta",
+      "kind": "private",
+      "product": "Around Koh Lanta by songthaew",
+      "note": "By road: the songthaew and its driver for your group only, with the stops you choose. The price depends on the hours and the distance, we reply with it on WhatsApp.",
+      "priceOnRequest": true,
+      "productId": "around-koh-lanta-songthaew"
     }
   ],
   "day": [
@@ -109,35 +110,57 @@
           "text": "Drop-off at your hotel."
         }
       ]
+    },
+    {
+      "options": [
+        "private-songthaew"
+      ],
+      "title": "The day by road",
+      "steps": [
+        {
+          "label": "Start",
+          "text": "The songthaew picks you up at your hotel."
+        },
+        {
+          "label": "Your stops",
+          "text": "You choose: beaches, Lanta Old Town or a tour of the island."
+        },
+        {
+          "label": "Back",
+          "text": "The driver brings you back at the time you agreed."
+        }
+      ]
     }
   ],
   "included": [
     "Pickup and drop-off at your hotel",
-    "The longtail and its captain for your group only",
-    "Lunch",
-    "Drinking water and fresh seasonal fruit",
-    "Travel accident insurance"
+    "By longtail: the boat and its captain for your group only, lunch, drinking water, seasonal fruit and travel accident insurance",
+    "By songthaew: the songthaew and its driver for your group only"
   ],
   "faq": [
     {
-      "q": "How much for a bigger group?",
+      "q": "Can we go by road instead of by boat?",
+      "a": "Yes. Choose the songthaew in the booking box. There is no fixed price: it depends on the hours and the distance, and we reply with it on WhatsApp."
+    },
+    {
+      "q": "How much is the longtail for a bigger group?",
       "a": "6,900 THB covers the boat for up to 4 people. Each extra person adds 500 THB. The boat takes 10 people at most."
     },
     {
-      "q": "Do we share the boat?",
-      "a": "No. The longtail and its captain are for your group only."
+      "q": "Do we share the boat or the songthaew?",
+      "a": "No. Each one is for your group only."
     },
     {
       "q": "Is lunch included?",
-      "a": "Yes. Lunch at Kantiang Bay is included, with drinking water and seasonal fruit."
+      "a": "By longtail, yes: lunch at Kantiang Bay, with drinking water and seasonal fruit."
     },
     {
       "q": "Is there a park or entrance fee to pay?",
-      "a": "No. This trip has no park fee and no entrance fee."
+      "a": "By longtail, no: this trip has no park fee and no entrance fee."
     },
     {
       "q": "What time does the day start and end?",
-      "a": "From 07:00 to 15:00, with transfers from and to your hotel."
+      "a": "By longtail, from 07:00 to 15:00 with transfers from and to your hotel. By songthaew, you choose your hours."
     }
   ],
   "photos": [
@@ -178,15 +201,17 @@
     },
     {
       "field": "photos",
-      "from": "Photo réelle déjà présente sur le site (secret/longtail-4x3.webp), en attendant celles du prestataire (13.12.2026) ; le flyer est un visuel généré, non repris"
+      "from": "Vignette : le longtail du tour, et le pont Siri Lanta en galerie, photos envoyées par Jérémy le 14.12.2026 ; le flyer est un visuel généré, non repris"
+    },
+    {
+      "field": "options[private-songthaew], day, included, faq",
+      "from": "Jérémy, 14.12.2026 : longtail et songthaew sur la même fiche ; le songthaew est vendu par Secret, partout sur Koh Lanta, prix selon les heures et la distance"
     },
     {
       "field": "options[].maxPeople, facts[Group, Park and entrance fees]",
       "from": "Jérémy, 13.12.2026 : 10 personnes au plus, aucun droit d'entrée ni frais de parc"
     }
   ],
-  "todo": [
-    "TODO(client): vraies photos du prestataire (bateau, sortie). La photo actuelle montre un longtail d'un autre opérateur."
-  ],
-  "refPrefix": "ARKL"
+  "refPrefix": "ARKL",
+  "displayName": "Around Koh Lanta"
 }

@@ -320,7 +320,7 @@ function transfer(product, site) {
 }
 
 // Page d'orientation /transfers/ : le minivan partagé de Secret (Service sans offre : aucun prix sur le site), la liste
-// des trois choix (les pages privées et songthaew sont celles de VIP Taxi Lanta), fil d'Ariane et questions.
+// des trois choix (les pages privées sont celles de VIP Taxi Lanta ; la page songthaew est à Secret depuis le 14.12.2026), fil d'Ariane et questions.
 function transferHub(product, site, links) {
   const s = product.schema || {};
   const url = abs(site, product.url);

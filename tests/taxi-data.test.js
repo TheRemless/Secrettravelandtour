@@ -88,7 +88,8 @@ test("bloc Secret : encart du partenaire, sans insister sur le fait que c'est un
   assert.doesNotMatch(JSON.stringify(taxi.tours), /different company|separate company|฿|\bTHB\b|€|\$/i);
 });
 
-test("véhicules : minivan partout, taxi seulement sur Koh Lanta", () => {
+// Jérémy, 14.12.2026 : VIP Taxi Lanta ne fait que des minivans privés. Le songthaew est vendu par Secret Travel & Tour.
+test("véhicules : VIP Taxi Lanta en minivan seulement, le songthaew chez Secret", () => {
   const routes = require("../src/_data/taxiRoutes.json");
   const all = JSON.stringify(taxi) + JSON.stringify(routes);
   // Plus aucune formule qui laisse croire à un choix taxi ou minivan hors de l'île.
@@ -97,9 +98,13 @@ test("véhicules : minivan partout, taxi seulement sur Koh Lanta", () => {
   assert.ok(q, "question taxi ou minivan");
   assert.match(q.a, /minivan/i);
   assert.match(q.a, /Koh Lanta/);
+  assert.match(q.a, /Secret Travel & Tour/);
   assert.match(taxi.hero.title, /minivan/i);
   assert.match(taxi.hero.title, /taxi/i);
-  assert.match(taxi.services.find((s) => s.id === "local").text, /taxi/i);
+  assert.equal(taxi.services.find((s) => s.id === "local"), undefined);
+  assert.doesNotMatch(JSON.stringify([taxi.hero, taxi.services, taxi.why]), /songthaew/i);
+  const vip = require("../src/_data/site.json").brands.vip;
+  assert.doesNotMatch(JSON.stringify([vip.offer, vip.vehicles, vip.legacyText.heroTitle, vip.legacyText.services]), /taxi rides|local taxi|taxis on Koh Lanta/i);
 });
 
 test("lieux proposés : pas centrés sur Koh Lanta, les aéroports d'abord, Hat Yai inclus", () => {

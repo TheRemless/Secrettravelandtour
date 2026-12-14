@@ -23,8 +23,8 @@
     ]
   },
   "hero": {
-    "title": "Private minivans across Southern Thailand, local taxis on Koh Lanta",
-    "lead": "Private minivan transfers between airports, piers, national parks and towns across Southern Thailand. We have songthaew taxis too.",
+    "title": "Koh Lanta taxi: private minivan transfers across Southern Thailand",
+    "lead": "Private minivan transfers between airports, piers, national parks and towns across Southern Thailand.",
     "note": "Private transfers, no sharing, no hidden fees.",
     "photo": {
       "src": "/images/taxi/hero-ceiling-1800.webp",
@@ -104,14 +104,6 @@
         "koh-lanta-khao-lak",
         "koh-lanta-donsak-pier"
       ]
-    },
-    {
-      "id": "local",
-      "title": "Local taxi on Koh Lanta",
-      "text": "Private songthaew taxi rides around the island, for your group only.",
-      "photo": null,
-      "link": null,
-      "confirmed": true
     }
   ],
   "why": [
@@ -127,7 +119,7 @@
     },
     {
       "title": "Clean and comfortable vehicles",
-      "text": "Private minivans for your transfer, and songthaews for rides on Koh Lanta.",
+      "text": "Private minivans for your transfer.",
       "confirmed": true
     },
     {
@@ -174,7 +166,7 @@
     },
     {
       "q": "Is it a taxi or a minivan?",
-      "a": "Outside Koh Lanta we always drive a private minivan. On the island, the taxis are songthaews: pickup trucks with a roof and two benches in the back. You can book one for your group only.",
+      "a": "Always a private minivan. For a songthaew taxi on Koh Lanta, ask Secret Travel & Tour.",
       "confirmed": true
     },
     {

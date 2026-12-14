@@ -17,6 +17,8 @@ const P = (rel) => JSON.parse(fs.readFileSync(path.join(DATA, "products", rel + 
 const home = JSON.parse(fs.readFileSync(path.join(DATA, "home.json"), "utf8"));
 const PHOTOS = JSON.parse(fs.readFileSync(path.join(DATA, "photos-v3.json"), "utf8")).photos;
 const BEST_CARDS = require("./bestSellers.json").cards;
+const FILTERS = require("./tripFilters.json").trips;
+const MAPZ = require("./mapZones.json");
 
 // Dossier de chaque fiche : tours/ (bateaux) ou activities/.
 const BOATS = ["4-islands", "koh-rok-koh-haa", "koh-phi-phi", "around-koh-lanta", "sunset-dinner-raft", "sunset-plankton-kayak", "sunset-longtail-half-day", "sunrise-raft", "fishing-trip", "mangroves"];
@@ -39,18 +41,22 @@ const GALLERY = {
   "cooking-class": ["gal-cooking-market", "gal-cooking-mortar", "gal-cooking-class-room", "gal-cooking-spring-rolls", "gal-cooking-carving"],
   batik: ["gal-batik-large-canvas", "gal-batik-fish", "gal-batik-sun-canvas", "gal-batik-whale-shark", "gal-batik-mandala"],
   "elephant-sanctuary": ["gal-elephant-feeding", "gal-elephant-close", "gal-elephant-forest", "gal-elephant-pair", "gal-elephant-visitor"],
-  "koh-rok-koh-haa": ["gal-rok-beach-island", "gal-rok-reef", "gal-rok-turquoise-water", "gal-rok-beach-lunch", "gal-rok-driftwood", "gal-rok-fallen-tree", "gal-rok-palm-beach"],
-  "sunrise-raft": ["gal-raft-river-low-sun"],
-  "sunset-dinner-raft": ["gal-raft-river-evening", "gal-raft-deck-lantern"],
+  "around-koh-lanta": ["gal-around-songthaew", "gal-around-bridge"],
+  "koh-rok-koh-haa": ["gal-rok-longtail-bow", "gal-rok-longtail-beach", "gal-rok-shore", "gal-rok-from-boat", "gal-rok-beach-island", "gal-rok-reef", "gal-rok-turquoise-water", "gal-rok-beach-lunch", "gal-rok-driftwood", "gal-rok-fallen-tree", "gal-rok-palm-beach"],
+  "sunrise-raft": ["gal-raft-rising-sun", "gal-raft-river-low-sun", "gal-raft-river-drone"],
+  "sunset-dinner-raft": ["gal-raft-couple-sunset", "gal-raft-river-evening", "gal-raft-deck-lantern"],
   "sunset-plankton-kayak": ["gal-plankton-bow-sunset"],
-  "fishing-trip": ["gal-raft-fishing-deck"]
+  "fishing-trip": ["gal-raft-fishing-deck", "gal-raft-table-mangrove"]
 };
 const galleryOf = (slug) => Promise.all((GALLERY[slug] || []).map(photo));
-// Mosaïque : cinq photos dès six (la grande et quatre petites), trois dès trois, sinon toutes ; le reste (une ou deux)
-// accompagne les infos pratiques. Chaque photo garde son numéro dans la visionneuse (start).
-function splitPhotos(g) {
-  const k = g.length >= 6 ? 5 : g.length >= 3 ? 3 : g.length;
-  return { all: g, mos: g.slice(0, k), side: g.slice(k), start: k };
+// Haut de fiche : la photo de la carte et les deux premières de la galerie. Puis la mosaïque (cinq photos dès six qui
+// restent, trois dès trois, sinon toutes) et le reste à côté des infos pratiques. Numéros de la visionneuse dans cet ordre.
+function splitPhotos(hero, g) {
+  const all = [hero, ...g];
+  const top = all.slice(0, 3);
+  const rest = all.slice(3);
+  const k = rest.length >= 6 ? 5 : rest.length >= 3 ? 3 : rest.length;
+  return { all, top, mos: rest.slice(0, k), side: rest.slice(k), start: top.length + k };
 }
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen"];
 
@@ -110,10 +116,12 @@ async function card(slug) {
   const pr = view.price(p);
   return {
     slug, kind: BOATS.includes(slug) ? "boat" : "activity", group: groupOf(slug),
-    href: p.url, title: p.name, promise: p.promise || "",
+    href: p.url, title: p.displayName || p.name, promise: p.promise || "",
     meta: cardMeta(p),
     price: pr ? { amount: pr.amount, unit: p.price.unit, from: p.price.from } : null,
     bestSeller: BEST_CARDS.includes(slug),
+    // Filtres de /tours/ (tripFilters.json) : une sortie absente arrête le build.
+    when: FILTERS[slug].when.join(" "), boats: FILTERS[slug].boat.join(" "), pairs: (FILTERS[slug].pairs || []).join(" "),
     photo: await photo(CARD_PHOTO[slug])
   };
 }
@@ -138,7 +146,7 @@ function catalogEntry(p, kind) {
     options: opts.filter((o) => ((p.options || []).find((x) => x.id === o.id) || {}).kind !== "extra")
       .map((o) => {
         const b = book.options.find((x) => x.id === o.id) || {};
-        return { id: o.id, title: o.title, rows: o.rows, ...vp.formOf(p, (p.options || []).find((x) => x.id === o.id) || {}),
+        return { id: o.id, title: o.title, rows: o.rows, ...(b.product ? { product: b.product } : {}), ...(b.productId ? { productId: b.productId } : {}), ...vp.formOf(p, (p.options || []).find((x) => x.id === o.id) || {}),
           prices: b.prices || [], ...(b.maxPeople ? { maxPeople: b.maxPeople } : {}), ...(b.priceOnRequest ? { priceOnRequest: true } : {}), ...("cash" in b ? { cash: b.cash } : {}), ...(b.feesToConfirm ? { feesToConfirm: true } : {}), ...("people" in b ? { people: b.people } : {}) };
       }),
     compare
@@ -213,7 +221,7 @@ function fourMap(four) {
   }
   const label = (text, pt, dx, dy, anchor = "start", big = false) => ({ text, x: f(P(pt)[0] + dx), y: f(P(pt)[1] + dy), anchor, big });
   const labels = [
-    label("Koh Lanta", [99.05, 7.505], 0, 0, "middle", true),
+    label("Koh Lanta", [99.022, 7.505], 0, 0, "end", true),
     label("Lanta Old Town", pier, 12, -10),
     label("Koh Chueak", chueak, -8, 26, "end"),
     label("Koh Mook", G("muk"), 0, -28, "middle"),
@@ -225,6 +233,47 @@ function fourMap(four) {
   // Échelle de 5 km (1° de latitude ≈ 110,6 km).
   const km = (5 / 110.6 / (MAP.lat1 - MAP.lat0)) * H;
   return { W: MAP.W, H, land, routes, labels, pier: { x: f(P(pier)[0]), y: f(P(pier)[1]) }, scale: { x1: f(MAP.W - km - 24), x2: f(MAP.W - 24), y: H - 26, km: 5 } };
+}
+
+// ---------- Accueil : carte des îles (refonte C2b) ----------
+// Un schéma en bleu, pas une carte marine : chaque zone regroupe ses îles et les sorties qui y vont (mapZones.json).
+// Les étiquettes sont placées dans la page par v4-home.js ; les coordonnées ci-dessous sont celles des contours.
+const CHART = { lon0: 98.72, lat1: 7.84, s: 1600, kx: Math.cos(7.5 * Math.PI / 180) };
+// Koh Haa n'a pas de contour à cette échelle : un point. Talabeng : point d'appui élargi, l'île est petite.
+const HAA = [98.8982, 7.4337];
+const TALABENG = [99.1445, 7.628];
+function homeChart(bySlug) {
+  const osm = JSON.parse(fs.readFileSync(path.join(DATA, "..", "_includes", "geo", "osm-islands.json"), "utf8"));
+  const pt = (lon, lat) => [((lon - CHART.lon0) * CHART.kx * CHART.s), (CHART.lat1 - lat) * CHART.s];
+  const f = (n) => n.toFixed(1);
+  const d = (key) => {
+    const g = osm[key].geo;
+    const rings = g.type === "Polygon" ? [g.coordinates[0]] : g.coordinates.map((x) => x[0]);
+    return rings.map((r) => "M" + r.map((c) => pt(...c).map(f).join(" ")).join(" ") + "Z").join("");
+  };
+  const inZone = new Set(MAPZ.zones.flatMap((z) => z.isles));
+  const zones = MAPZ.zones.map((z) => {
+    const trips = z.trips.map((s) => bySlug[s]);
+    if (trips.some((t) => !t)) throw new Error("sortie inconnue dans mapZones.json : " + z.id);
+    const priced = (z.from || z.trips).map((s) => bySlug[s]).filter((t) => t.price).sort((a, b) => a.price.from - b.price.from);
+    const dot = z.id === "rok" ? pt(...HAA) : z.id === "talabeng" ? pt(...TALABENG) : null;
+    return {
+      id: z.id, label: z.label, title: z.title, lede: z.lede, trips, from: priced.length ? priced[0].price.amount : "",
+      href: bySlug[z.trips[0]].href,
+      isles: z.isles.map((key) => ({ key, d: d(key) })),
+      haa: z.id === "rok" ? { x: f(dot[0]), y: f(dot[1]) } : null,
+      hit: z.id === "talabeng" ? { x: f(dot[0]), y: f(dot[1]) } : null
+    };
+  });
+  // Cadre de départ (avant le script) et cadre géographique que le script ajuste à la boîte.
+  const BOUNDS = [98.755, 7.216, 99.316, 7.822];
+  const [x0, y0] = pt(BOUNDS[0], BOUNDS[3]), [x1, y1] = pt(BOUNDS[2], BOUNDS[1]);
+  return {
+    viewBox: [x0, y0, x1 - x0, y1 - y0].map(f).join(" "),
+    bounds: [x0, y0, x1, y1].map((n) => Number(f(n))),
+    zones,
+    plain: Object.keys(osm).filter((k) => osm[k] && osm[k].geo && !inZone.has(k)).map((k) => d(k))
+  };
 }
 
 module.exports = async function () {
@@ -250,18 +299,31 @@ module.exports = async function () {
   const taxiP = require("./taxiPages.js")();
   // Les trois trajets les plus demandés vers ou depuis Koh Lanta (aéroports de Krabi et de Phuket, Ao Nang).
   const MAIN_ROUTES = ["/taxi/krabi-airport-koh-lanta/", "/taxi/koh-lanta-ao-nang/", "/taxi/phuket-airport-koh-lanta/"];
+  // Cartes de « Getting around » : mêmes faits que /transfers/ et le tableau des speedboats, aucun prix publié.
+  const around = [
+    { href: "/transfers/", title: "Shared minivan or songthaew", promise: "A seat in a minivan, or the island taxi", price: "Price on WhatsApp", photo: { src: "/images/taxi/songthaew-lanta-old-town.webp", width: 800, height: 597, alt: "A white songthaew with two purple benches in the back, parked in the main street of Lanta Old Town" } },
+    { href: "/tours/speedboat/", title: "Speedboat from Sala Dan", promise: "Phi Phi, Phuket, Ngai, Mook, Lipe, Langkawi", price: "Price on WhatsApp", photo: await photo("four-hero") }
+  ];
+
+  // Cartes VIP Taxi Lanta de l'accueil : trois photos de l'intérieur du minivan, dans l'ordre des trajets.
+  const VAN = [
+    { file: "van-welcome", alt: "Inside the VIP Taxi Lanta minivan, leather seats and a lit ceiling" },
+    { file: "van-seats", alt: "The open door of the VIP Taxi Lanta minivan showing its brown leather seats" },
+    { file: "hero-ceiling-1800", alt: "Lit ceiling with gold patterns above tan leather seats inside a VIP Taxi Lanta minivan" }
+  ].map((v) => ({ src: `/images/taxi/${v.file}.webp`, width: v.file.endsWith("1800") ? 1800 : 900, height: v.file.endsWith("1800") ? 1350 : 675, alt: v.alt }));
+
   const homeData = {
+    hero: await photo("gal-rok-beach-island"),
+    chart: homeChart(bySlug),
+    seaMain: MAPZ.seaMain.map((s) => bySlug[s]),
+    land: GROUPS.find((g) => g.id === "land").slugs.map((s) => bySlug[s]),
+    cards: around,
     seo: {
-      title: "Secret Travel & Tour | Koh Lanta Trips and Transfers",
+      title: "Koh Lanta Boat Tours and Transfers | Secret Travel & Tour",
       metaDescription: `Boat trips, island activities and transfers on Koh Lanta. 4 Islands from ${bySlug["4-islands"].price.amount}, Koh Rok from ${bySlug["koh-rok-koh-haa"].price.amount}. Book on WhatsApp.`
     },
     h1: home.h1.replace("Koh Lanta", "Koh\u00a0Lanta"),
     // Une phrase : le comment (site.json booking). Le quoi est dans le titre et dans les trois sorties juste dessous.
-    lead: `You book on ${site.booking.channel}.`,
-    // Les trois sorties du haut : photos de leurs cartes, en plus grand (elles ne reparaissent pas plus bas).
-    heroTrips: await Promise.all(["4-islands", "koh-rok-koh-haa", "koh-phi-phi"].map(async (s) => ({ ...bySlug[s], photo: await photo(CARD_PHOTO[s]) }))),
-    // Une bande par groupe de vignettes (îles, mangrove, sur terre).
-    groups: GROUPS.map((g) => ({ id: g.id, title: g.title, hash: g.hash, items: g.slugs.map((s) => bySlug[s]) })),
     // Bloc taxi (section à part avant « Getting here and around »), puis le speedboat et les trois fourchettes de la location.
     around: {
       transfers: {
@@ -273,7 +335,7 @@ module.exports = async function () {
           // ferry et accueil à l'aéroport.
           facts: [cap(taxiP.how.find((x) => x.title === "Always private").text.split(". ")[0].replace(/^.*?, with /, "")) + ".", taxiP.ferry.text, taxiP.meet.text],
           routes: MAIN_ROUTES.map((u) => taxiP.routes.find((r) => r.url === u)).filter(Boolean)
-            .map((r) => ({ href: r.url, name: r.name, drive: cap(r.drive.replace(/^about /, "")), price: r.price && r.price.thb ? r.price.thb.toLocaleString("en-US") : "", approx: Boolean(r.price && r.price.approx) }))
+            .map((r, i) => ({ photo: VAN[i], href: r.url, name: r.name, drive: cap(r.drive.replace(/^about /, "")), price: r.price && r.price.thb ? r.price.thb.toLocaleString("en-US") : "", approx: Boolean(r.price && r.price.approx) }))
         },
         // Le texte de home.json sans sa dernière phrase (la prise en charge est dite sur la page du speedboat).
         speedboat: LIVE.has("/tours/speedboat/") ? (({ title, text }) => ({ href: "/tours/speedboat/", title, text: text.split(". ")[0].replace(/, on the [^,]*$/, "") }))(home.transfers.items.find((i) => i.href === "/tours/speedboat/")) : null
@@ -317,14 +379,32 @@ module.exports = async function () {
     }
   };
 
-  fourData.photos = splitPhotos(fourData.gallery);
+  // Photos dans la journée (refonte C2b) : le premier bateau porte les photos cliquables (numérotées à la suite de celles
+  // du haut), les autres reprennent la même image sans visionneuse. Le reste accompagne les infos pratiques.
+  {
+    const STEP_PHOTO = { "Lanta Old Town pier": "four-longtail", "Koh Mook": "four-gallery-cave", "Koh Ngai": "four-gallery-ngai", "Koh Kradan": "four-gallery-kradan" };
+    const byId = Object.fromEntries(fourData.gallery.map((p) => [p.id, p]));
+    const top = [fourData.hero, ...fourData.gallery.slice(0, 2)];
+    const inSteps = [];
+    fourData.day.boats.forEach((b, n) => {
+      b.steps = b.steps.map((st) => {
+        const ph = byId[STEP_PHOTO[st.place]];
+        if (!ph || top.includes(ph)) return st;
+        let gi = -1;
+        if (n === 0) { gi = top.length + inSteps.length; inSteps.push(ph); }
+        return { ...st, photo: ph, gi };
+      });
+    });
+    const side = fourData.gallery.slice(2).filter((p) => !inSteps.includes(p));
+    fourData.photos = { all: [...top, ...inSteps, ...side], top, mos: [], side, start: top.length + inSteps.length };
+  }
 
   // ----- Hub -----
   const nBoats = boats.length, nActs = activities.length;
   const hubData = {
-    seo: { title: "Koh Lanta Boat Trips and Activities | Secret Travel & Tour", metaDescription: "All the boat trips and activities we book on Koh Lanta, with prices: 4 Islands, Koh Rok, Phi Phi, mangrove rafts, kayaks, diving and elephants." },
+    seo: { title: "Koh Lanta Tours: Boat Trips and Activities | Secret Travel", metaDescription: "All the boat trips and activities we book on Koh Lanta, with prices: 4 Islands, Koh Rok, Phi Phi, mangrove rafts, kayaks, diving and elephants." },
     h1: "Boat trips and activities on Koh\u00a0Lanta",
-    lead: `Each trip with its price. You book on ${site.booking.channel}.`,
+    lead: "Each trip with its price.",
     final: { photo: await photo("hub-final"), title: "Still deciding?", text: "Tell us your dates and a little about your group: ages, what you enjoy, how much time you have. We'll suggest the trips that suit you best.", message: homeData.final.message }
   };
 
@@ -339,7 +419,7 @@ module.exports = async function () {
     // Photo propre à une option (options[].photo de la fiche) : la sortie d'un autre partenaire sur la même page
     // garde sa photo à elle, sur sa carte d'option (quad + kayak, 22.11.2026).
     for (const o of (page.pick && page.pick.options) || []) if (o.photoId) o.photo = await photo(o.photoId);
-    productPages.push({ ...page, gallery, photos: splitPhotos(gallery) });
+    productPages.push({ ...page, gallery, photos: splitPhotos(page.hero, gallery) });
   }
   // 4 Islands : même gabarit de fiche, bloc « Choose your boat » ; la ligne de chaque bateau dit toutes les îles du tour,
   // dans l'ordre de sa journée, puis l'île du déjeuner (Jérémy, 15.11.2026 : « Koh Ma » seule ne dit rien au client) ;
@@ -376,6 +456,10 @@ module.exports = async function () {
   const data = {
     productPages, speedboatPage, transfersPage,
     contact,
+    // Note de la fiche Google de Secret Travel & Tour (site.json, lue à la main) : jamais dans le JSON-LD.
+    rating: view.rating(site.brands.secret.rating),
+    // Largeur affichée des photos du haut d'une fiche selon leur nombre : la même pour l'image et son préchargement.
+    heroSizes: { 1: "(min-width: 900px) 1200px, 100vw", 2: "(min-width: 900px) 600px, 100vw", 3: "(min-width: 900px) 400px, 100vw" },
     emblem: await view.emblem(44),
     whatsapp: site.whatsapp,
     boats, activities,
@@ -395,7 +479,8 @@ module.exports = async function () {
 
   // AVIF et WebP, jamais au-delà de la largeur native. Cartes plus petites que les photos du haut.
   await view.responsive([data.boats, data.activities], { widths: [400, 560, 720, 960], avif: 40, webp: 68 });
-  await view.responsive([homeData.heroTrips], { widths: [480, 640, 768, 960, 1280, 1600], avif: 45, webp: 68 });
+  await view.responsive([homeData.hero], { widths: [480, 640, 768, 960, 1280, 1600, 2000], avif: 45, webp: 68 });
+  await view.responsive([around[1].photo, VAN], { widths: [400, 560, 720, 960], avif: 40, webp: 68 });
   await view.responsive([homeData.final, hubData.final, fourData.hero, fourData.gallery], { widths: [480, 640, 768, 960, 1280, 1600, 2000], avif: 45, webp: 68 });
   await view.responsive([Object.values(data.pics)], { widths: [480, 640, 960, 1280], avif: 45, webp: 68 });
   await view.responsive(productPages.map((x) => x.hero), { widths: [480, 640, 768, 960, 1280, 1600], avif: 45, webp: 68 });

@@ -109,7 +109,8 @@ test("message : chaque option donne le produit, l'option, ses sous-variantes et 
       const msg = B.buildMessage(cfg, st);
       const lines = msg.split("\n");
       // La demande ouvre le message ; ni référence ni page (10.11.2026).
-      assert.equal(lines[0], `Booking request: ${p.name} – ${o.title}`, `${p.slug} ${o.id}`);
+      // Une option peut porter son propre nom de demande (tour de l'île en songthaew, 14.12.2026).
+      assert.equal(lines[0], `Booking request: ${o.product || p.name} – ${o.title}`, `${p.slug} ${o.id}`);
       assert.doesNotMatch(msg, /Ref:|Page:/, `${p.slug} ${o.id} : ni référence ni page`);
       // Une option à compteurs (pilotes, karts) : ses compteurs disent qui vient, sans seconde ligne « Guests ».
       assert.match(msg, /\nDate: \w{3} \d+ Nov 2026\n/);

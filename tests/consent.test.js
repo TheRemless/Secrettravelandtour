@@ -77,7 +77,7 @@ test("bandeau (17.11.2026) : texte court, « Accept » principal, « No thanks �
   const markup = JS.slice(JS.indexOf("box.innerHTML"), JS.indexOf("box.addEventListener"));
   assert.doesNotMatch(markup, /mouse movement|never receive|Can we count|Decline|Google|Microsoft/);
   // Jamais sur la barre de réservation ni sur le bandeau de Gestion ; un seul mouvement, coupé si l'on réduit les animations.
-  assert.match(JS, /querySelectorAll\("\.dock, \.vbar, \.site-notice--bottom, \.tl-dock"\)/);
+  assert.match(JS, /querySelectorAll\("\.dock, \.vbar, \.site-notice--bottom, \.tl-dock, \.tabbar"\)/);
   assert.match(JS, /@media\(prefers-reduced-motion:reduce\)\{\.cb,\.cb\.is-on,\.cb\.cb--modal,\.cb\.cb--modal\.is-on\{transition:none\}\}/);
 });
 
