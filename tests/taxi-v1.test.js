@@ -48,7 +48,8 @@ test("aucun téléphone, aucun prix inventé, plus de « Minivan Taxi » sur le 
   for (const url of ["/taxi/"].concat(T.routes.map((r) => r.url))) {
     const doc = page(url);
     assert.doesNotMatch(doc, /href="tel:|mailto:/, url);
-    assert.doesNotMatch(doc, /minivan taxi/i, url);
+    // « Minivan Taxi » écarté des pages trajet (audit du 2.11.2026). Le titre du hub le reprend depuis le 14.12.2026.
+    if (url !== "/taxi/") assert.doesNotMatch(doc, /minivan taxi/i, url);
   }
   // Prix d'appel (10.11.2026) : le montant de la grille sur la page, dans la barre et dans le message ; sinon « Price on WhatsApp ».
   for (const r of T.routes) {
@@ -112,7 +113,7 @@ test("sitemap : /taxi/ et les 17 trajets, une fois chacun", () => {
 
 // Jérémy, 10.11.2026 : Secret Travel & Tour toujours en lien, songthaew expliqué, pancarte à l'aéroport, deux trajets ajoutés.
 test("taxi : chaque « Secret Travel & Tour » écrit dans le texte est un lien vers leur site", () => {
-  const pages = ["taxi/index.html", ...T.routes.map((r) => r.url.slice(1) + "index.html"), "taxi/songthaew/index.html"];
+  const pages = ["taxi/index.html", ...T.routes.map((r) => r.url.slice(1) + "index.html")];
   for (const rel of pages) {
     const html = fs.readFileSync(path.join(SITE, rel), "utf8").replace(/<(script|style)[\s\S]*?<\/\1>/g, "").replace(/\s(alt|content|aria-label)="[^"]*"/g, "");
     const text = html.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, "").replace(/<[^>]+>/g, " ");
@@ -181,14 +182,14 @@ test("prix par lieu (11.11.2026) : Donsak Pier à 5 000 sur la page Surat Thani,
   assert.match(doc("taxi/koh-lanta-donsak-pier"), /<span class="c-from">Koh Lanta<\/span> <span class="c-word">to<\/span> <span class="c-to">Donsak Pier<\/span>/);
 });
 
-test("note Google de VIP Taxi Lanta (12.11.2026) : une ligne sur les 19 pages trajet et sur /transfers/, lien vers la fiche, jamais dans le JSON-LD", () => {
+test("note Google de VIP Taxi Lanta (12.11.2026) : une ligne sur les 18 pages trajet et sur /transfers/, lien vers la fiche, jamais dans le JSON-LD", () => {
   const r = require("../src/_data/site.json").brands.vip.rating;
   const line = new RegExp(`<a class="grate" href="${r.url.replace(/[.*+?^${}()|[\]\\\/]/g, "\\$&")}" rel="noopener"[^>]*>[\\s\\S]*?Rated <b>${r.value.toFixed(1)}</b> on Google, ${r.count} reviews</span></a>`);
   const html = (u) => fs.readFileSync(path.join(__dirname, "..", "_site", u, "index.html"), "utf8");
   let n = 0;
   for (const x of T.routes) { n++; assert.match(html(x.url), line, x.url); }
   assert.equal(n, 18);
-  assert.match(html("taxi/songthaew"), line, "la page songthaew est la 19e page trajet");
+  assert.doesNotMatch(html("taxi/songthaew"), /class="grate"/, "page songthaew : note de Secret, pas celle de VIP (14.12.2026)");
   assert.match(html("transfers"), line);
   for (const u of ["", "tours/4-islands", "taxi"]) assert.doesNotMatch(html(u), /class="grate"/, `${u || "accueil"} : pas de note de VIP hors des pages privées`);
   for (const x of T.routes.concat([{ url: "/transfers/" }, { url: "/taxi/songthaew/" }])) for (const m of html(x.url).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) assert.doesNotMatch(m[1], /aggregateRating|ratingValue|reviewCount/, x.url);
@@ -216,4 +217,17 @@ test("day trip vers Krabi : feuille avec le nombre de stops et leur nom (Jérém
   assert.doesNotMatch(doc, /name="bags"/);
   assert.doesNotMatch(doc, /name="dropoffAt"/);
   assert.match(doc, /data-book=""[^>]*>Check availability/);
+});
+
+// Jérémy, 14.12.2026 : le songthaew est vendu par Secret. La page garde son adresse, la demande part au nom de Secret.
+test("songthaew : page Secret, demande au nom de Secret, prix sur demande, tour de l'île par la route", () => {
+  const html = (u) => fs.readFileSync(path.join(__dirname, "..", "_site", u, "index.html"), "utf8");
+  const song = html("taxi/songthaew");
+  assert.doesNotMatch(song, /data-brand="vip"/);
+  assert.match(song, /<meta property="og:site_name" content="Secret Travel &amp; Tour">/);
+  assert.match(song, /There is no fixed price\. It depends on the hours and the distance\./);
+  assert.match(song, /"brand":"Secret Travel (&|\\u0026|&amp;) Tour"[^<]*"productId":"taxi-songthaew"/);
+  assert.doesNotMatch(song, /Mr\.? ?Palm/i);
+  assert.doesNotMatch(html("taxi"), /taxis on Koh Lanta|local taxis/i);
+  assert.match(html("tours/around-koh-lanta"), /id="by-road"[\s\S]*href="\/taxi\/songthaew\/"/);
 });

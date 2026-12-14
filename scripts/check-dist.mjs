@@ -143,10 +143,13 @@ function excerpt(text, re) {
   return text.slice(Math.max(0, m.index - 30), m.index + m[0].length + 30).replace(/\s+/g, " ").trim();
 }
 
-function checkHtml(html, replaced) {
+// « Minivan Taxi » reste écarté partout, sauf sur le hub /taxi/ dont c'est le titre depuis le 14.12.2026.
+const ALLOWED_ON = { "Minivan Taxi": "taxi/index.html" };
+
+function checkHtml(html, replaced, rel = "") {
   const found = [];
   const text = readableText(html);
-  for (const [name, re] of BANNED_TEXT) if (re.test(text)) found.push([name, excerpt(text, re)]);
+  for (const [name, re] of BANNED_TEXT) if (ALLOWED_ON[name] !== rel && re.test(text)) found.push([name, excerpt(text, re)]);
   const fees = text.match(HIDDEN_FEES) || [];
   if (fees.length > 1) found.push(["« no hidden fees » plus d'une fois", `${fees.length} fois`]);
   for (const m of html.matchAll(/\sclass="([^"]*)"/g)) {
@@ -187,7 +190,7 @@ for (const rel of htmlFiles) {
     // CSS et JS chargés par une page de la refonte : contrôle strict.
     for (const m of html.matchAll(/<(?:link[^>]+href|script[^>]+src)="\/([^"?#]+\.(?:css|js))(?:[?#][^"]*)?"/gi)) strictAssets.add(m[1]);
   }
-  for (const [rule, detail] of checkHtml(html, replaced)) (isRefonte ? errors : warnings).push({ file: rel, rule, detail });
+  for (const [rule, detail] of checkHtml(html, replaced, rel)) (isRefonte ? errors : warnings).push({ file: rel, rule, detail });
 }
 
 for (const rel of assetFiles) {

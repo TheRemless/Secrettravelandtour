@@ -480,6 +480,8 @@ function productPage(p, ctx) {
     price: pr ? { amount: pr.amount, unit: p.price.unit } : null,
     // Sous le prix du haut : ce qui se paie en plus, quand la fiche le dit (parc national, entrée de village).
     extraNote: fee ? "National park fee extra" + (pick && pick.feesCash ? ", in cash" : "") : fact(p, "Village entrance fee") ? "Village entrance fee extra" : "",
+    // Autre façon de faire la même sortie (tour de l'île en songthaew) : un bloc après la réservation.
+    byRoad: p.byRoad || null,
     hero: ctx.hero,
     pick,
     programme: prog,

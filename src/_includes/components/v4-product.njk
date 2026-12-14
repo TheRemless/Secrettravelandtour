@@ -31,6 +31,9 @@
       <dl class="keyf{% if t.kind == 'rental' or t.kind == 'speedboat' %} keyf--rows{% endif %}">{% for f in t.keyFacts %}<div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>{% endfor %}</dl>
       {%- endif %}
       <a class="link phero__ask" href="{{ v4.waHref(c.number, t.ask) }}" data-track="hero_ask">Ask a question on WhatsApp</a>
+      {%- if t.byRoad %}
+      <a class="link phero__road" href="#by-road" data-track-cta="by_road">By road instead, in a songthaew</a>
+      {%- endif %}
     </div>
     <div class="phero__buy">
       {%- if t.price %}
@@ -280,6 +283,20 @@
   </div>
   {%- endfor %}
 </div></section>
+{% endmacro %}
+
+{% macro byRoad(r) %}
+{%- if r %}
+<section class="sec byroad" id="by-road" aria-labelledby="road-h"><div class="wrap byroad__in">
+  <img eleventy:ignore class="byroad__ph" src="{{ r.image }}" width="{{ r.width }}" height="{{ r.height }}" alt="{{ r.alt }}" loading="lazy" decoding="async">
+  <div>
+    <h2 id="road-h">{{ r.title }}</h2>
+    <p>{{ r.text }}</p>
+    <p class="byroad__price">{{ r.price }}</p>
+    <a class="btn btn--ghost btn--lg press" href="{{ r.href }}" data-track="by_road" data-track-cta="songthaew_tour">{{ r.cta }}</a>
+  </div>
+</div></section>
+{%- endif %}
 {% endmacro %}
 
 {% macro photoBand(ph, name, sand=true) %}

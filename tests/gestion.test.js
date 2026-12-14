@@ -226,7 +226,7 @@ test("pages : contexte du bandeau sur chaque page, script différé, styles des 
   assert.deepEqual(ctx("tours/elephant-sanctuary"), ["secret", "activities", "elephant-sanctuary", "66958683846"]);
   assert.deepEqual(ctx("tours/speedboat"), ["secret", "transfers", "speedboat-ferry", "66958683846"]);
   assert.deepEqual(ctx("taxi/krabi-airport-koh-lanta"), ["taxi", "taxi", "krabi-airport-koh-lanta", "66958683846"]);
-  assert.deepEqual(ctx("taxi/songthaew"), ["taxi", "taxi", "", "66958683846"]);
+  assert.deepEqual(ctx("taxi/songthaew"), ["secret", "transfers", "", "66958683846"], "songthaew vendu par Secret (14.12.2026)");
   assert.deepEqual(ctx("taxi"), ["taxi", "taxi", "", "66958683846"]);
   assert.deepEqual(ctx(""), ["secret", "", "", "66958683846"]);
   const js = src("src/js/notice.js");

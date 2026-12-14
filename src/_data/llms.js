@@ -94,7 +94,7 @@ function shortFile() {
   L.push(link(`${vip.name}, private minivan transfers`, "/taxi/", `Private minivans for your group only, between airports, piers, national parks and towns across Southern Thailand. Price per vehicle. ${payTransfers}`));
   routes.forEach((r) => L.push(link(r.name, r.url, `Private minivan for your group, ${r.drive}, ${lc(r.price.label)} per vehicle.`)));
   L.push(link(dayTrip.name, dayTrip.url, `${dayTrip.lead} ${dayTrip.price.label} per vehicle.`));
-  L.push(link("Songthaew taxis on Koh Lanta", "/taxi/songthaew/", `On Koh Lanta the taxis are songthaews. ${songthaew.sections[0].p[0]} Booked for your group only. Price on WhatsApp.`));
+  L.push(link("Songthaew taxis on Koh Lanta", "/taxi/songthaew/", `On Koh Lanta the taxis are songthaews. ${songthaew.sections[0].p[0]} Arranged by ${brand.name} with local drivers, for your group only. Price on WhatsApp, depending on the hours and the distance.`));
   L.push(link("Shared minivan and all transfer options", "/transfers/", `${fact(shared, "Shared minivan")}. ${fact(shared, "Shared transfers")}.`));
   L.push(link("Speedboat timetable", speedboat.url, `From ${fact(speedboat, "Departure pier")} to ${fact(speedboat, "Destinations")}. ${dot(fact(speedboat, "Hotel pickup").replace(/^Included on Koh Lanta/, "Hotel pickup included on Koh Lanta"))} Fare on WhatsApp.`));
   L.push("", "## Practical info", "");
@@ -126,6 +126,7 @@ function productBlock(p) {
     L.push("", `${day.title} (times are approximate):`);
     day.steps.forEach((s) => L.push(`- ${s.range || s.time}: ${dot(s.text)}`));
   });
+  if (p.byRoad) L.push("", `By road instead: ${p.byRoad.text} ${p.byRoad.price} ${abs(p.byRoad.href)}`);
   if ((p.included || []).length) L.push("", "Included: " + p.included.join("; ") + ".");
   if ((p.notIncluded || []).length) L.push("Not included: " + p.notIncluded.join("; ") + ".");
   const b = p.beforeYouBook || {};

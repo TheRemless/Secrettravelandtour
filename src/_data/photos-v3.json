@@ -331,16 +331,16 @@
     {
       "id": "card-sunrise-raft",
       "usage": "Sunrise raft card",
-      "file": "secret/v3/card-sunrise-raft.jpg",
+      "file": "secret/v3/raft-dawn.jpg",
       "ratio": "4:3",
-      "position": "50% 55%",
-      "alt": "Calm water and the mangrove at Thung Yee Peng at dawn",
+      "position": "52% 60%",
+      "alt": "A small roofed boat with two oars on calm water before sunrise, an orange band on the horizon",
       "placeholder": false,
-      "source": "Photo d'un partenaire, accord donné à Jérémy (10.11.2026)",
-      "author": "Photo d'un partenaire, accord donné à Jérémy (10.11.2026)",
+      "source": "Photo envoyée par Jérémy le 14.12.2026 pour le site",
+      "author": "Secret Travel & Tour",
       "licence": "Propriété du client ou du partenaire, usage autorisé",
       "url": "",
-      "shot": "The mangrove at dawn from the raft."
+      "shot": "On the water before the sun comes up."
     },
     {
       "id": "card-sunset-raft",
@@ -1062,6 +1062,46 @@
       "licence": "Propriété du client ou du partenaire, usage autorisé",
       "url": "",
       "shot": "Sunset from the raft."
+    },
+    {
+      "id": "gal-raft-river-drone",
+      "usage": "Sunrise raft page, gallery: The river from above",
+      "file": "secret/v3/card-sunrise-raft.jpg",
+      "ratio": "4:3",
+      "position": "50% 55%",
+      "alt": "Calm water and the mangrove at Thung Yee Peng at dawn",
+      "placeholder": false,
+      "source": "Photo d'un partenaire, accord donné à Jérémy (10.11.2026)",
+      "author": "Photo d'un partenaire, accord donné à Jérémy (10.11.2026)",
+      "licence": "Propriété du client ou du partenaire, usage autorisé",
+      "url": "",
+      "shot": "The mangrove at dawn from the raft."
+    },
+    {
+      "id": "gal-raft-rising-sun",
+      "usage": "Sunrise raft page, gallery: Rising sun",
+      "file": "secret/v3/raft-rising-sun.jpg",
+      "position": "55% 60%",
+      "alt": "A roofed boat with two oars on flat water under a red rising sun, hills behind",
+      "placeholder": false,
+      "source": "Photo envoyée par Jérémy le 14.12.2026 pour le site",
+      "author": "Secret Travel & Tour",
+      "licence": "Propriété du client ou du partenaire, usage autorisé",
+      "url": "",
+      "shot": "The sun rising."
+    },
+    {
+      "id": "gal-raft-table-mangrove",
+      "usage": "Fishing trip page, gallery: The table on board",
+      "file": "secret/v3/raft-table-mangrove.jpg",
+      "position": "50% 65%",
+      "alt": "A table with fruit and sweets on the deck of a raft, mangrove roots behind",
+      "placeholder": false,
+      "source": "Photo envoyée par Jérémy le 14.12.2026 pour le site",
+      "author": "Secret Travel & Tour",
+      "licence": "Propriété du client ou du partenaire, usage autorisé",
+      "url": "",
+      "shot": "The table on board."
     }
   ]
 }

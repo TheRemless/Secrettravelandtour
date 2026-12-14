@@ -156,11 +156,15 @@ module.exports = function () {
   };
 
   // Feuille de la page songthaew : sa propre demande et son propre brouillon, le véhicule écrit dans le message.
+  // Vendu par Secret Travel & Tour (14.12.2026) : la demande arrive chez Secret dans Gestion, pas chez Taxi.
   const songthaewBooking = {
     ...hubBooking,
+    brand: site.brands.secret.name,
     // Le songthaew roule sur Koh Lanta : pas de renvoi vers l'excursion en minivan à Krabi.
     dayTripUrl: "",
     product: "Songthaew",
+    // Sur Koh Lanta seulement : ni ville ni aéroport dans l'aide des champs.
+    endsHint: "Your hotel, address or the pier on Koh Lanta.",
     kicker: "Request a songthaew",
     productId: "taxi-songthaew",
     vehicle: "songthaew",

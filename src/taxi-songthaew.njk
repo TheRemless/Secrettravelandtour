@@ -2,86 +2,68 @@
 permalink: /taxi/songthaew/
 eleventyExcludeFromCollections: true
 ---
-{#- Page courte demandée par Jérémy (10.11.2026) : ce qu'est un songthaew, le taxi de Koh Lanta. Données : songthaew.json. -#}
-{% import "components/taxi.njk" as tx %}
+{#- Songthaew, vendu par Secret Travel & Tour (14.12.2026) : même adresse qu'avant, design de Secret. La demande part
+    au nom de Secret (taxiPages.songthaewBooking). Données : songthaew.json. -#}
+{% import "components/v4.njk" as v4 %}
 {% from "components/booking.njk" import bookingSheet %}
+{%- set d = v4data -%}
+{%- set c = d.contact -%}
 {%- set T = taxiPages -%}
 {%- set S = songthaew -%}
-{%- set fallback = tx.waHref(T.contact.number, "Hello, I would like a songthaew taxi on Koh Lanta.") -%}
+{%- set waText = "Hello, I would like a songthaew on Koh Lanta." -%}
+{%- set fallback = v4.waHref(c.number, waText) -%}
+{%- set seo = { title: S.title, metaDescription: S.metaDescription } -%}
+{%- set pageUrl = "/taxi/songthaew/" -%}
+{%- set ogImage = S.photos[0].og or S.photos[0].src -%}
+{%- macro figure(ph, first) %}
+<figure class="sgp__ph">
+  <img eleventy:ignore src="{{ ph.src }}" width="{{ ph.width }}" height="{{ ph.height }}" alt="{{ ph.alt }}"{% if first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+  <figcaption>{{ ph.caption }}{% if ph.credit %} Photo: {% if ph.creditUrl %}<a href="{{ ph.creditUrl }}">{{ ph.credit }}</a>{% else %}{{ ph.credit }}{% endif %}{% if ph.license %}, <a href="{{ ph.licenseUrl }}">{{ ph.license }}</a>{% endif %}.{% endif %}</figcaption>
+</figure>
+{%- endmacro -%}
 <!DOCTYPE html>
-<html lang="en-GB" data-refonte data-brand="vip">
+<html lang="en-GB" data-refonte data-page="songthaew">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{{ S.title }}</title>
-<meta name="description" content="{{ S.metaDescription }}">
-<meta name="robots" content="index, follow, max-image-preview:large">
-<link rel="canonical" href="{{ site.url }}/taxi/songthaew/">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="VIP Taxi Lanta">
-<meta property="og:title" content="{{ S.title }}">
-<meta property="og:description" content="{{ S.metaDescription }}">
-<meta property="og:url" content="{{ site.url }}/taxi/songthaew/">
-<meta property="og:image" content="{{ site.url }}{{ S.photos[0].og or S.photos[0].src }}">
-<meta property="og:image:alt" content="{{ S.photos[0].alt }}">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" sizes="32x32" href="/images/taxi/icon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/images/taxi/apple-touch-icon.png">
-<meta name="theme-color" content="#1B130D">
-<link rel="preload" as="font" type="font/woff2" href="/css/fonts/chonburi-400-normal-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="/css/fonts/bai-jamjuree-400-normal-latin.woff2" crossorigin>
-<link rel="stylesheet" href="/css/booking.css?v={{ build.v }}">
-<link rel="stylesheet" href="/css/vip-taxi.css?v={{ build.v }}">
-<script>document.documentElement.classList.add("js");</script>
-{% include "consent-head.njk" %}
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":{{ S.h1 | dump | safe }},"description":{{ S.metaDescription | dump | safe }},"image":{{ (site.url + (S.photos[0].og or S.photos[0].src)) | dump | safe }},"mainEntityOfPage":{{ (site.url + "/taxi/songthaew/") | dump | safe }},"publisher":{"@id":"https://secrettravelandtour.com/taxi/#vip"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"VIP Taxi Lanta","item":{{ (site.url + "/taxi/") | dump | safe }}},{"@type":"ListItem","position":2,"name":{{ S.h1 | dump | safe }},"item":{{ (site.url + "/taxi/songthaew/") | dump | safe }}}]}</script>
+{% include "v4-head.njk" %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":{{ S.h1 | dump | safe }},"description":{{ S.metaDescription | dump | safe }},"image":{{ (site.url + ogImage) | dump | safe }},"mainEntityOfPage":{{ (site.url + pageUrl) | dump | safe }},"publisher":{"@id":{{ (site.url + "/#agency") | dump | safe }}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Secret Travel & Tour","item":{{ (site.url + "/") | dump | safe }}},{"@type":"ListItem","position":2,"name":"Transfers","item":{{ (site.url + "/transfers/") | dump | safe }}},{"@type":"ListItem","position":3,"name":{{ S.h1 | dump | safe }},"item":{{ (site.url + pageUrl) | dump | safe }}}]}</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-{{ tx.top(T.contact) }}
-<main id="main" class="is-route">
-<section class="hero hero--route hero--sg" aria-labelledby="h1">
-  <div class="wrap hero-in">
-    <nav class="crumb" aria-label="Breadcrumb"><a href="/taxi/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 5l-7 7 7 7"/></svg><span>VIP Taxi Lanta</span></a></nav>
-    <h1 id="h1">{{ S.h1 }}</h1>
-    <div class="route-lead">
-      <p class="lead">{{ S.lead | taxiLinks(false) | safe }}</p>
-      <div class="hero-act">
-        <a class="btn btn--gold" href="{{ fallback }}" data-book="" data-track="hero">Book a songthaew</a>
-        <p class="hero-note">Price on WhatsApp.</p>
-        {{ tx.googleLine(T.rating) }}
+{{ v4.header(c, d.emblem, "transfers", waText) }}
+<main id="main">
+  <nav class="wrap crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/transfers/">Transfers</a></li><li><span aria-current="page">Songthaew</span></li></ol></nav>
+  <section class="wrap sgp" aria-labelledby="h1">
+    <div class="sgp__top">
+      <div class="sgp__intro">
+        <h1 id="h1">{{ S.h1 }}</h1>
+        <p class="lead">{{ S.lead }}</p>
+        <a class="btn btn--lg press" href="{{ fallback }}" data-book="" data-track="hero">Ask for a songthaew</a>
+        <p class="sgp__note">No fixed price, we reply with it on WhatsApp.</p>
+        {{ v4.stars(d.rating) }}
+      </div>
+      {{ figure(S.photos[1], true) }}
+    </div>
+    <div class="sgp__row">
+      <div class="sgp__text">
+        <h2>{{ S.sections[0].h }}</h2>
+        {%- for para in S.sections[0].p %}<p>{{ para }}</p>{% endfor %}
+      </div>
+      {{ figure(S.photos[0], false) }}
+    </div>
+    <div class="sgp__row sgp__row--text">
+      <div class="sgp__text">
+        <h2>{{ S.sections[1].h }}</h2>
+        {%- for para in S.sections[1].p %}<p>{{ para }}</p>{% endfor %}
+        <p><a class="link" href="{{ v4.waHref(c.number, T.roundFallback.songthaew) }}" data-track="round_trip" data-book="" data-ride="round">Ask for a round trip</a></p>
+        <p>For an airport or another town, you need a <a href="/taxi/" data-track="other_routes">private minivan with VIP Taxi Lanta</a>.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="detail sg" aria-labelledby="h-sg-1">
-  <div class="wrap sg-in">
-    {%- for sec in S.sections %}
-    <div class="sg-text">
-      <h2 id="h-sg-{{ loop.index }}">{{ sec.h }}</h2>
-      <div class="prose">{% for para in sec.p %}<p>{{ para | taxiLinks(false) | safe }}</p>{% endfor %}
-        {#- Aller-retour (16.11.2026), juste sous le paragraphe qui l'explique : la feuille s'ouvre sur « Round trip from my place » ;
-            sans JavaScript, WhatsApp avec le message de l'aller-retour à compléter. -#}
-        {%- if loop.last %}<p><a class="link-ink" href="{{ tx.waHref(T.contact.number, T.roundFallback.songthaew) }}" data-track="round_trip" data-book="" data-ride="round">Ask for a round trip</a></p>{% endif %}</div>
-    </div>
-    {%- set ph = S.photos[loop.index0] -%}
-    {%- if ph %}
-    <figure class="sg-photo">
-      <img eleventy:ignore src="{{ ph.src }}" width="{{ ph.width }}" height="{{ ph.height }}" alt="{{ ph.alt }}" loading="{% if loop.first %}eager{% else %}lazy{% endif %}" decoding="async">
-      <figcaption>{{ ph.caption }}{% if ph.credit %} Photo: {% if ph.creditUrl %}<a href="{{ ph.creditUrl }}">{{ ph.credit }}</a>{% else %}{{ ph.credit }}{% endif %}{% if ph.license %}, <a href="{{ ph.licenseUrl }}">{{ ph.license }}</a>{% endif %}.{% endif %}</figcaption>
-    </figure>
-    {%- endif %}
-    {%- endfor %}
-    <p class="all-routes"><a class="link-ink" href="/taxi/#routes" data-track="other_routes" data-track-cta="see_all_routes">See all routes</a></p>
-  </div>
-</section>
+  </section>
 </main>
-{{ tx.footer(site, T.contact) }}
-{{ tx.vbar("Book a songthaew", fallback) }}
+{{ v4.footer(site, c, d.emblem, d.boats, d.activities, waText) }}
 {{ bookingSheet(T.songthaewBooking, T.contact) }}
+{{ v4.tripsRoot() }}
 <script src="/js/booking.js?v={{ build.v }}" defer></script>
-<script src="/js/vip-taxi.js?v={{ build.v }}" defer></script>
+{{ v4.scripts(build, "") }}
 </body>
 </html>

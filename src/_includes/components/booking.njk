@@ -279,6 +279,7 @@
             Une seule aide pour les deux champs (26.11.2026), au-dessus de Pickup ; en aller-retour, elle prend le texte roundHint. -#}
         <p class="f-fixed" data-fixed hidden></p>
         {%- set hubHint = "Hotel, address, airport or pier." if (cfg.from and cfg.to) else "Hotel, address, airport or pier. Picked a town from the list? Add your hotel after it." -%}
+        {%- if cfg.endsHint %}{% set hubHint = cfg.endsHint %}{% endif %}
         {%- if not cfg.shared %}
         <p class="f-hint f-hint--ends" id="book-h-pickupAt"{% if cfg.roundTrip %} data-hint="{{ hubHint }}" data-round-hint="{{ cfg.roundHint }}"{% endif %}>{{ hubHint }}</p>
         {%- endif %}

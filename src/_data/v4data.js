@@ -43,10 +43,10 @@ const GALLERY = {
   "elephant-sanctuary": ["gal-elephant-feeding", "gal-elephant-close", "gal-elephant-forest", "gal-elephant-pair", "gal-elephant-visitor"],
   "around-koh-lanta": ["gal-around-bridge"],
   "koh-rok-koh-haa": ["gal-rok-longtail-bow", "gal-rok-longtail-beach", "gal-rok-shore", "gal-rok-from-boat", "gal-rok-beach-island", "gal-rok-reef", "gal-rok-turquoise-water", "gal-rok-beach-lunch", "gal-rok-driftwood", "gal-rok-fallen-tree", "gal-rok-palm-beach"],
-  "sunrise-raft": ["gal-raft-river-low-sun"],
+  "sunrise-raft": ["gal-raft-rising-sun", "gal-raft-river-low-sun", "gal-raft-river-drone"],
   "sunset-dinner-raft": ["gal-raft-couple-sunset", "gal-raft-river-evening", "gal-raft-deck-lantern"],
   "sunset-plankton-kayak": ["gal-plankton-bow-sunset"],
-  "fishing-trip": ["gal-raft-fishing-deck"]
+  "fishing-trip": ["gal-raft-fishing-deck", "gal-raft-table-mangrove"]
 };
 const galleryOf = (slug) => Promise.all((GALLERY[slug] || []).map(photo));
 // Haut de fiche : la photo de la carte et les deux premières de la galerie. Puis la mosaïque (cinq photos dès six qui

@@ -181,9 +181,24 @@
       "from": "Vignette : le longtail du tour, et le pont Siri Lanta en galerie, photos envoyées par Jérémy le 14.12.2026 ; le flyer est un visuel généré, non repris"
     },
     {
+      "field": "byRoad",
+      "from": "Jérémy, 14.12.2026 : le tour de l'île en songthaew est vendu par Secret, partout sur Koh Lanta, prix selon les heures et la distance"
+    },
+    {
       "field": "options[].maxPeople, facts[Group, Park and entrance fees]",
       "from": "Jérémy, 13.12.2026 : 10 personnes au plus, aucun droit d'entrée ni frais de parc"
     }
   ],
+  "byRoad": {
+    "title": "Or see the island by road",
+    "text": "A songthaew, the pickup taxi of Koh Lanta, for your group only. Half a day, a full day or by the hour, with the stops you choose.",
+    "price": "There is no fixed price. It depends on the hours and the distance.",
+    "cta": "Ask for a songthaew tour",
+    "href": "/taxi/songthaew/",
+    "image": "/images/taxi/songthaew-back.webp",
+    "width": 1200,
+    "height": 900,
+    "alt": "A white songthaew seen from the back, with two purple benches facing each other"
+  },
   "refPrefix": "ARKL"
 }

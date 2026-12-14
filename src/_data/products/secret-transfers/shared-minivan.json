@@ -21,7 +21,7 @@
     },
     {
       "label": "Songthaew taxi",
-      "value": "Local taxi on Koh Lanta, your group only. Booked on the VIP Taxi Lanta pages"
+      "value": "Local taxi on Koh Lanta, your group only. Arranged by Secret Travel & Tour with local drivers"
     },
     {
       "label": "Shared transfers",
@@ -163,7 +163,7 @@
     },
     {
       "q": "Can a driver take us somewhere and bring us back?",
-      "a": "Yes, with VIP Taxi Lanta. In the request form on the taxi pages, choose Round trip from my place and tell us your plan. The price depends on the plan and how long it takes, and we reply with it on WhatsApp."
+      "a": "Yes, by private minivan with VIP Taxi Lanta, or by songthaew on Koh Lanta with us. In the request form, choose Round trip from my place and tell us your plan. The price depends on the plan and how long it takes, and we reply with it on WhatsApp."
     },
     {
       "q": "Can I get a child seat?",
@@ -194,7 +194,7 @@
     },
     "local": {
       "title": "Local taxi (songthaew) on Koh Lanta",
-      "text": "On the island the taxis are songthaews, pickup trucks with a roof and two benches in the back. You book one for your group only.",
+      "text": "On the island the taxis are songthaews, pickup trucks with a roof and two benches in the back. You book one for your group only, and we arrange it with a local driver. The price depends on the hours and the distance.",
       "cta": "See songthaew taxis",
       "href": "/taxi/songthaew/",
       "more": [

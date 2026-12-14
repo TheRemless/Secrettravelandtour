@@ -11,6 +11,8 @@ const SECTION = { tours: "islands", activities: "activities", "secret-transfers"
 
 module.exports = () => {
   const map = { "/taxi/": { brand: "taxi", section: "taxi", product: "" } };
+  // Le songthaew est vendu par Secret, à son adresse d'origine sous /taxi/ (14.12.2026).
+  map["/taxi/songthaew/"] = { brand: "secret", section: "transfers", product: "" };
   const add = (p, section) => {
     if (!p.url || !p.slug) return;
     map[p.url] = { brand: p.url.startsWith("/taxi/") ? "taxi" : "secret", section, product: p.slug };
