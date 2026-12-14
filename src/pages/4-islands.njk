@@ -32,8 +32,8 @@ permalink: /tours/4-islands/
   {#- Une seule visionneuse pour toutes les photos. La réservation d'abord ; puis la journée du bateau choisi, qui
       se suit sur la carte en faisant défiler (v4-four.js), et les infos pratiques en onglets. -#}
   <div class="pc" data-gal data-gal-lb>
-  {{ vp.hero(t, c, fallback, t.single, "Choose a date", "", f4.photos, preloadSizes) }}
-  {{ vp.pick(t, c) }}
+  {{ vp.hero(t, c, fallback, t.single, "Choose a date", "", f4.photos, preloadSizes, d.rating) }}
+  {{ vp.pick(t, c, d.rating) }}
   <section class="sec story" id="day" aria-labelledby="day-h"><div class="wrap">
     <div class="story__head">
       <div>

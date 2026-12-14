@@ -120,6 +120,12 @@
             "Full day"
           ]
         }
+      },
+      "rating": {
+        "value": 5.0,
+        "count": 11,
+        "readOn": "2026-12-14",
+        "url": "https://maps.google.com/?cid=9417984697980129551"
       }
     },
     "vip": {
@@ -417,6 +423,10 @@
     {
       "field": "brands.vip.caseByCase",
       "from": "04-questions-client.md Q28 (« Ça dépend vraiment de chaque situation »)"
+    },
+    {
+      "field": "brands.secret.rating",
+      "from": "Fiche Google de Secret Travel & Tour, lien donné par Jérémy, lue le 14.12.2026 : 5,0 sur 11 avis"
     },
     {
       "field": "brands.vip.rating",

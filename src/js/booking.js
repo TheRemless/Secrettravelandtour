@@ -1711,6 +1711,14 @@
       showErrors({});
       show("form");
       goStep(liveSteps()[0], false);
+      // Depuis le bloc de prix d'une fiche : l'option et la date déjà choisies ne sont pas redemandées, la feuille
+      // s'ouvre sur l'étape suivante (« Back » y ramène).
+      if (trigger && trigger.hasAttribute && trigger.hasAttribute("data-calc-book")) {
+        state.today = today();
+        state.nowTime = bangkokTime(new Date());
+        var live = liveSteps();
+        if (live.length > 1 && pickStep(validate(config, state), keysByStep(live)).step !== 0) goStep(live[1], false);
+      }
       markOptions();
       doc.documentElement.classList.add("sheet-open");
       dialog.showModal();

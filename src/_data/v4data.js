@@ -456,6 +456,8 @@ module.exports = async function () {
   const data = {
     productPages, speedboatPage, transfersPage,
     contact,
+    // Note de la fiche Google de Secret Travel & Tour (site.json, lue à la main) : jamais dans le JSON-LD.
+    rating: view.rating(site.brands.secret.rating),
     // Largeur affichée des photos du haut d'une fiche selon leur nombre : la même pour l'image et son préchargement.
     heroSizes: { 1: "(min-width: 900px) 1200px, 100vw", 2: "(min-width: 900px) 600px, 100vw", 3: "(min-width: 900px) 400px, 100vw" },
     emblem: await view.emblem(44),

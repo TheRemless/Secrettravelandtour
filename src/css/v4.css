@@ -796,7 +796,7 @@ html:not(.js) .rent__seg, html:not(.js) .sb__seg { display: none; }
    groupe et total. Bureau : liste à gauche, groupe et total collants à droite. ---------- */
 .pick-sec { padding-block: 32px 72px; }
 .pick { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 56px; align-items: start; }
-.pick__help { margin-top: 14px; color: var(--ink-soft); max-width: 60ch; }
+.pick__help { margin-top: 16px; color: var(--ink-soft); max-width: 60ch; font-size: 15px; }
 .pick__when { margin: 20px 0 0; display: grid; gap: 0; max-width: 640px; }
 .pick__when div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.45; }
 .pick__when div:last-child { border-bottom: 1px solid var(--line); }
@@ -1262,6 +1262,14 @@ h1, h2, h3, h4, .brand b, .drawer nav a, .card__title, .hrow__t b, .route__step 
 @media (prefers-reduced-motion: reduce) {
   .route__step::before, .tabs button::after, .gal__item .ph img, .is-acc .panel__t::after { transition: none; }
 }
+
+/* Note Google : une ligne sous le bouton, dans le bleu du site. */
+.gnote { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: 44px; font-size: 14px; color: var(--ink-mute); text-decoration: none; }
+.gnote span:last-child { text-decoration: underline; text-underline-offset: 4px; }
+.gnote__s { color: var(--sea); letter-spacing: 1px; }
+.hh__note { margin: 6px 0 -12px !important; }
+.calc .gnote { margin-top: 4px; }
+@media (max-width: 699px) { .hh__note { margin: 4px 0 -8px !important; text-align: center; } }
 
 /* VIP Taxi Lanta sur l'accueil : mêmes cartes et même bleu que le reste du site. */
 .tx__head { display: flex; align-items: center; gap: 16px; }

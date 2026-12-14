@@ -40,6 +40,11 @@ https://wa.me/{{ number }}{% if text %}?text={{ text | urlencode }}{% endif %}
 </div>
 {%- endmacro %}
 
+{#- Note Google réelle, avec le lien vers la fiche (nouvel onglet : la page de réservation reste ouverte). -#}
+{% macro stars(r) -%}
+{%- if r %}<a class="gnote" href="{{ r.url }}" target="_blank" rel="noopener" data-track-cta="google_reviews"><span class="gnote__s" aria-hidden="true">★★★★★</span><span>{{ r.value }} on Google, {{ r.count }} reviews</span></a>{% endif -%}
+{%- endmacro %}
+
 {% macro price(pr) -%}
 {%- if pr %}<p class="price"><span>from</span><b>{{ pr.amount }}</b><span>{{ pr.unit }}</span></p>
 {%- else %}<p class="price price--req"><b>Price on WhatsApp</b></p>{% endif -%}

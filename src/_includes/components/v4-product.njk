@@ -12,7 +12,7 @@
 
 {#- Haut de fiche (refonte C2b) : jusqu'à trois photos, puis le titre avec son accroche et ses faits à gauche, le prix
     d'appel et le bouton à droite (dessous au téléphone). Les photos sont numérotées pour la visionneuse. -#}
-{% macro hero(t, c, fallback, book, cta="Choose a date", side="", ph="", sizes="(min-width: 900px) 400px, 100vw") %}
+{% macro hero(t, c, fallback, book, cta="Choose a date", side="", ph="", sizes="(min-width: 900px) 400px, 100vw", rating=none) %}
 <section class="wrap phero{% if not t.hero %} phero--np{% endif %}" aria-labelledby="h1">
   {%- if ph and ph.top.length > 1 %}
   <div class="pgal pgal--{{ ph.top.length }}">
@@ -40,6 +40,7 @@
       {%- endif %}
       {%- if t.extraNote %}<p class="phero__note">{{ t.extraNote }}</p>{% endif %}
       <a class="btn btn--lg press" href="{{ fallback }}" data-book="{{ book }}" data-cta data-track="hero"{% if book %} data-book-sel{% endif %}>{{ cta }}</a>
+      {{ v4.stars(rating) }}
     </div>
   </div>
   {%- if not t.hero and side %}
@@ -102,13 +103,12 @@
 {#- Choisir et réserver : chaque option avec son prix d'appel, le détail de l'option choisie juste dessous, puis le
     groupe, le total estimé et le bouton. Sans JavaScript, les options restent des boutons radio (le détail suit le
     choix en CSS) et le bouton ouvre WhatsApp. Grille durée × ligne quand les options partagent leurs lignes (ATV, karts). -#}
-{% macro pick(t, c) %}
+{% macro pick(t, c, rating=none) %}
 {%- set pk = t.pick -%}
 <section class="sec pick-sec" id="options" aria-labelledby="opt-h">
   <div class="wrap pick" data-calc>
     <div class="pick__main">
       <h2 id="opt-h">{{ pk.title }}</h2>
-      {%- if pk.help %}<p class="pick__help">{{ pk.help }}</p>{% endif %}
       {%- if pk.when.length %}
       <dl class="pick__when">{% for w in pk.when %}<div><dt>{{ w.label }}</dt><dd>{{ w.value }}</dd></div>{% endfor %}</dl>
       {%- endif %}
@@ -151,6 +151,8 @@
         {%- endfor %}
       </fieldset>
       {%- endif %}
+      {#- L'aide au choix suit les options : au téléphone, le premier choix se voit tout de suite. #}
+      {%- if pk.help %}<p class="pick__help">{{ pk.help }}</p>{% endif %}
       {%- if pk.common.length %}{{ feeBlock(pk.common, pk.thai, pk.feesCash) }}{% endif %}
       {%- for x in pk.extra %}
       <details class="pick__extra">
@@ -161,7 +163,7 @@
       {%- endfor %}
       {{ who(pk, c) }}
     </div>
-    {{ calc(pk, c) }}
+    {{ calc(pk, c, rating) }}
   </div>
 </section>
 {% endmacro %}
@@ -204,7 +206,7 @@
 {% endmacro %}
 
 {#- Total et envoi, à droite (collant sur ordinateur). -#}
-{% macro calc(pk, k) %}
+{% macro calc(pk, k, rating=none) %}
 {%- set cl = pk.calc -%}
 <div class="calc" role="group" aria-labelledby="h-prices" data-calc-box>
   <h3 class="calc__h" id="h-prices">Your price</h3>
@@ -219,6 +221,7 @@
   </div>
   <a class="btn btn--lg press" href="{{ v4.waHref(k.number, cl.fallback) }}" data-book="{{ pk.sel }}" data-book-sel data-calc-book data-track="price_calculator">Book on WhatsApp</a>
   <p class="calc__note">Nothing is booked until we confirm.</p>
+  {{ v4.stars(rating) }}
 </div>
 <script type="application/json" id="pick-data">{{ pk.json | dump | safe }}</script>
 {% endmacro %}
