@@ -64,6 +64,8 @@ export function appliquer({ originaux, publication = null, keys = {}, regles = {
   return {
     fichiers,
     site: { version: 1, construit_le: maintenant.toISOString().replace(/\.\d+Z$/, "Z"), publication: (publication && publication.publication) || null,
+      // La monnaie dans laquelle les textes écrivent leurs montants : Gestion les relit avec elle.
+      monnaie: "THB",
       // Les tournures que le site refuse dans une réécriture : Gestion les signale avant de publier.
       refus: BANNED_TEXT.map(([nom, re]) => [nom, re.source, re.flags]), pages }
   };

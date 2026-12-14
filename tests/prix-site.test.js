@@ -53,6 +53,7 @@ test("sans publication (ou publication vide) : aucune fiche ne change, prix-site
     assert.equal(journal, "");
     assert.equal(s.version, 1);
     assert.equal(s.publication, null);
+    assert.equal(s.monnaie, "THB");
     assert.match(s.construit_le, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);
     for (const l of s.pages.flatMap((p) => p.lignes)) assert.deepEqual([l.mode, l.montant], ["fichier", l.montant_fichier], l.cle);
     for (const f of s.pages.flatMap((p) => p.phrases)) assert.equal(f.texte_publie, f.texte, f.id);
