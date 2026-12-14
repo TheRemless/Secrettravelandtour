@@ -513,7 +513,7 @@ function bookingOf(p, site) {
       const src = (p.options || []).find((x) => x.id === o.id) || {};
       const adv = adviceOf(src);
       return {
-        ...o, prices: src.prices || [], ...(typeof src.groupFrom === "number" ? { groupFrom: src.groupFrom } : {}), ...(src.maxPeople ? { maxPeople: src.maxPeople } : {}), ...(src.priceOnRequest ? { priceOnRequest: true } : {}), ...(src.product ? { product: src.product } : {}),
+        ...o, prices: src.prices || [], ...(typeof src.groupFrom === "number" ? { groupFrom: src.groupFrom } : {}), ...(src.maxPeople ? { maxPeople: src.maxPeople } : {}), ...(src.priceOnRequest ? { priceOnRequest: true } : {}), ...(src.product ? { product: src.product } : {}), ...(src.productId ? { productId: src.productId } : {}),
         cash: src.feesToConfirm ? null : cashOf(src.notIncludedFees),
         ...(adv ? { advice: adv } : {}),
         ...(o.counts ? { people: o.counts.rows.every((r) => /rider|passenger|adult|child/i.test(r)) } : {})

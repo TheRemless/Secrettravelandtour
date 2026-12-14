@@ -146,7 +146,7 @@ function catalogEntry(p, kind) {
     options: opts.filter((o) => ((p.options || []).find((x) => x.id === o.id) || {}).kind !== "extra")
       .map((o) => {
         const b = book.options.find((x) => x.id === o.id) || {};
-        return { id: o.id, title: o.title, rows: o.rows, ...(b.product ? { product: b.product } : {}), ...vp.formOf(p, (p.options || []).find((x) => x.id === o.id) || {}),
+        return { id: o.id, title: o.title, rows: o.rows, ...(b.product ? { product: b.product } : {}), ...(b.productId ? { productId: b.productId } : {}), ...vp.formOf(p, (p.options || []).find((x) => x.id === o.id) || {}),
           prices: b.prices || [], ...(b.maxPeople ? { maxPeople: b.maxPeople } : {}), ...(b.priceOnRequest ? { priceOnRequest: true } : {}), ...("cash" in b ? { cash: b.cash } : {}), ...(b.feesToConfirm ? { feesToConfirm: true } : {}), ...("people" in b ? { people: b.people } : {}) };
       }),
     compare

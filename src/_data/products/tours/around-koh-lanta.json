@@ -66,7 +66,8 @@
       "kind": "private",
       "product": "Around Koh Lanta by songthaew",
       "note": "By road: the songthaew and its driver for your group only, with the stops you choose. The price depends on the hours and the distance, we reply with it on WhatsApp.",
-      "priceOnRequest": true
+      "priceOnRequest": true,
+      "productId": "around-koh-lanta-songthaew"
     }
   ],
   "day": [

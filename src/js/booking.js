@@ -688,7 +688,7 @@
     var time = clean(state.time);
     return withPhone({
       brand: /VIP Taxi/i.test(config.brand || "") ? "taxi" : "secret",
-      product_id: config.productId || "",
+      product_id: (option && option.productId) || config.productId || "",
       product: (option && option.product) || config.product || "",
       option: state.option || state.route || "",
       option_label: option ? option.title : "",
@@ -729,7 +729,7 @@
       var q = option && PRICE && Array.isArray(option.prices) ? quoteOf(option, tripState(list, it)) : null;
       return fitBody(withPhone({
         brand: "secret",
-        product_id: String(it.slug || ""),
+        product_id: String((option && option.productId) || it.slug || ""),
         product: (option && option.product) || p.name || "",
         option: option ? option.id : "",
         option_label: option ? option.title : "",

@@ -234,5 +234,14 @@ test("songthaew : page Secret, demande au nom de Secret, prix sur demande, tour 
   assert.match(tour, /Private longtail around Koh Lanta/);
   assert.match(tour, /Private songthaew around Koh Lanta/);
   assert.match(tour, /"product":"Around Koh Lanta by songthaew"/);
+  // La demande copiée dans Gestion porte son propre identifiant, à la feuille comme à la liste de sorties.
+  const B = require("../src/js/booking.js");
+  const cat = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "_site", "data", "catalog.json"), "utf8"));
+  const liste = { items: [{ id: "x", slug: "around-koh-lanta", option: "private-songthaew", date: "2026-12-20" }], adults: 2, childAges: [], firstName: "A", lastName: "B" };
+  const [corps] = B.tripListBodies(cat, liste, "m", "", "https://secrettravelandtour.com/tours/");
+  assert.equal(corps.product_id, "around-koh-lanta-songthaew");
+  assert.equal(corps.product, "Around Koh Lanta by songthaew");
+  liste.items[0].option = "private-longtail";
+  assert.equal(B.tripListBodies(cat, liste, "m", "", "")[0].product_id, "around-koh-lanta");
   assert.equal(require("../src/_data/products/tours/around-koh-lanta.json").name, "Around Koh Lanta by private longtail", "Gestion reconnaît la demande en bateau à ce nom");
 });
