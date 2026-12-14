@@ -324,7 +324,6 @@ module.exports = async function () {
     },
     h1: home.h1.replace("Koh Lanta", "Koh\u00a0Lanta"),
     // Une phrase : le comment (site.json booking). Le quoi est dans le titre et dans les trois sorties juste dessous.
-    lead: `You book on ${site.booking.channel}.`,
     // Bloc taxi (section à part avant « Getting here and around »), puis le speedboat et les trois fourchettes de la location.
     around: {
       transfers: {
@@ -405,7 +404,7 @@ module.exports = async function () {
   const hubData = {
     seo: { title: "Koh Lanta Tours: Boat Trips and Activities | Secret Travel", metaDescription: "All the boat trips and activities we book on Koh Lanta, with prices: 4 Islands, Koh Rok, Phi Phi, mangrove rafts, kayaks, diving and elephants." },
     h1: "Boat trips and activities on Koh\u00a0Lanta",
-    lead: `Each trip with its price. You book on ${site.booking.channel}.`,
+    lead: "Each trip with its price.",
     final: { photo: await photo("hub-final"), title: "Still deciding?", text: "Tell us your dates and a little about your group: ages, what you enjoy, how much time you have. We'll suggest the trips that suit you best.", message: homeData.final.message }
   };
 

@@ -294,13 +294,13 @@ html:has(.tray:not([hidden])) .toast { bottom: calc(88px + var(--bar)); }
 .hh__wrap { position: absolute; inset: auto 0 40px 0; pointer-events: none; }
 .hh__box { pointer-events: auto; background: var(--white); border-radius: var(--r); padding: 28px 32px 32px; max-width: 500px; }
 .hh__box h1 { font-size: 44px; line-height: 1.1; letter-spacing: -.01em; }
-.hh__box p { margin: 10px 0 22px; color: var(--ink-mute); }
+.hh__box h1 + .btn { margin-top: 22px; }
 @media (max-width: 699px) {
   .hh__ph { height: clamp(250px, 38svh, 360px); min-height: 0; }
   .hh__wrap { position: static; }
   .hh__box { max-width: none; padding: 20px 0 22px; border-radius: 0; }
   .hh__box h1 { font-size: 34px; }
-  .hh__box p { margin: 6px 0 16px; }
+  .hh__box h1 + .btn { margin-top: 16px; }
   .hh__box .btn { width: 100%; }
 }
 /* Téléphone couché : la photo reste basse, le titre reste dans le premier écran. */
