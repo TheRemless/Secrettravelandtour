@@ -41,9 +41,10 @@ const GALLERY = {
   "cooking-class": ["gal-cooking-market", "gal-cooking-mortar", "gal-cooking-class-room", "gal-cooking-spring-rolls", "gal-cooking-carving"],
   batik: ["gal-batik-large-canvas", "gal-batik-fish", "gal-batik-sun-canvas", "gal-batik-whale-shark", "gal-batik-mandala"],
   "elephant-sanctuary": ["gal-elephant-feeding", "gal-elephant-close", "gal-elephant-forest", "gal-elephant-pair", "gal-elephant-visitor"],
-  "koh-rok-koh-haa": ["gal-rok-beach-island", "gal-rok-reef", "gal-rok-turquoise-water", "gal-rok-beach-lunch", "gal-rok-driftwood", "gal-rok-fallen-tree", "gal-rok-palm-beach"],
+  "around-koh-lanta": ["gal-around-bridge"],
+  "koh-rok-koh-haa": ["gal-rok-longtail-bow", "gal-rok-longtail-beach", "gal-rok-shore", "gal-rok-from-boat", "gal-rok-beach-island", "gal-rok-reef", "gal-rok-turquoise-water", "gal-rok-beach-lunch", "gal-rok-driftwood", "gal-rok-fallen-tree", "gal-rok-palm-beach"],
   "sunrise-raft": ["gal-raft-river-low-sun"],
-  "sunset-dinner-raft": ["gal-raft-river-evening", "gal-raft-deck-lantern"],
+  "sunset-dinner-raft": ["gal-raft-couple-sunset", "gal-raft-river-evening", "gal-raft-deck-lantern"],
   "sunset-plankton-kayak": ["gal-plankton-bow-sunset"],
   "fishing-trip": ["gal-raft-fishing-deck"]
 };

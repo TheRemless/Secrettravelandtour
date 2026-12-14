@@ -178,15 +178,12 @@
     },
     {
       "field": "photos",
-      "from": "Photo réelle déjà présente sur le site (secret/longtail-4x3.webp), en attendant celles du prestataire (13.12.2026) ; le flyer est un visuel généré, non repris"
+      "from": "Vignette : le longtail du tour, et le pont Siri Lanta en galerie, photos envoyées par Jérémy le 14.12.2026 ; le flyer est un visuel généré, non repris"
     },
     {
       "field": "options[].maxPeople, facts[Group, Park and entrance fees]",
       "from": "Jérémy, 13.12.2026 : 10 personnes au plus, aucun droit d'entrée ni frais de parc"
     }
-  ],
-  "todo": [
-    "TODO(client): vraies photos du prestataire (bateau, sortie). La photo actuelle montre un longtail d'un autre opérateur."
   ],
   "refPrefix": "ARKL"
 }
