@@ -18,7 +18,8 @@ test("/taxi/ : balise title de 60 caractères au plus, avec le mot-clé, la zone
   const title = decode(njk.match(/<title>(.*?)<\/title>/)[1]);
   assert.ok(title.length <= 60, `${title.length} caractères : ${title}`);
   assert.match(title, /Taxi/i);
-  assert.match(title, /Southern Thailand/);
+  // Search Console du 14.12.2026 : « taxi koh lanta » et « transfer krabi koh lanta » sont les recherches de la page ; la zone reste dans le h1 et la méta.
+  assert.match(title, /Krabi Airport Transfers/);
   assert.match(title, /VIP Taxi Lanta/);
 });
 

@@ -85,7 +85,12 @@ module.exports = function () {
     const r = p.route || {};
     const price = priceOf(p);
     // La FAQ visible et le FAQPage du JSON-LD ont les mêmes questions.
-    const faq = (p.faq || []).concat([area(r.from, r.to)]);
+    // Le trajet inverse, écrit tel qu'on le cherche (« Khao Lak to Koh Lanta », Search Console du 14.12.2026).
+    const own = p.faq || [];
+    const back = r.bothDirections && !own.some((f) => /\bback\b/i.test(f.q))
+      ? [{ q: `Do you also drive from ${r.to} to ${r.from}?`, a: `Yes. The same private minivan runs from ${r.to} to ${r.from}. Choose the direction in the booking form.` }]
+      : [];
+    const faq = back.concat(own, [area(r.from, r.to)]);
     // La méta dit le prix d'appel quand la grille en donne un.
     const seo = price && p.seo ? { ...p.seo, metaDescription: p.seo.metaDescription.replace("Price on WhatsApp.", `${price.label.replace(/\u00a0/g, " ")} per vehicle.`) } : p.seo;
     return {
