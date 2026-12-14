@@ -1102,6 +1102,19 @@
       "licence": "Propriété du client ou du partenaire, usage autorisé",
       "url": "",
       "shot": "The table on board."
+    },
+    {
+      "id": "gal-around-songthaew",
+      "usage": "Around Koh Lanta page, gallery: By songthaew",
+      "file": "taxi/songthaew-lanta-old-town.webp",
+      "position": "60% 55%",
+      "alt": "A white songthaew with two purple benches in the back, parked in the main street of Lanta Old Town",
+      "placeholder": false,
+      "source": "Photo déjà sur la page songthaew",
+      "author": "Secret Travel & Tour",
+      "licence": "Propriété du client ou du partenaire, usage autorisé",
+      "url": "",
+      "shot": "By songthaew."
     }
   ]
 }

@@ -41,7 +41,7 @@ const GALLERY = {
   "cooking-class": ["gal-cooking-market", "gal-cooking-mortar", "gal-cooking-class-room", "gal-cooking-spring-rolls", "gal-cooking-carving"],
   batik: ["gal-batik-large-canvas", "gal-batik-fish", "gal-batik-sun-canvas", "gal-batik-whale-shark", "gal-batik-mandala"],
   "elephant-sanctuary": ["gal-elephant-feeding", "gal-elephant-close", "gal-elephant-forest", "gal-elephant-pair", "gal-elephant-visitor"],
-  "around-koh-lanta": ["gal-around-bridge"],
+  "around-koh-lanta": ["gal-around-songthaew", "gal-around-bridge"],
   "koh-rok-koh-haa": ["gal-rok-longtail-bow", "gal-rok-longtail-beach", "gal-rok-shore", "gal-rok-from-boat", "gal-rok-beach-island", "gal-rok-reef", "gal-rok-turquoise-water", "gal-rok-beach-lunch", "gal-rok-driftwood", "gal-rok-fallen-tree", "gal-rok-palm-beach"],
   "sunrise-raft": ["gal-raft-rising-sun", "gal-raft-river-low-sun", "gal-raft-river-drone"],
   "sunset-dinner-raft": ["gal-raft-couple-sunset", "gal-raft-river-evening", "gal-raft-deck-lantern"],
@@ -116,7 +116,7 @@ async function card(slug) {
   const pr = view.price(p);
   return {
     slug, kind: BOATS.includes(slug) ? "boat" : "activity", group: groupOf(slug),
-    href: p.url, title: p.name, promise: p.promise || "",
+    href: p.url, title: p.displayName || p.name, promise: p.promise || "",
     meta: cardMeta(p),
     price: pr ? { amount: pr.amount, unit: p.price.unit, from: p.price.from } : null,
     bestSeller: BEST_CARDS.includes(slug),
@@ -146,7 +146,7 @@ function catalogEntry(p, kind) {
     options: opts.filter((o) => ((p.options || []).find((x) => x.id === o.id) || {}).kind !== "extra")
       .map((o) => {
         const b = book.options.find((x) => x.id === o.id) || {};
-        return { id: o.id, title: o.title, rows: o.rows, ...vp.formOf(p, (p.options || []).find((x) => x.id === o.id) || {}),
+        return { id: o.id, title: o.title, rows: o.rows, ...(b.product ? { product: b.product } : {}), ...vp.formOf(p, (p.options || []).find((x) => x.id === o.id) || {}),
           prices: b.prices || [], ...(b.maxPeople ? { maxPeople: b.maxPeople } : {}), ...(b.priceOnRequest ? { priceOnRequest: true } : {}), ...("cash" in b ? { cash: b.cash } : {}), ...(b.feesToConfirm ? { feesToConfirm: true } : {}), ...("people" in b ? { people: b.people } : {}) };
       }),
     compare

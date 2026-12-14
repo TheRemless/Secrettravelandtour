@@ -35,7 +35,6 @@ eleventyComputed:
   <div class="pc"{% if t.gallery.length %} data-gal data-gal-lb{% endif %}>
   {{ vp.hero(t, c, fallback, t.single, "Choose a date", "", t.photos, preloadSizes, d.rating) }}
   {{ vp.pick(t, c, d.rating) }}
-  {{ vp.byRoad(t.byRoad) }}
   {#- Après la réservation : la journée et ses photos (ou les photos seules), puis les infos pratiques en onglets. -#}
   {%- if t.programme %}{{ vp.day(t, t.photos) }}{% elif t.photos.mos.length %}{{ vp.photoBand(t.photos, t.name) }}{% endif %}
   {{ vp.know(t, t.photos) }}

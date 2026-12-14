@@ -439,7 +439,7 @@ const g4 = {
 const around = P("tours/around-koh-lanta"), talabeng = P("tours/sunset-longtail-half-day"), plankton = P("tours/sunset-plankton-kayak");
 const fishing = P("tours/fishing-trip"), dinner = P("tours/sunset-dinner-raft");
 const from = (p) => `From ${thb(p.price.from)} ${p.price.unit}`;
-const tripLink = (p, label) => `<a class="link" href="${p.url}">${label || p.name}</a>`;
+const tripLink = (p, label) => `<a class="link" href="${p.url}">${label || p.displayName || p.name}</a>`;
 const speedNote = opt(four, "private-speedboat").note.match(/takes up to (\d+) passengers/);
 if (!speedNote) throw new Error("guides.js : capacité du speedboat privé introuvable");
 const g5 = {

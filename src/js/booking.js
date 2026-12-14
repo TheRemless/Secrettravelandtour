@@ -501,7 +501,7 @@
       if (clean(state.pickup)) lines.push("Hotel on Koh Lanta: " + clean(state.pickup));
     } else {
       var option = findOption(config, state.option);
-      lines.push("Booking request: " + config.product + (option ? " – " + option.title : ""));
+      lines.push("Booking request: " + ((option && option.product) || config.product) + (option ? " – " + option.title : ""));
       if (option && option.departure) lines.push("Departure: from " + option.departure + ", pickup at your hotel in " + option.departure);
       choiceLines(option, state).forEach(function (l) { lines.push(l); });
       if (date) lines.push("Date: " + formatDate(date));
@@ -557,7 +557,7 @@
         lines.push("");
         lines.push(day ? formatDate(day) : "Date to choose");
       } else lines.push(""); // deux sorties le même jour : une ligne vide entre elles
-      lines.push(p.name + (option ? " – " + option.title : (p.options || []).length > 1 ? " – option to choose" : ""));
+      lines.push(((option && option.product) || p.name) + (option ? " – " + option.title : (p.options || []).length > 1 ? " – option to choose" : ""));
       choiceLines(option, it).forEach(function (l) { lines.push(l); });
       var extras = addonsOf(option, it.addons);
       if (extras.length) lines.push("Extras: " + extras.join(", "));
@@ -689,7 +689,7 @@
     return withPhone({
       brand: /VIP Taxi/i.test(config.brand || "") ? "taxi" : "secret",
       product_id: config.productId || "",
-      product: config.product || "",
+      product: (option && option.product) || config.product || "",
       option: state.option || state.route || "",
       option_label: option ? option.title : "",
       date: config.variant === "rental" ? state.dateFrom || "" : resolveDate(state.dateChoice, state.dateOther, state.today) || "",
@@ -730,7 +730,7 @@
       return fitBody(withPhone({
         brand: "secret",
         product_id: String(it.slug || ""),
-        product: p.name || "",
+        product: (option && option.product) || p.name || "",
         option: option ? option.id : "",
         option_label: option ? option.title : "",
         date: /^\d{4}-\d{2}-\d{2}$/.test(it.date || "") ? it.date : "",

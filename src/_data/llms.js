@@ -120,7 +120,7 @@ function productBlock(p) {
   if (opts.length) {
     L.push("", "Options and prices:");
     opts.forEach((o) => {
-      L.push(`- ${o.title}: ` + o.rows.map((r) => `${r.label}: ${r.price}${r.unit ? " " + r.unit : ""}`).join("; ") + ".");
+      L.push(`- ${o.title}: ` + (o.rows.map((r) => `${r.label}: ${r.price}${r.unit ? " " + r.unit : ""}`).join("; ") || "price on WhatsApp") + ".");
       if (o.note) L.push(`  ${dot(o.note)}`);
     });
   } else if (p.priceOnRequest) L.push("", "Price: on WhatsApp.");
@@ -129,7 +129,6 @@ function productBlock(p) {
     L.push("", `${day.title} (times are approximate):`);
     day.steps.forEach((s) => L.push(`- ${s.range || s.time}: ${dot(s.text)}`));
   });
-  if (p.byRoad) L.push("", `By road instead: ${p.byRoad.text} ${p.byRoad.price} ${abs(p.byRoad.href)}`);
   if ((p.included || []).length) L.push("", "Included: " + p.included.join("; ") + ".");
   if ((p.notIncluded || []).length) L.push("Not included: " + p.notIncluded.join("; ") + ".");
   const b = p.beforeYouBook || {};

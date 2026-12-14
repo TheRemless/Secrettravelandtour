@@ -477,7 +477,6 @@ html:not(.js) .chart { display: none; }
   .phero__text .lead { order: 2; margin-top: 16px; }
   .phero__text .keyf { order: 3; }
   .phero__text .phero__ask { order: 4; align-self: flex-start; }
-  .phero__text .phero__road { order: 5; }
   .phero h1 { font-size: 32px; }
   .phero__buy { justify-items: start; text-align: left; max-width: none; margin-top: 12px; }
   .phero__buy .price { display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: baseline; gap: 0 8px; }
@@ -1272,7 +1271,7 @@ h1, h2, h3, h4, .brand b, .drawer nav a, .card__title, .hrow__t b, .route__step 
 .calc .gnote { margin-top: 4px; }
 @media (max-width: 699px) { .hh__note { margin: 4px 0 -8px !important; text-align: center; } }
 
-/* Songthaew et « by road » : photo et texte côte à côte, l'un sous l'autre au téléphone. */
+/* Songthaew : photo et texte côte à côte, l'un sous l'autre au téléphone. */
 .sgp { padding-block: 8px 72px; }
 .sgp__top, .sgp__row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: start; }
 .sgp__top { align-items: center; }
@@ -1284,19 +1283,11 @@ h1, h2, h3, h4, .brand b, .drawer nav a, .card__title, .hrow__t b, .route__step 
 .sgp__text p { margin-top: 12px; color: var(--ink-soft); }
 .sgp__ph img { width: 100%; height: auto; border-radius: var(--r); display: block; }
 .sgp__ph figcaption { margin-top: 8px; font-size: 14px; color: var(--ink-mute); }
-.byroad { border-top: 1px solid var(--line); padding-block: 56px; }
-.byroad__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; align-items: center; }
-.byroad__ph { width: 100%; height: auto; border-radius: var(--r); }
-.byroad p { margin-top: 12px; color: var(--ink-soft); max-width: 52ch; }
-.byroad__price { font-size: 15px; }
-.byroad .btn { margin-top: 20px; }
-.phero__road { align-self: flex-start; }
 @media (max-width: 699px) {
   .sgp__intro h1 { font-size: 34px; }
-  .sgp__intro .btn, .byroad .btn { width: 100%; }
-  .sgp__top, .sgp__row, .byroad__in { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .sgp__intro .btn { width: 100%; }
+  .sgp__top, .sgp__row { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .sgp__row { margin-top: 40px; padding-top: 28px; }
-  .byroad { padding-block: 40px; }
 }
 
 /* VIP Taxi Lanta sur l'accueil : mêmes cartes et même bleu que le reste du site. */

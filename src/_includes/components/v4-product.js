@@ -470,7 +470,7 @@ function productPage(p, ctx) {
   const help = helpOf(p);
   const pick = pickOf(p, site, { help: help ? help.a : "" });
   return {
-    slug: p.slug, kind: p.template, url: p.url, name: p.name,
+    slug: p.slug, kind: p.template, url: p.url, name: p.displayName || p.name,
     // Groupe de la vignette (îles, mangrove, sur terre) : menu marqué et fil d'Ariane vers son filtre du hub.
     nav: ctx.group ? ctx.group.id : p.template === "boat" ? "boats" : "activities",
     crumb: ctx.group ? { label: ctx.group.nav, href: "/tours/#" + ctx.group.hash }
@@ -480,8 +480,6 @@ function productPage(p, ctx) {
     price: pr ? { amount: pr.amount, unit: p.price.unit } : null,
     // Sous le prix du haut : ce qui se paie en plus, quand la fiche le dit (parc national, entrée de village).
     extraNote: fee ? "National park fee extra" + (pick && pick.feesCash ? ", in cash" : "") : fact(p, "Village entrance fee") ? "Village entrance fee extra" : "",
-    // Autre façon de faire la même sortie (tour de l'île en songthaew) : un bloc après la réservation.
-    byRoad: p.byRoad || null,
     hero: ctx.hero,
     pick,
     programme: prog,
@@ -509,12 +507,13 @@ function bookingOf(p, site) {
   const optional = /^not included/i.test(fact(p, "Transfer"));
   return {
     ...b, tripList: true,
+    ...(p.displayName ? { title: p.displayName } : {}),
     ...(optional ? { pickupRequired: false, pickupLabel: "Hotel, if you want a transfer", pickupHint: "Optional. The transfer is not included, we quote it on WhatsApp." } : {}),
     options: withForms(p, b.options).map((o) => {
       const src = (p.options || []).find((x) => x.id === o.id) || {};
       const adv = adviceOf(src);
       return {
-        ...o, prices: src.prices || [], ...(typeof src.groupFrom === "number" ? { groupFrom: src.groupFrom } : {}), ...(src.maxPeople ? { maxPeople: src.maxPeople } : {}), ...(src.priceOnRequest ? { priceOnRequest: true } : {}),
+        ...o, prices: src.prices || [], ...(typeof src.groupFrom === "number" ? { groupFrom: src.groupFrom } : {}), ...(src.maxPeople ? { maxPeople: src.maxPeople } : {}), ...(src.priceOnRequest ? { priceOnRequest: true } : {}), ...(src.product ? { product: src.product } : {}),
         cash: src.feesToConfirm ? null : cashOf(src.notIncludedFees),
         ...(adv ? { advice: adv } : {}),
         ...(o.counts ? { people: o.counts.rows.every((r) => /rider|passenger|adult|child/i.test(r)) } : {})

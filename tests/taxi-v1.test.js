@@ -229,5 +229,10 @@ test("songthaew : page Secret, demande au nom de Secret, prix sur demande, tour 
   assert.match(song, /"brand":"Secret Travel (&|\\u0026|&amp;) Tour"[^<]*"productId":"taxi-songthaew"/);
   assert.doesNotMatch(song, /Mr\.? ?Palm/i);
   assert.doesNotMatch(html("taxi"), /taxis on Koh Lanta|local taxis/i);
-  assert.match(html("tours/around-koh-lanta"), /id="by-road"[\s\S]*href="\/taxi\/songthaew\/"/);
+  // Longtail ou songthaew sur la même réservation : deux options, la seconde sans prix et sous son propre nom de demande.
+  const tour = html("tours/around-koh-lanta");
+  assert.match(tour, /Private longtail around Koh Lanta/);
+  assert.match(tour, /Private songthaew around Koh Lanta/);
+  assert.match(tour, /"product":"Around Koh Lanta by songthaew"/);
+  assert.equal(require("../src/_data/products/tours/around-koh-lanta.json").name, "Around Koh Lanta by private longtail", "Gestion reconnaît la demande en bateau à ce nom");
 });
