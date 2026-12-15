@@ -23,7 +23,7 @@ permalink: /tours/
   <div class="wrap top">
     <h1>{{ d.hub.h1 }}</h1>
     <p class="lead">{{ d.hub.lead }}</p>
-    <details class="choose" id="choose-mangroves">
+    <details class="choose" id="mangroves">
       <summary data-track-cta="mangrove_choice">{{ d.hub.chooser.title }}</summary>
       <ul class="lrows">
         {%- for r in d.hub.chooser.rows %}
@@ -62,7 +62,7 @@ permalink: /tours/
     <h2 class="sr" id="hub-h">All trips and activities</h2>
     <div class="hub__empty" data-empty hidden><p>No trip matches these filters.</p><button type="button" class="btn btn--ghost press" data-clear>Show all {{ d.counts.all }} trips</button></div>
     <div class="grid" data-grid data-track="tours_hub">
-      {%- for g in d.groups %}{% set first = loop.first %}{% for t in g.items %}{{ v4.card(t, "(min-width: 1024px) 380px, (min-width: 700px) 46vw, 92vw", eager=(first and loop.first), compare=true, anchor=g.hash if loop.first else "") }}{% endfor %}{% endfor %}
+      {%- for g in d.groups %}{% set first = loop.first %}{% for t in g.items %}{{ v4.card(t, "(min-width: 1024px) 380px, (min-width: 700px) 46vw, 92vw", eager=(first and loop.first), compare=true, anchor=g.hash if (loop.first and g.hash != "mangroves") else "") }}{% endfor %}{% endfor %}
     </div>
   </section>
   </div>

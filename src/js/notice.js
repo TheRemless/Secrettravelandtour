@@ -93,6 +93,7 @@
     + ".site-notice--top{top:var(--hd,0px);transition:transform var(--t3,360ms) var(--out,ease)}"
     + ".hd.is-hidden~.site-notice--top{transform:translateY(calc(-100% - var(--hd,0px)));transition:transform 240ms var(--in,ease)}"
     + ".site-notice--bottom{bottom:calc(var(--notice-bottom,0px) + env(safe-area-inset-bottom,0px));border-bottom:0;border-top:1px solid var(--n-rule)}"
+    + ".site-notice--flow{position:static}"
     + ".site-notice__inner{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:10px;max-width:calc(var(--max,1200px) + 2*var(--gut,20px));margin:0 auto;padding:10px var(--gut,20px)}"
     + ".site-notice__icon{color:var(--n-icon);margin-top:2px}"
     + ".site-notice__text{margin:0;font:600 15px/1.45 var(--sans,'Manrope',system-ui,sans-serif)}"
@@ -253,8 +254,6 @@
     function height() {
       var box = doc.querySelector(".site-notice--top");
       var h = box ? Math.round(box.getBoundingClientRect().height) : 0;
-      // Le bandeau cookies (consent.js) se repose au-dessus de l'annonce du bas quand elle arrive, change ou part.
-      if (typeof CustomEvent === "function") doc.dispatchEvent(new CustomEvent("stt-notice"));
       doc.documentElement.style.setProperty("--notice-h", h + "px");
       if (!box || !box.classList.contains("is-open")) { try { sessionStorage.setItem(HKEY, JSON.stringify({ w: window.innerWidth, h: h })); } catch (e) { /* stockage indisponible */ } }
     }
@@ -277,6 +276,9 @@
     function place(box) {
       var hd = doc.querySelector("header.hd");
       if (hd) { box.classList.add("site-notice--top"); hd.parentNode.insertBefore(box, hd.nextSibling); return; }
+      // VIP Taxi Lanta : sous l'en-tête, dans la page. En bas, le bandeau cookies cachait l'annonce (audit UX du 15.12.2026).
+      var vip = doc.querySelector("header.top");
+      if (vip) { box.classList.add("site-notice--flow"); vip.parentNode.insertBefore(box, vip.nextSibling); return; }
       box.classList.add("site-notice--bottom");
       doc.body.appendChild(box);
       // Barre de réservation collée en bas (VIP, téléphone) : le bandeau se pose dessus seulement quand elle est à l'écran.

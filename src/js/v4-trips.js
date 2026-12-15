@@ -31,10 +31,18 @@
   }
   dlg.addEventListener("close", function () {
     // Même règle que la feuille : le retour du téléphone ferme la liste sans quitter la page.
-    try { if (history.state && history.state.sttTrips) history.back(); } catch (e) { /* historique indisponible */ }
+    try { if (history.state && history.state.sttTrips) { backing = true; history.back(); } } catch (e) { /* historique indisponible */ }
     document.documentElement.classList.remove("sheet-open"); if (last && last.focus && document.contains(last)) last.focus();
   });
-  addEventListener("popstate", function () { if (dlg.open) dlg.close(); });
+  var backing = false; // notre propre history.back() en cours : son popstate ne ferme pas une liste rouverte entre-temps
+  addEventListener("popstate", function () {
+    if (backing) {
+      backing = false;
+      if (dlg.open) { try { history.pushState({ sttTrips: true }, ""); } catch (e) { /* historique indisponible */ } }
+      return;
+    }
+    if (dlg.open) dlg.close();
+  });
   dlg.addEventListener("click", function (e) {
     if (dlg.hasAttribute("data-dragged")) { dlg.removeAttribute("data-dragged"); if (e.target === dlg) return; }
     if (e.target === dlg || e.target.closest("[data-close]")) close();

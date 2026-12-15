@@ -1804,9 +1804,17 @@
       if (e.target === dialog) close();
     });
     // Retour (bouton ou geste) feuille ouverte : une entrée d'historique posée à l'ouverture, retirée à la fermeture.
-    window.addEventListener("popstate", function () { if (dialog.open) dialog.close(); });
+    var backing = false; // notre propre history.back() en cours : son popstate ne ferme pas une feuille rouverte entre-temps
+    window.addEventListener("popstate", function () {
+      if (backing) {
+        backing = false;
+        if (dialog.open) { try { window.history.pushState({ sttSheet: true }, ""); } catch (e) { /* historique indisponible */ } }
+        return;
+      }
+      if (dialog.open) dialog.close();
+    });
     dialog.addEventListener("close", function () {
-      try { if (window.history.state && window.history.state.sttSheet) window.history.back(); } catch (e) { /* historique indisponible */ }
+      try { if (window.history.state && window.history.state.sttSheet) { backing = true; window.history.back(); } } catch (e) { /* historique indisponible */ }
       doc.documentElement.classList.remove("sheet-open");
       markOptions(true);
       if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
