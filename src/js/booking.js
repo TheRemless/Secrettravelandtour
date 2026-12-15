@@ -464,6 +464,11 @@
     return n > 0 ? "about " + n + (n === 1 ? " hour" : " hours") : "not sure";
   }
 
+  // Trajet vers un aéroport (et pas depuis un aéroport) : l'heure du vol permet à l'équipe de vérifier l'heure de prise en charge.
+  function departingFlight(config, state) {
+    return Boolean(config && config.variant === "taxi" && !config.dayTrip && !isRound(config, state) && endKind(state.dropoffAt) === "air" && endKind(state.pickupAt) !== "air");
+  }
+
   function routeLabel(config, state) {
     if (config.from && config.to) {
       return state.direction === "back" ? config.to + " to " + config.from : config.from + " to " + config.to;
@@ -509,6 +514,7 @@
       if (slot) lines.push("Departure: " + slot.label);
       else if (clean(state.time)) lines.push((config.shared ? "Preferred pickup time: " : "Pickup time: ") + clean(state.time) + (kind === "air" ? " (landing)" : kind === "sea" ? " (arrival)" : ""));
       if (kind && clean(state.flight)) lines.push("Flight or ferry: " + clean(state.flight));
+      if (departingFlight(config, state) && clean(state.flightOut)) lines.push("Flight departs: " + clean(state.flightOut));
       lines.push("Guests: " + guestsLine(state.adults, state.childAges));
       if (state.childSeats > 0 && (state.childAges || []).length) lines.push("Child seats: " + state.childSeats);
       if (state.bags > 0) lines.push("Bags: " + state.bags);
@@ -954,7 +960,7 @@
     return {
       option: "", dateChoice: "", dateOther: "", adults: 2, childAges: [], pickup: "", firstName: "", lastName: "", phoneCode: "", phoneOther: "", phone: "",
       vehicle: "", dateFrom: "", dateTo: "",
-      direction: "out", time: "", slot: "", flight: "", bags: 0, childSeats: 0, pickupAt: "", dropoffAt: "", addons: [], stops: [""],
+      direction: "out", time: "", slot: "", flight: "", flightOut: "", bags: 0, childSeats: 0, pickupAt: "", dropoffAt: "", addons: [], stops: [""],
       ride: "oneway", plan: "", hours: "",
       route: "", departure: "", tripType: "", returnDate: "", returnDeparture: "", returnTime: "",
       choices: {}, counts: {}, timeFrom: "", timeTo: "", vehicles: 1
@@ -1149,7 +1155,7 @@
     }
 
     function fillForm() {
-      ["dateOther", "pickup", "firstName", "lastName", "phoneOther", "phone", "time", "flight", "pickupAt", "dropoffAt", "plan", "hours", "vehicle", "dateFrom", "dateTo", "timeFrom", "timeTo", "returnDate", "returnTime"].forEach(function (k) {
+      ["dateOther", "pickup", "firstName", "lastName", "phoneOther", "phone", "time", "flight", "flightOut", "pickupAt", "dropoffAt", "plan", "hours", "vehicle", "dateFrom", "dateTo", "timeFrom", "timeTo", "returnDate", "returnTime"].forEach(function (k) {
         var el = field(k);
         if (el && typeof el.value === "string") el.value = state[k] || "";
       });
@@ -1227,6 +1233,14 @@
       var tot = dialog.querySelector("[data-total]"), sum = dialog.querySelector("[data-sum]");
       var q = opt ? quoteOf(opt, state) : null, cash = opt ? parkCash(config, state) : null;
       var priced = Boolean(opt) && !pendingPrice(opt, state);
+      if (config.variant === "taxi" && sum) {
+        var from = config.priceNote && !isRound(config, state) ? config.priceNote : "";
+        sum.hidden = false;
+        sum.querySelector("[data-sum-total]").textContent = from || "Price confirmed on WhatsApp";
+        var line = sum.querySelector("[data-sum-cash]");
+        line.hidden = !from;
+        line.textContent = from ? "Cash to the driver. We confirm the price on WhatsApp." : "";
+      }
       if (tot) {
         tot.hidden = !priced;
         tot.innerHTML = "";
@@ -1237,7 +1251,7 @@
           tot.appendChild(k); tot.appendChild(b);
         }
       }
-      if (sum) {
+      if (sum && config.variant !== "taxi") {
         sum.hidden = !priced;
         var st = sum.querySelector("[data-sum-total]"), sc = sum.querySelector("[data-sum-cash]");
         if (st) st.textContent = priced ? (q ? "Estimated total " + thb(q.total) : "Total confirmed on WhatsApp") : "";
@@ -1380,6 +1394,8 @@
       }
       var tl = form.querySelector("[data-time-label]");
       if (tl) tl.textContent = timeLabel(kind, config.shared);
+      var out = form.querySelector("[data-flight-out]");
+      if (out) out.hidden = !departingFlight(config, state);
     }
 
     function readNumber(el, min, max) {
@@ -1681,9 +1697,30 @@
       try { win = window.open(url, "_blank"); } catch (x) { win = null; }
       if (!win) { window.location.href = url; return; }
       try { win.opener = null; } catch (x) { /* fenêtre d'une autre origine */ }
+      // « Add the way back » : une seule fois, pour un aller dont les deux bouts sont connus.
+      var more = dialog.querySelector("[data-return-leg]");
+      if (more) more.hidden = wayBack || isRound(config, state) || !clean(state.pickupAt) || !clean(state.dropoffAt);
       show("done");
       // Ordinateur : QR code du message sur l'écran final, pour qui n'avait pas WhatsApp (wa-qr.js, absent des tests).
       if (window.STT_WAQR) window.STT_WAQR.doneScreen(dialog.querySelector("[data-waqr-done]"), url);
+    });
+
+    // Le retour part comme une seconde demande, au format que Gestion lit : les bouts s'échangent, le groupe et les
+    // coordonnées restent, seuls la date, l'heure et le vol sont à redonner.
+    var wayBack = false;
+    var backLeg = dialog.querySelector("[data-way-back]");
+    if (backLeg) backLeg.addEventListener("click", function () {
+      wayBack = true;
+      var p = state.pickupAt; state.pickupAt = state.dropoffAt; state.dropoffAt = p;
+      if (config.from && config.to) { state.direction = state.direction === "back" ? "out" : "back"; lastDirection = state.direction; }
+      state.dateChoice = state.dateOther = state.time = state.slot = state.flight = state.flightOut = "";
+      fillForm();
+      showErrors({});
+      show("form");
+      goStep(liveSteps()[0], false);
+      var head = screens.form.querySelector("[data-focus]");
+      if (head) head.focus();
+      save();
     });
 
     // « Add to my trip list » : option, date et voyageurs suffisent ; l'hôtel, le nom et le numéro se donnent dans la liste.
@@ -1756,6 +1793,7 @@
     var lastTrigger = null, openedBy = "other";
     function open(optionId, trigger, auto) {
       lastTrigger = trigger || null;
+      wayBack = false;
       var spot = trigger && trigger.closest ? trigger.closest("[data-track]") : null;
       openedBy = auto ? "auto" : (spot && spot.getAttribute("data-track")) || "other";
       state = emptyState(config);

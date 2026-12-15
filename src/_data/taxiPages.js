@@ -210,6 +210,9 @@ module.exports = function () {
 
   return {
     routes,
+    // Prix d'appel le plus bas vers ou depuis Koh Lanta, pour la barre du bas du hub (audit UX du 15.12.2026) :
+    // le plus bas de toute la grille (Krabi Airport à Ao Nang) ne concerne pas l'île.
+    lowestPrice: routes.filter((r) => /^Koh Lanta$/.test(r.from) || /^Koh Lanta$/.test(r.to)).map((r) => r.price).filter(Boolean).sort((a, b) => a.thb - b.thb)[0] || null,
     byId,
     dayTrip,
     songthaewBooking,
