@@ -1294,7 +1294,7 @@ h1, h2, h3, h4, .brand b, .drawer nav a, .card__title, .hrow__t b, .route__step 
 
 /* /tours/ : choix entre les sorties mangrove et kayak, replié par défaut (audit UX du 15.12.2026). */
 .choose { margin-top: 12px; max-width: 760px; }
-.choose summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font: 600 16px/1.35 var(--sans); color: var(--ink); list-style: none; }
+.choose summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font: 600 17px/1.35 var(--sans); color: var(--ink); list-style: none; }
 .choose summary::-webkit-details-marker { display: none; }
 .choose summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
 .choose[open] summary::after { transform: translateY(2px) rotate(-135deg); }
