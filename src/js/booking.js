@@ -83,9 +83,54 @@
     return kind === "air" ? "Landing time" : kind === "sea" ? "Arrival time" : shared ? "Preferred pickup time" : "Pickup time";
   }
 
-  // Sortie du jour : plus proposée une fois le ramassage commencé (heure du premier ramassage tirée des données, config.pickupFrom).
-  function todayClosed(config, nowTime) {
-    return Boolean(config && config.variant === "tour" && config.pickupFrom && nowTime && nowTime >= config.pickupFrom);
+  // Heure au-delà de laquelle une option ne se réserve plus pour aujourd'hui, toujours tirée des données : la séance ou
+  // le créneau choisi (value.start), sinon l'option (todayUntil), sinon le premier ramassage de la fiche (pickupFrom).
+  // Sans séance choisie (exact faux), la dernière compte : la journée reste ouverte tant qu'il en reste une.
+  function optionCutoff(config, option, state, exact) {
+    var starts = [];
+    (option.choices || []).forEach(function (c) {
+      var v = exact && c.type !== "text" ? choiceValue(state, option, c) : null;
+      if (v) { if (v.start) starts.push(v.start); }
+      else (c.values || []).forEach(function (x) { if (x.start) starts.push(x.start); });
+    });
+    if (starts.length) return starts.sort()[starts.length - 1];
+    return option.todayUntil || config.pickupFrom || "";
+  }
+  function todayCutoff(config, state, exact) {
+    var options = config.options || [];
+    var picked = state && findOption(config, state.option);
+    if (picked) return optionCutoff(config, picked, state, exact);
+    if (!options.length) return config.pickupFrom || "";
+    var all = options.map(function (o) { return optionCutoff(config, o, state || {}, false); });
+    // Une option sans heure écrite reste ouverte : la journée aussi.
+    return all.indexOf("") > -1 ? "" : all.sort()[all.length - 1];
+  }
+  // Sortie du jour : plus proposée une fois son heure passée.
+  function todayClosed(config, nowTime, state, exact) {
+    if (!config || config.variant !== "tour" || !nowTime) return false;
+    var cut = todayCutoff(config, state, exact);
+    return Boolean(cut) && nowTime >= cut;
+  }
+
+  // ---------- Saisons ----------
+  // « Mid-October to mid-May », « 1 Nov – 4 May », « Dec – Apr », « 1 November to 15 April » : bornes « MM-JJ ».
+  // Mois seul : du 1er à la fin du mois ; « mid- » : le 15. Texte illisible : aucune borne, rien n'est refusé.
+  var SEASON_RE = /(?:(\d{1,2}) +)?(mid-)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* *(?:–|-|to) *(?:(\d{1,2}) +)?(mid-)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i;
+  function seasonRange(text) {
+    var m = SEASON_RE.exec(String(text || "").replace(/\u00a0/g, " "));
+    if (!m) return null;
+    var month = function (name) { var i = MONTHS.map(function (x) { return x.toLowerCase(); }).indexOf(name.toLowerCase()) + 1; return (i < 10 ? "0" : "") + i; };
+    var day = function (d, mid, fallback) { return d ? (d.length < 2 ? "0" + d : d) : mid ? "15" : fallback; };
+    return { from: month(m[3]) + "-" + day(m[1], m[2], "01"), to: month(m[6]) + "-" + day(m[4], m[5], "31") };
+  }
+  function inSeason(text, iso) {
+    var r = seasonRange(text);
+    if (!r || !iso) return true;
+    var md = iso.slice(5);
+    return r.from <= r.to ? md >= r.from && md <= r.to : md >= r.from || md <= r.to;
+  }
+  function seasonError(name, text) {
+    return name + " runs " + String(text).replace(/\u00a0/g, " ").replace(/^Mid-/, "mid-") + ". Pick a date in that season.";
   }
 
   function clean(value) {
@@ -579,7 +624,7 @@
 
   // Liste de sorties : rien ne part tant qu'une sortie n'a pas sa date, et son option quand la fiche en a
   // plusieurs. Renvoie { items: { id: { option?, date? } }, ages: { i: texte }, pickup?, firstName?, lastName?, phone? } ; vide si tout va.
-  function validateTripList(catalog, list, today) {
+  function validateTripList(catalog, list, today, nowTime) {
     var out = { items: {}, ages: {} };
     var n = 0;
     (list.items || []).forEach(function (it) {
@@ -590,6 +635,12 @@
       if (!it.date) e.date = "Pick a date for " + p.name + ".";
       else if (today && it.date < today) e.date = "That date has passed.";
       var option = findOption(p, it.option) || ((p.options || []).length === 1 ? p.options[0] : null);
+      // Mêmes règles que la feuille : heure du jour passée, sortie hors de sa saison.
+      var cfg = { variant: "tour", options: p.options, pickupFrom: p.pickupFrom };
+      var st = { option: option ? option.id : "", choices: it.choices || {} };
+      if (!e.date && today && it.date === today && todayClosed(cfg, nowTime, st, true))
+        e.date = todayClosed(cfg, nowTime, st, false) ? "Pickups for " + p.name + " have started today. Pick another date." : "That time has passed today for " + p.name + ". Choose a later one or another day.";
+      if (!e.date && p.season && !inSeason(p.season.text, it.date)) e.date = seasonError(p.name, p.season.text);
       var sub = {};
       validateChoices(option, { choices: it.choices || {}, counts: it.counts || {} }, it.date, sub);
       // Message de deux phrases (jour d'un cours) : le nom de la sortie en tête, sinon la parenthèse suit la seconde phrase.
@@ -800,10 +851,22 @@
     var date = resolveDate(state.dateChoice, state.dateOther, state.today);
     if (!date) errors.date = "Pick a date.";
     else if (date < state.today) errors.date = "That date has passed.";
-    else if (date === state.today && todayClosed(config, state.nowTime)) errors.date = "Pickups for today have started. Choose tomorrow or another day.";
+    else if (date === state.today && todayClosed(config, state.nowTime, state, true))
+      errors.date = todayClosed(config, state.nowTime, state, false) ? "Pickups for today have started. Choose tomorrow or another day."
+        : "That time has passed for today. Choose a later one or another day.";
+    else if (config.variant === "tour" && config.season && !inSeason(config.season, date)) errors.date = seasonError(config.product, config.season);
     else if (config.variant === "speedboat" && date === state.today && state.nowTime) {
       var gone = findDeparture(findRoute(config, state.route), state.departure);
       if (gone && /^\d{2}:\d{2}$/.test(gone.time) && gone.time <= state.nowTime) errors.date = "That boat has left for today. Choose another departure or another day.";
+    }
+    // Bateaux saisonniers : chaque départ porte sa saison, à l'aller comme au retour.
+    if (config.variant === "speedboat") {
+      var sroute = findRoute(config, state.route);
+      var sdep = findDeparture(sroute, state.departure);
+      if (!errors.date && date && sdep && sdep.season && !inSeason(sdep.season, date)) errors.date = "That boat runs " + String(sdep.season).replace(/\u00a0/g, " ") + ". Choose another departure or another date.";
+      var rdep = sroute && findDeparture(findRoute(config, sroute.back), state.returnDeparture);
+      if (!errors.returnTrip && state.tripType === "return" && state.returnDate && rdep && rdep.season && !inSeason(rdep.season, state.returnDate))
+        errors.returnTrip = "That boat runs " + String(rdep.season).replace(/\u00a0/g, " ") + ". Choose another boat or another date.";
     }
 
     if (config.variant === "tour") validateChoices(findOption(config, state.option), state, date, errors);
@@ -1128,7 +1191,7 @@
 
     // Aujourd'hui n'est proposé que si on peut encore l'être : une sortie dont le ramassage a commencé passe à demain.
     function dateUI() {
-      var closed = todayClosed(config, bangkokTime(new Date()));
+      var closed = todayClosed(config, bangkokTime(new Date()), state, false);
       Array.prototype.forEach.call(form.querySelectorAll('input[name="dateChoice"][value="today"]'), function (r) {
         r.closest("label").hidden = closed;
         var box = r.closest(".choice");
@@ -1395,7 +1458,7 @@
       if (el.name === "route") { showDepartures(); setRadio("departure", state.departure); clearError("departure"); showReturn(); }
       if (el.name === "tripType") { showReturn(); clearError("returnTrip"); }
       if (el.name === "returnDate" || el.name === "returnDeparture" || el.name === "returnTime") clearError("returnTrip");
-      if (el.name === "option") fillChoices();
+      if (el.name === "option") { fillChoices(); dateUI(); clearError("date"); }
       if (el.name === "phoneCode") showPhoneOther();
       // Numéro collé ou rempli avec son indicatif : la liste suit, pour que l'écran dise la même chose que le message.
       if (el.name === "phone" && dialFromNumber(state.phone) && field("phoneCode")) {
@@ -1786,6 +1849,9 @@
     hoursText: hoursText,
     timeLabel: timeLabel,
     todayClosed: todayClosed,
+    todayCutoff: todayCutoff,
+    seasonRange: seasonRange,
+    inSeason: inSeason,
     bangkokTime: bangkokTime,
     mount: mount
   };

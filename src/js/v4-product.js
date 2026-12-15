@@ -131,7 +131,7 @@
   var when = { dateChoice: (saved && saved.dateChoice) || "", dateOther: (saved && saved.dateOther) || "", pickup: (saved && saved.pickup) || "" };
   function drawWhen(from) {
     if (!dateBox) return;
-    var today = V.today(), closed = B.todayClosed(cfg, B.bangkokTime(new Date()));
+    var today = V.today(), closed = B.todayClosed(cfg, B.bangkokTime(new Date()), { option: st.option, choices: st.choices }, false);
     if (closed && when.dateChoice === "today") when.dateChoice = "";
     $$("[data-day-pick]", dateBox).forEach(function (b) {
       if (b.getAttribute("data-day-pick") === "today") b.hidden = closed;
@@ -326,6 +326,7 @@
     ce.textContent = cash ? "Plus the " + o.cash.label.toLowerCase() + ", in cash on the day: " + cash.text + "." : "";
 
     $$("[data-book-sel]").forEach(function (b) { b.setAttribute("data-book", o.id); });
+    drawWhen();
     // Journées : celle de l'option choisie et les blocs communs ; une option sans journée n'en montre aucune autre
     // (data-off, lu par la partie 4, qui choisit aussi entre deux journées des mêmes options).
     // Les faits et les photos de la sortie restent ; la section disparaît seulement s'il ne reste rien.

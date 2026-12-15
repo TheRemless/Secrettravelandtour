@@ -139,6 +139,7 @@ function catalogEntry(p, kind) {
     slug: p.slug, kind, name: p.name, url: p.url, page: host + p.url, refPrefix: p.refPrefix || "",
     fullDay: fact(p, "Duration") === "Full day",
     season: view.seasonMonths(p) && fact(p, "Season") !== "All year" ? { text: fact(p, "Season"), months: view.seasonMonths(p) } : null,
+    ...(book.pickupFrom ? { pickupFrom: book.pickupFrom } : {}),
     from: view.price(p) ? view.price(p).amount : "",
     // Sous-variantes (créneau, cours, karts…) : la liste de sorties les fait choisir comme la feuille. Lignes de prix
     // brutes et frais en espèces de chaque option (vp.bookingOf) : la liste calcule le même total estimé que la feuille.
@@ -147,7 +148,7 @@ function catalogEntry(p, kind) {
       .map((o) => {
         const b = book.options.find((x) => x.id === o.id) || {};
         return { id: o.id, title: o.title, rows: o.rows, ...(b.product ? { product: b.product } : {}), ...(b.productId ? { productId: b.productId } : {}), ...vp.formOf(p, (p.options || []).find((x) => x.id === o.id) || {}),
-          prices: b.prices || [], ...(b.maxPeople ? { maxPeople: b.maxPeople } : {}), ...(b.priceOnRequest ? { priceOnRequest: true } : {}), ...("cash" in b ? { cash: b.cash } : {}), ...(b.feesToConfirm ? { feesToConfirm: true } : {}), ...("people" in b ? { people: b.people } : {}) };
+          prices: b.prices || [], ...(b.maxPeople ? { maxPeople: b.maxPeople } : {}), ...(b.priceOnRequest ? { priceOnRequest: true } : {}), ...("cash" in b ? { cash: b.cash } : {}), ...(b.todayUntil ? { todayUntil: b.todayUntil } : {}), ...(b.feesToConfirm ? { feesToConfirm: true } : {}), ...("people" in b ? { people: b.people } : {}) };
       }),
     compare
   };

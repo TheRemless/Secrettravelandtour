@@ -41,6 +41,7 @@
   "options": [
     {
       "id": "sea-cave-island-hopping-1-day",
+      "todayUntil": "09:00",
       "label": "Sea cave kayaking and island hopping, 1 day",
       "kind": "join-in",
       "prices": [
@@ -74,6 +75,7 @@
     },
     {
       "id": "love-kayak-1-day",
+      "todayUntil": "09:00",
       "label": "Love kayak, two places, 1 day",
       "kind": "join-in",
       "prices": [

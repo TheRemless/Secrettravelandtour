@@ -120,10 +120,13 @@
   function dateField(it, today) {
     var dc = dayChoice(it, today);
     var days = { today: B.shortDay(today), tomorrow: B.shortDay(B.addDays(today, 1)) };
-    var chips = [["today", "Today"], ["tomorrow", "Tomorrow"], ["other", "Other date"]].map(function (c) {
+    // « Today » n'est plus proposé une fois l'heure de la sortie passée ; une date du jour déjà choisie reste visible, l'envoi la refuse.
+    var p = cat[it.slug];
+    var gone = p && B.todayClosed({ variant: "tour", options: p.options, pickupFrom: p.pickupFrom }, B.bangkokTime(new Date()), { option: it.option, choices: it.choices || {} }, false) && it.date !== today;
+    var chips = [["today", "Today"], ["tomorrow", "Tomorrow"], ["other", "Other date"]].filter(function (c) { return !(gone && c[0] === "today"); }).map(function (c) {
       return '<label><input type="radio" name="tl-dc-' + it.id + '" value="' + c[0] + '" data-tdc="' + it.id + '"' + (dc === c[0] ? " checked" : "") + ' aria-describedby="tl-e-' + it.id + '"><span>' + c[1] + (days[c[0]] ? "<small data-day>" + days[c[0]] + "</small>" : "") + "</span></label>";
     }).join("");
-    return '<fieldset class="f trips__when"><legend class="f-label">Date</legend><div class="choice choice--3">' + chips + "</div>" +
+    return '<fieldset class="f trips__when"><legend class="f-label">Date</legend><div class="choice choice--' + (gone ? 2 : 3) + '">' + chips + "</div>" +
       '<div class="date-other"' + (dc === "other" ? "" : " hidden") + '><label class="f-label" for="tl-d-' + it.id + '">Other date</label><input data-clarity-mask="True" type="date" id="tl-d-' + it.id + '" min="' + today + '" value="' + (dc === "other" ? it.date || "" : "") + '" data-tdate="' + it.id + '" aria-describedby="tl-e-' + it.id + '"></div>' +
       '<p class="err" id="tl-e-' + it.id + '" hidden></p></fieldset>';
   }
@@ -282,7 +285,7 @@
     $$("[aria-invalid]", body).forEach(function (x) { x.removeAttribute("aria-invalid"); });
     // Mêmes règles que le test (booking.js validateTripList) : option quand la fiche en a plusieurs, date, âges, hôtel,
     // prénom, nom et numéro WhatsApp.
-    var v = B.validateTripList(cat, l, today);
+    var v = B.validateTripList(cat, l, today, B.bangkokTime(new Date()));
     l.items.forEach(function (it) {
       var e = v.items[it.id];
       if (!e) return;
