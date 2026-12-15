@@ -66,15 +66,15 @@
   --serif: "Cormorant Garamond", "Cormorant Fallback", Georgia, serif;
   --sans: "Manrope", "Manrope Fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Échelle (§2.2), valeurs mobile ; desktop plus bas */
-  --h1: 42px;
-  --h2: 34px;
-  --h3: 24px;
+  /* Échelle : 13, 15, 17, 22, 26, 32, 44 (15.12.2026), plus le grand titre de 64 sur ordinateur. */
+  --h1: 44px;
+  --h2: 32px;
+  --h3: 22px;
   --price-big: 32px;
   --price-card: 22px;
   --lead: 17px;
   --body: 17px;
-  --small: 14px;
+  --small: 15px;
   --btn: 15px;
 
   /* Mise en page (§1) */
@@ -89,5 +89,5 @@
 }
 @media (min-width: 560px) { :root { --gutter: 32px; } }
 @media (min-width: 768px) {
-  :root { --h1: 64px; --h2: 44px; --h3: 26px; --price-big: 40px; --price-card: 24px; --lead: 19px; --small: 15px; --section: 96px; }
+  :root { --h1: 64px; --h2: 44px; --h3: 26px; --price-big: 44px; --price-card: 22px; --lead: 17px; --section: 96px; }
 }

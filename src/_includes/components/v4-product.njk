@@ -117,7 +117,7 @@
         <legend class="sr">Choose an option</legend>
         <table class="ptab">
           <caption class="sr">Prices in Thai baht, {{ pk.matrix.unit }}</caption>
-          <thead><tr><th scope="col" class="ptab__u">THB {{ pk.matrix.unit }}</th>{% for o in pk.options %}<th scope="col"><label class="ptab__opt"><input type="radio" name="pick" value="{{ o.id }}"{% if o.id == pk.sel %} checked{% endif %}><span>{{ o.label }}</span></label></th>{% endfor %}</tr></thead>
+          <thead><tr><th scope="col" class="ptab__u">THB {{ pk.matrix.unit }}</th>{% for o in pk.options %}<th scope="col"><label class="ptab__opt"><input type="radio" name="pick" value="{{ o.id }}"{% if o.id == pk.sel %} checked{% endif %}>{% if o.short %}<span aria-hidden="true">{{ o.short }}</span><span class="sr">{{ o.label }}</span>{% else %}<span>{{ o.label }}</span>{% endif %}</label></th>{% endfor %}</tr></thead>
           <tbody>
             {%- for rl in pk.matrix.rows %}{% set ri = loop.index0 %}
             {%- set rp = rl.split(", ") %}
@@ -126,7 +126,7 @@
           </tbody>
         </table>
         {%- for o in pk.options %}
-        <div class="po po--grid{% if o.photo %} po--ph{% endif %}" data-po="{{ o.id }}">{% if o.photo %}{{ v4.photo(o.photo, "(min-width: 900px) 200px, 40vw", false, "po__ph") }}{% endif %}{% if o.sub or o.note %}<p class="po__note">{% if o.sub %}{{ o.sub }}.{% endif %}{% if o.sub and o.note %} {% endif %}{{ o.note }}</p>{% endif %}</div>
+        <div class="po po--grid{% if o.photo %} po--ph{% endif %}" data-po="{{ o.id }}">{% if o.photo %}{{ v4.photo(o.photo, "(min-width: 900px) 200px, 40vw", false, "po__ph") }}{% endif %}{% if o.sub or o.note or o.short %}<p class="po__note">{% if o.short %}<b>{{ o.label }}.</b> {% endif %}{% if o.sub %}{{ o.sub }}.{% endif %}{% if o.sub and o.note %} {% endif %}{{ o.note }}</p>{% endif %}</div>
         {%- endfor %}
       </fieldset>
       {%- else %}
@@ -301,7 +301,7 @@
   {%- if side.length %}
   <div class="know__ph know__ph--n{{ side.length if side.length < 3 else 2 }}">
     {%- for p in side %}
-    <a class="gal__item press" href="{{ p.fallback or p.src }}" data-gal-i="{{ ph.start + loop.index0 }}" data-full="{{ p.fallback or p.src }}" data-w="{{ p.width }}" data-h="{{ p.height }}" aria-label="Open photo {{ ph.start + loop.index }} of {{ ph.all.length }}: {{ p.alt }}">{{ v4.photo(p, "(min-width: 900px) 380px, 45vw") }}</a>
+    <a class="gal__item press" href="{{ p.fallback or p.src }}" data-gal-i="{{ ph.start + loop.index0 }}" data-full="{{ p.fallback or p.src }}" data-w="{{ p.width }}" data-h="{{ p.height }}" aria-label="Open photo {{ ph.start + loop.index }} of {{ ph.all.length }}: {{ p.alt }}">{{ v4.photo(p, "(min-width: 900px) 380px, " + ("92vw" if side.length == 1 else "45vw")) }}</a>
     {%- endfor %}
   </div>
   {%- endif %}
@@ -352,7 +352,7 @@
   <div class="wrap">
     <div class="sec__head"><h2 id="rel-h">{{ r.title }}</h2>{% if r.all %}<a class="link" href="{{ r.all.href }}">{{ r.all.label }}</a>{% endif %}</div>
     {%- if r.cards.length and variant == "list" %}<div class="grid grid--rel">{% for x in r.cards %}{{ v4.card(x, add=false) }}{% endfor %}</div>
-    {%- elif r.cards.length %}<div class="rail rail--rel" role="region" tabindex="0" aria-label="{{ r.title }}, one card after the other">{% for x in r.cards %}{{ v4.card(x) }}{% endfor %}</div>{% endif %}
+    {%- elif r.cards.length %}<div class="rail rail--rel" role="region" tabindex="0" aria-label="{{ r.title }}, one card after the other">{% for x in r.cards %}{{ v4.card(x, "(min-width: 1024px) 380px, (min-width: 700px) calc(50vw - 46px), 74vw") }}{% endfor %}</div>{% endif %}
     {%- if r.transfer %}<p class="also">Arriving at {{ r.transfer.from }}? <a class="link" href="{{ r.transfer.href }}">See the {{ r.transfer.name }} transfer</a></p>{% endif %}
     {%- if r.links.length %}<ul class="also also--list">{% for l in r.links %}<li><a class="link" href="{{ l.href }}">{{ l.label }}</a></li>{% endfor %}</ul>{% endif %}
   </div>

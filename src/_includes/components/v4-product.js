@@ -244,7 +244,7 @@ function pickOf(p, site, opts = {}) {
     const rest = notes.filter((x) => x.replace(/\.$/, "") !== sub);
     const shared = optFees.list.find((x) => x.id === o.id) || {};
     return {
-      id: o.id, label: o.label, best: BEST[p.slug] === o.id, sub, from: fromOf(o, skip), onRequest: Boolean(o.priceOnRequest || !(o.prices || []).length),
+      id: o.id, label: o.label, short: o.short || "", best: BEST[p.slug] === o.id, sub, from: fromOf(o, skip), onRequest: Boolean(o.priceOnRequest || !(o.prices || []).length),
       facts: opts.facts ? opts.facts(o) : [],
       rows: (o.prices || []).map((r) => {
         const v = rowChoice && rowChoice.values.find((x) => x.row === r.label);

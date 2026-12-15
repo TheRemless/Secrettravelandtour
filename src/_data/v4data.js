@@ -314,7 +314,7 @@ module.exports = async function () {
   ].map((v) => ({ src: `/images/taxi/${v.file}.webp`, width: v.file.endsWith("1800") ? 1800 : 900, height: v.file.endsWith("1800") ? 1350 : 675, alt: v.alt }));
 
   const homeData = {
-    hero: await photo("gal-rok-beach-island"),
+    hero: await photo("gal-rok-longtail-beach"),
     chart: homeChart(bySlug),
     seaMain: MAPZ.seaMain.map((s) => bySlug[s]),
     land: GROUPS.find((g) => g.id === "land").slugs.map((s) => bySlug[s]),
@@ -361,7 +361,7 @@ module.exports = async function () {
       title: "4 Islands Tour from Koh Lanta | Secret Travel & Tour",
       metaDescription: `Emerald Cave, Koh Ngai and two snorkelling stops, by longtail or speedboat. Join-in from ${view.thb(four.price.from)}, private boats on request, hotel pickup included.`
     },
-    hero: await photo("four-hero"),
+    hero: await photo("card-4-islands"),
     // Galerie : la grande à gauche, quatre petites, la grotte en hauteur à droite (photo verticale, voir .gal--four).
     gallery: await Promise.all(["four-gallery-islets", "four-gallery-reef", "four-gallery-ngai", "four-longtail", "four-gallery-kradan", "four-gallery-cave"].map(photo)),
     day: {

@@ -54,7 +54,7 @@ html.sheet-open { overflow: hidden; }
 .sheet-close {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; margin: calc(-1 * var(--s0)) calc(-1 * var(--s1)) 0 0; padding: 0;
-  border: 0; border-radius: 12px; background: transparent; color: var(--sheet-ink); cursor: pointer;
+  border: 0; border-radius: var(--r-btn, 12px); background: transparent; color: var(--sheet-ink); cursor: pointer;
 }
 .sheet-close svg { width: 1.5rem; height: 1.5rem; }
 .sheet-body { flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; padding: var(--s3) var(--s3) 0; }
@@ -81,7 +81,7 @@ html.sheet-open { overflow: hidden; }
 .f-hint { margin: 0 0 var(--s1); font-size: var(--t2); line-height: var(--l2); color: var(--sheet-mute); }
 .sheet input[type="text"], .sheet input[type="tel"], .sheet input[type="date"], .sheet input[type="time"], .sheet select {
   width: 100%; min-height: 48px; padding: var(--s1) var(--s2);
-  border: 1.5px solid var(--sheet-field); border-radius: 12px;
+  border: 1.5px solid var(--sheet-field); border-radius: var(--r-btn, 12px);
   background: var(--sheet-field-bg, var(--sheet-bg)); color: var(--sheet-ink);
   font: 400 var(--t3)/var(--l3) var(--sheet-text); font-variant-numeric: tabular-nums;
 }
@@ -98,7 +98,7 @@ html.sheet-open { overflow: hidden; }
 /* Erreur : barre de 4 px à gauche du groupe, pictogramme devant le message, bordures épaissies.
    Couleur d'encre (Secret) ou de crème (VIP) : le rouge reste au seul bouton principal. */
 .f.is-invalid, .count.is-invalid { margin-left: calc(-1 * var(--s2)); padding-left: calc(var(--s2) - 4px); border-left: 4px solid var(--sheet-err); }
-.sheet :is(input, select)[aria-invalid="true"], .choice input[aria-invalid="true"] + span { border-color: var(--sheet-err); border-width: 2px; }
+.sheet :is(input, select)[aria-invalid="true"] { border-color: var(--sheet-err); border-width: 2px; }
 .err {
   display: flex; align-items: flex-start; gap: var(--s1);
   margin: var(--s1) 0 0; color: var(--sheet-err); font-size: var(--t2); line-height: var(--l2); font-weight: 700;
@@ -118,7 +118,7 @@ html.sheet-open { overflow: hidden; }
 .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .choice input + span {
   display: flex; align-items: center; justify-content: center; gap: var(--s1); min-height: 48px; padding: var(--s1) var(--s2);
-  border: 1.5px solid var(--sheet-field); border-radius: 12px; background: var(--sheet-field-bg, var(--sheet-bg));
+  border: 1.5px solid var(--sheet-field); border-radius: var(--r-btn, 12px); background: var(--sheet-field-bg, var(--sheet-bg));
   font-weight: 700; font-size: var(--t2); line-height: var(--l2); text-align: center; cursor: pointer;
 }
 .choice input + span:hover, .choice .is-hover { border-color: var(--sheet-accent); }
@@ -155,7 +155,7 @@ html.sheet-open { overflow: hidden; }
 .count label small { display: block; font-weight: 400; font-size: var(--t2); line-height: var(--l2); color: var(--sheet-mute); }
 .stepper { display: flex; align-items: center; gap: var(--s0); }
 .stepper button {
-  width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--sheet-field); border-radius: 12px;
+  width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--sheet-field); border-radius: var(--r-btn, 12px);
   background: var(--sheet-field-bg, var(--sheet-bg)); color: var(--sheet-ink); font: 700 var(--t4)/1 var(--sheet-text); cursor: pointer; touch-action: manipulation;
 }
 .stepper input {
@@ -177,7 +177,7 @@ html.sheet-open { overflow: hidden; }
 /* Boutons de la feuille */
 .sheet-btn {
   display: flex; align-items: center; justify-content: center; gap: var(--s1); width: 100%; min-height: 52px; padding: 0 var(--s2);
-  border: 2px solid transparent; border-radius: 14px; background: var(--sheet-cta); color: var(--sheet-cta-ink);
+  border: 2px solid transparent; border-radius: var(--r-btn, 14px); background: var(--sheet-cta); color: var(--sheet-cta-ink);
   font: var(--sheet-head-weight) var(--t3)/1 var(--sheet-head); font-stretch: var(--sheet-head-stretch);
   text-decoration: none; cursor: pointer; touch-action: manipulation;
 }
@@ -230,7 +230,7 @@ html.sheet-open { overflow: hidden; }
    Mêmes champs que le reste de la feuille ; la zone de texte prend le style des champs d'une ligne. */
 .sheet textarea {
   display: block; width: 100%; min-height: 96px; padding: var(--s1) var(--s2); resize: vertical;
-  border: 1.5px solid var(--sheet-field); border-radius: 12px;
+  border: 1.5px solid var(--sheet-field); border-radius: var(--r-btn, 12px);
   background: var(--sheet-field-bg, var(--sheet-bg)); color: var(--sheet-ink);
   font: 400 var(--t3)/var(--l3) var(--sheet-text);
 }
@@ -246,7 +246,7 @@ html.sheet-open { overflow: hidden; }
 .sheet-back {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; margin: calc(-1 * var(--s0)) 0 0 calc(-1 * var(--s1)); padding: 0;
-  border: 0; border-radius: 12px; background: transparent; color: inherit; cursor: pointer;
+  border: 0; border-radius: var(--r-btn, 12px); background: transparent; color: inherit; cursor: pointer;
 }
 .sheet[data-steps] .sheet-head { gap: var(--s1); }
 .sheet-back svg { width: 1.5rem; height: 1.5rem; }
@@ -273,7 +273,7 @@ html.sheet-open { overflow: hidden; }
 .sheet-btn--next svg { width: 1.25rem; height: 1.25rem; }
 
 /* Total et cash du parc relus avant l'envoi (étape 3). */
-.sheet-sum { margin: 0 0 var(--s2); padding: var(--s2); border-radius: 12px; background: var(--sheet-soft); }
+.sheet-sum { margin: 0 0 var(--s2); padding: var(--s2); border-radius: var(--r-btn, 12px); background: var(--sheet-soft); }
 .sheet-sum[hidden], .sheet-sum [hidden] { display: none; }
 .sheet-sum p { margin: 0; }
 .sheet-sum__total { font-weight: 700; }
