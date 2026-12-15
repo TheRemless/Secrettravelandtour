@@ -6,19 +6,19 @@
   "name": "Fishing trip",
   "seo": {
     "title": "Fishing Trip from Koh Lanta | Secret Travel & Tour",
-    "metaDescription": "Fishing from Koh Lanta on a private wooden raft in Ao Lanta: gear and bait included, with or without a fresh seafood lunch. From 3,500 THB.",
+    "metaDescription": "Fishing from Koh Lanta: half a day on a private wooden raft in Ao Lanta, or a full day on a private longtail out at sea. Gear included. From 3,500 THB.",
     "draft": {
       "title": "Fishing Trip Koh Lanta – Longtail or Private Raft",
       "h1": "Fishing trips from Koh Lanta"
     }
   },
   "h1": "Fishing trip off Koh Lanta",
-  "lead": "A half day of fishing from a private wooden raft in the calm waters of Ao Lanta, with a fresh seafood lunch on the raft if you wish.",
-  "promise": "Half a day fishing from a private wooden raft",
+  "lead": "Two ways to fish off Koh Lanta. Half a day on a private wooden raft in the calm waters of Ao Lanta, with a fresh seafood lunch if you wish. Or a full day on a private longtail, through the mangrove and out to the open sea, with lunch on board.",
+  "promise": "Fishing from a private raft or a private longtail",
   "facts": [
     {
       "label": "Duration",
-      "value": "Half day"
+      "value": "Raft: half day. Longtail: full day"
     },
     {
       "label": "Raft",
@@ -29,8 +29,12 @@
       "value": "Thung Yee Peng pier, check-in 10:00"
     },
     {
+      "label": "Longtail",
+      "value": "Private boat, through the mangrove and out to the open sea, up to 10 people"
+    },
+    {
       "label": "Lunch",
-      "value": "Fresh seafood, or no meal if you prefer"
+      "value": "Raft: fresh seafood, or no meal if you prefer. Longtail: lunch on board"
     }
   ],
   "price": {
@@ -132,6 +136,32 @@
         }
       ],
       "groupFrom": 3
+    },
+    {
+      "id": "private-longtail",
+      "todayUntil": "08:00",
+      "label": "Private longtail fishing day, with lunch",
+      "kind": "private",
+      "boat": "longtail",
+      "note": "A full day for your group only, on a private longtail. Lunch on board, fishing equipment and hotel transfers included. The price covers the boat for 1 to 4 people. Each extra person adds 500 THB, up to 10 people on board.",
+      "prices": [
+        {
+          "label": "1 to 4 people, the boat",
+          "amount": 5900,
+          "group": {
+            "min": 1,
+            "max": 4
+          },
+          "unit": "per boat"
+        },
+        {
+          "label": "Each extra person",
+          "amount": 500,
+          "supplement": true,
+          "unit": "per person"
+        }
+      ],
+      "maxPeople": 10
     }
   ],
   "day": [
@@ -176,6 +206,31 @@
         }
       ],
       "note": "Pickup times are approximate."
+    },
+    {
+      "options": [
+        "private-longtail"
+      ],
+      "title": "The day on the longtail",
+      "steps": [
+        {
+          "label": "Morning",
+          "text": "You board the longtail and cruise through the mangrove forest."
+        },
+        {
+          "label": "Open sea",
+          "text": "Out to the open sea for the fishing."
+        },
+        {
+          "label": "Noon",
+          "text": "Lunch on board, with the sea all around you."
+        },
+        {
+          "label": "Afternoon",
+          "text": "More fishing, or simply relax in the sun."
+        }
+      ],
+      "note": "Pickup and drop-off times are confirmed with you on WhatsApp."
     }
   ],
   "included": [
@@ -184,17 +239,26 @@
     "On the raft: bait, a local guide, life jackets and insurance",
     "On the raft: drinking water",
     "Wildlife watching in the mangrove",
-    "With the lunch option: seafood lunch, soft drinks and seasonal fruit"
+    "With the raft lunch option: seafood lunch, soft drinks and seasonal fruit",
+    "By longtail: the private boat for your group only, fishing equipment and lunch on board"
   ],
   "beforeYouBook": {
-    "pickup": "Raft: pickup at your hotel around 09:30, check-in at Thung Yee Peng pier at 10:00.",
+    "pickup": "Raft: pickup at your hotel around 09:30, check-in at Thung Yee Peng pier at 10:00. Longtail: we confirm the pickup time with you on WhatsApp.",
     "cancellation": "Please tell us at least 24 hours before.",
-    "children": "The raft is private, for your group only. Children under 3 are free. From age 3, each child counts as one person."
+    "children": "The raft and the longtail are private, for your group only. Children under 3 are free. From age 3, each child counts as one person."
   },
   "faq": [
     {
       "q": "Which trip should I choose?",
-      "a": "The raft and the times are the same. Only the seafood lunch changes: 3,900 THB with it and 3,500 THB without, for 1 to 2 people."
+      "a": "The raft stays in the calm waters of Ao Lanta for half a day, with or without the seafood lunch. The longtail is a full day, through the mangrove and out to the open sea, with lunch on board."
+    },
+    {
+      "q": "How much is the longtail for a bigger group?",
+      "a": "5,900 THB covers the boat for up to 4 people. Each extra person adds 500 THB. The boat takes 10 people at most."
+    },
+    {
+      "q": "What is included on the longtail?",
+      "a": "The private boat for your group only, fishing equipment, lunch on board and the hotel transfers."
     },
     {
       "q": "Do I need fishing experience?",
@@ -224,6 +288,20 @@
       "file": "secret/v3/raft-fishing-deck.jpg",
       "alt": "A man casting a fishing rod from the deck of the wooden raft, mangrove forest behind",
       "shot": "Fishing from the raft."
+    },
+    {
+      "slot": "gallery",
+      "status": "keep",
+      "file": "secret/v3/around-longtail-beach.jpg",
+      "alt": "A longtail boat with ribbons on its bow pulled up on a sandy beach, houses on stilts across the water",
+      "shot": "The private longtail."
+    },
+    {
+      "slot": "gallery",
+      "status": "keep",
+      "file": "secret/v3/mangrove-longtail-bow.jpg",
+      "alt": "The bow of a longtail boat on a calm mangrove channel",
+      "shot": "By longtail through the mangrove."
     }
   ],
   "related": [
@@ -244,19 +322,18 @@
     "h1": "Fishing trip",
     "h1em": "off Koh Lanta",
     "intro": [
-      "Two versions. The longtail goes out to sea off Koh Lanta with a local captain. The raft stays in the sheltered bay of Ao Lanta, on the mangrove side, with or without a fresh seafood lunch on the raft."
+      "Two versions. The raft stays in the sheltered bay of Ao Lanta, on the mangrove side, with or without a fresh seafood lunch. The longtail is a full day through the mangrove and out to the open sea, with lunch on board."
     ],
     "cardDescription": "A fishing trip on a longtail off the coast of Koh Lanta.",
     "cardInfo": [
       "Raft from 3,500 THB",
-      "Half day"
+      "Longtail from 5,900 THB"
     ],
     "dayTitle": "How the raft morning goes",
     "goodToKnow": [
       "The raft is private, one price for the whole raft from 1 to 8 people. Children under 3 are free. From age 3, each child counts as one person.",
-      "The longtail trip is a half day too. Tell us which one you prefer, or ask us which suits your group."
+      "The longtail is private too and lasts a full day: 5,900 THB for the boat for 1 to 4 people, then 500 THB for each extra person."
     ],
-    "priceNote": "For the longtail version, ask us for the price.",
     "caption": "Sunset catch",
     "photoPosition": "70% 50%"
   },
@@ -352,6 +429,14 @@
     {
       "field": "options, price, day, facts, included, lead, seo, faq",
       "from": "affiches du partenaire du radeau reçues le 03.12.2026 et réponses de Jérémy du 03.12.2026 (eau, transfert et kayak compris sans repas ; se fier à l'affiche de chaque service)"
+    },
+    {
+      "field": "options[private-longtail], facts, lead, promise, day, included, beforeYouBook, faq, seo.metaDescription",
+      "from": "Jérémy, 15.12.2026, affiche du partenaire « Fishing Trip Program one day » : longtail privé, tout compris (transferts, déjeuner, équipement), vente 5 900 THB jusqu'à 4 personnes puis 500 par personne en plus, net 5 000 THB quel que soit le nombre ; programme de l'affiche : mangrove, pleine mer, déjeuner à bord à midi, pêche ou détente l'après-midi. Remplace la sortie de la décision du 10.11.2026 (aucune pêche en longtail chez les partenaires)."
+    },
+    {
+      "field": "options[private-longtail].maxPeople, beforeYouBook.children, photos",
+      "from": "Jérémy, 15.12.2026 : partenaire du tour de l'île en longtail (Lanta Sea Nature Tour), 10 personnes au plus, enfants de moins de 3 ans gratuits ; photos du longtail déjà publiées sur le site (le bateau du tour, la proue dans la mangrove)"
     }
   ],
   "refPrefix": "FISH",

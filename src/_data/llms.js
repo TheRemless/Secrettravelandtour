@@ -127,7 +127,7 @@ function productBlock(p) {
   // Chaque journée de la fiche (longtail, speedboat, catamaran…), avec son titre.
   (p.day || []).filter((d) => d.steps && d.steps.length).forEach((day) => {
     L.push("", `${day.title} (times are approximate):`);
-    day.steps.forEach((s) => L.push(`- ${s.range || s.time}: ${dot(s.text)}`));
+    day.steps.forEach((s) => L.push(`- ${s.range || s.time || s.label}: ${dot(s.text)}`));
   });
   if ((p.included || []).length) L.push("", "Included: " + p.included.join("; ") + ".");
   if ((p.notIncluded || []).length) L.push("Not included: " + p.notIncluded.join("; ") + ".");

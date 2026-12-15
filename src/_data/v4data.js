@@ -49,7 +49,7 @@ const GALLERY = {
   "sunrise-raft": ["gal-raft-rising-sun", "gal-raft-river-low-sun", "gal-raft-river-drone"],
   "sunset-dinner-raft": ["gal-raft-couple-sunset", "gal-raft-river-evening", "gal-raft-deck-lantern"],
   "sunset-plankton-kayak": ["gal-plankton-bow-sunset"],
-  "fishing-trip": ["gal-raft-fishing-deck", "gal-raft-table-mangrove"]
+  "fishing-trip": ["gal-raft-fishing-deck", "gal-raft-table-mangrove", "card-around-lanta", "gal-mangroves-longtail-bow"]
 };
 const galleryOf = (slug) => Promise.all((GALLERY[slug] || []).map(photo));
 // Haut de fiche : la photo de la carte et les deux premières de la galerie. Puis la mosaïque (cinq photos dès six qui
