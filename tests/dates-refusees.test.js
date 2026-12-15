@@ -73,3 +73,11 @@ test("bateau saisonnier : refusé hors saison, à l'aller et au retour", () => {
   assert.match(B.validate(cfg, state(base)).date, /1 Nov/);
   assert.equal(B.validate(cfg, state(Object.assign({}, base, { dateOther: "2027-01-15" }))).date, undefined);
 });
+
+test("/tours/ : le choix des mangroves liste chaque sortie du groupe vers lequel le menu renvoie", () => {
+  const hub = fs.readFileSync(path.join(SITE, "tours", "index.html"), "utf8");
+  const choose = /<details class="choose" id="mangroves">([\s\S]*?)<\/details>/.exec(hub)[1];
+  const group = [...hub.matchAll(/data-slug="([^"]+)"[^>]*data-group="mangrove"/g)].map((m) => m[1]);
+  assert.ok(group.length >= 9, group.join());
+  for (const slug of group) assert.ok(choose.includes("/tours/" + slug + "/"), slug);
+});

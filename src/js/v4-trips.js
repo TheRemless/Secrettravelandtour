@@ -113,7 +113,7 @@
           g.items.map(function (it) {
             var p = cat[it.slug];
             var opts = p.options.length > 1 ? '<div class="f"><label class="f-label" for="tl-o-' + it.id + '">Option</label><span class="select"><select id="tl-o-' + it.id + '" data-topt="' + it.id + '" aria-describedby="tl-eo-' + it.id + '"><option value="">Choose an option</option>' + p.options.map(function (o) { return '<option value="' + o.id + '"' + (o.id === it.option ? " selected" : "") + ">" + V.esc(o.title) + "</option>"; }).join("") + '</select></span><p class="err" id="tl-eo-' + it.id + '" hidden></p></div>' : "";
-            var season = p.season && it.date && p.season.months.indexOf(Number(it.date.slice(5, 7))) < 0;
+            var season = p.season && it.date && !B.inSeason(p.season.text, it.date);
             return '<div class="trips__item"><div class="trips__top"><a href="' + p.url + '">' + V.esc(p.name) + '</a><button type="button" data-trm="' + it.id + '">Remove<span class="sr"> ' + V.esc(p.name) + "</span></button></div>" +
               opts + dateField(it, today) +
               (optOf(p, it) ? subFields(it, optOf(p, it)) : "") +
@@ -157,6 +157,10 @@
       if (!el || !p) return;
       var o = optOf(p, it);
       if (!o || B.pendingPrice(o, it)) { el.hidden = true; el.textContent = ""; return; }
+      // Un âge manquant : pas de total qui ne compterait que les adultes (même règle que la feuille).
+      if (!o.counts && l.childAges.some(function (a) { return a === "" || a === null || a === undefined; })) {
+        el.hidden = false; el.innerHTML = "<b>Choose each child's age to see the total</b>"; return;
+      }
       var st = B.tripState(l, it), q = window.STT_PRICE ? B.quoteOf(o, st) : null;
       var cash = B.parkCash({ options: p.options, parkFee: p.parkFee }, { option: o.id, adults: l.adults, childAges: l.childAges });
       el.hidden = false;

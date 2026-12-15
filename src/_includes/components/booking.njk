@@ -11,7 +11,7 @@
   <label for="book-{{ name }}">{{ label }}{% if hint %}<small>{{ hint }}</small>{% endif %}</label>
   <div class="stepper">
     <button type="button" data-step="-1" data-for="{{ name }}" aria-label="One less, {{ label | lower }}">&minus;</button>
-    <input id="book-{{ name }}" name="{{ name }}" type="number" inputmode="numeric" min="{{ min }}" max="{{ max }}" value="{{ value }}"{% if qtyFor %} data-qty="{{ qtyFor }}"{% endif %} aria-describedby="book-e-{{ name }}">
+    <input id="book-{{ name }}" name="{{ name }}" type="number" inputmode="numeric" min="{{ min }}" max="{{ max }}" value="{{ value }}"{% if qtyFor %} data-qty="{{ qtyFor }}"{% else %} aria-describedby="book-e-{{ name }}"{% endif %}>
     <button type="button" data-step="1" data-for="{{ name }}" aria-label="One more, {{ label | lower }}">+</button>
   </div>
 </div>

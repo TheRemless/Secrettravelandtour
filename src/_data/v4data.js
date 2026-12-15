@@ -406,17 +406,20 @@ module.exports = async function () {
     seo: { title: "Koh Lanta Tours: Boat Trips and Activities | Secret Travel", metaDescription: "All the boat trips and activities we book on Koh Lanta, with prices: 4 Islands, Koh Rok, Phi Phi, mangrove rafts, kayaks, diving and elephants." },
     h1: "Boat trips and activities on Koh\u00a0Lanta",
     lead: "Each trip with its price.",
-    // Six sorties proches (mangrove, kayak, coucher du soleil) : ce qu'on veut faire, puis la sortie et son prix
+    // Les sorties du groupe « mangroves » (le lien du menu arrive ici) : ce qu'on veut faire, puis la sortie et son prix
     // (audit UX du 15.12.2026). Les phrases reprennent l'accroche de chaque carte ; le prix vient de la carte.
     chooser: {
-      title: "Mangrove or kayak? Find your trip",
+      title: "Mangroves and kayaks: find your trip",
       rows: [
         ["Paddle through the mangrove", "mangrove-kayaking"],
         ["See the mangrove from a longtail, without paddling", "mangroves"],
         ["Paddle into a sea cave", "kayak"],
         ["Kayak at sunset and see glowing plankton", "sunset-mangrove-kayak"],
         ["A private longtail, a barbecue, then a night kayak", "sunset-plankton-kayak"],
-        ["A private longtail until sunset", "sunset-longtail-half-day"]
+        ["A private longtail until sunset", "sunset-longtail-half-day"],
+        ["Sunrise on a raft, breakfast on board", "sunrise-raft"],
+        ["Sunset on a raft, with or without dinner", "sunset-dinner-raft"],
+        ["Fish from a private wooden raft", "fishing-trip"]
       ]
     },
     final: { photo: await photo("hub-final"), title: "Still deciding?", text: "Tell us your dates and a little about your group: ages, what you enjoy, how much time you have. We'll suggest the trips that suit you best.", message: homeData.final.message }

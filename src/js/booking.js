@@ -1804,6 +1804,8 @@
       if (e.target === dialog) close();
     });
     // Retour (bouton ou geste) feuille ouverte : une entrée d'historique posée à l'ouverture, retirée à la fermeture.
+    // Page rechargée feuille ouverte : l'entrée posée avant le rechargement ne désigne plus rien.
+    try { if (window.history.state && window.history.state.sttSheet) window.history.replaceState(null, ""); } catch (e) { /* historique indisponible */ }
     var backing = false; // notre propre history.back() en cours : son popstate ne ferme pas une feuille rouverte entre-temps
     window.addEventListener("popstate", function () {
       if (backing) {
