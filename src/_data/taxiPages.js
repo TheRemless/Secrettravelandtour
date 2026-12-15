@@ -31,6 +31,15 @@ const area = (from, to) => {
   return { q: `Do you cover every part of ${place}?`, a: "Yes. Some areas may cost extra. The team tells you when it replies with the price." };
 };
 
+// « Read also » : le guide et l'excursion qui répondent à la suite de la recherche, sur les trajets concernés (audit SEO du 15.12.2026).
+const DAY_TRIP = { url: "/taxi/koh-lanta-krabi-day-trip/", text: "Private day trip from Koh Lanta to Krabi" };
+const READ = {
+  "krabi-airport-koh-lanta": [{ url: "/guides/krabi-airport-to-koh-lanta/", text: "Krabi Airport to Koh Lanta: every way to get there" }, DAY_TRIP],
+  "phuket-airport-koh-lanta": [{ url: "/guides/phuket-to-koh-lanta/", text: "Phuket to Koh Lanta: speedboat or private minivan" }],
+  "koh-lanta-krabi-town": [DAY_TRIP],
+  "koh-lanta-ao-nang": [DAY_TRIP]
+};
+
 const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : "");
 
 // Un trajet regroupé dans southern-thailand.json prend la forme d'une fiche produit.
@@ -103,6 +112,7 @@ module.exports = function () {
       h1: p.h1,
       lead: p.lead,
       body: p.body,
+      read: READ[id] || [],
       from: r.from,
       to: r.to,
       code: r.code || "",

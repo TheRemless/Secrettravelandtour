@@ -700,7 +700,7 @@ function speedboatPage(p, ctx) {
   // Une phrase sous le titre (la grille et la réponse sur WhatsApp), la saison juste dessous : c'est elle qui décide.
   const lead = [fact(p, "Timetable") ? `Timetable for the ${fact(p, "Timetable")}.` : "", p.priceOnRequest ? "We reply with the fare on WhatsApp." : ""].filter(Boolean).join(" ");
   // La prise en charge à l'hôtel n'est dite qu'une fois (« Pickup » de Before you book) ; « How do I book a seat? »
-  // décrit l'ancien formulaire. Ces deux questions restent dans le JSON-LD.
+  // décrit l'ancien formulaire. Le FAQPage ne porte que les questions montrées (règle Google : balisage = texte visible).
   const shown = (p.faq || []).filter((f) => !/hotel pickup included|how do i book/i.test(f.q));
   return {
     slug: p.slug, kind: "speedboat", url: p.url, name: p.name, crumb: "Speedboat", nav: "speedboat",
@@ -718,7 +718,7 @@ function speedboatPage(p, ctx) {
       page: host + p.url, whatsapp: site.whatsapp.number, refPrefix: p.refPrefix || "",
       routes, groups: groups.map((g) => ({ label: g.label, routes: g.routes.map((r) => ({ id: r.id, label: r.label })) }))
     },
-    jsonLd: schema.transfer(p, site)
+    jsonLd: schema.transfer({ ...p, faq: shown }, site)
   };
 }
 

@@ -155,8 +155,8 @@
       ],
       "rating": {
         "value": 5.0,
-        "count": 139,
-        "readOn": "2026-11-10",
+        "count": 196,
+        "readOn": "2026-12-15",
         "url": "https://maps.app.goo.gl/hnm3donEq7uR56Dr6"
       },
       "vehicles": "Private minivans only (Jérémy, 14.12.2026).",
@@ -449,6 +449,10 @@
     {
       "field": "brands.vip.address.street, postalCode, geo, rating",
       "from": "Fiche Google de VIP Taxi Lanta lue le 10.11.2026 (292, Saladan, Tambon Sala Dan, Ko Lanta District, Krabi 81150 ; 7.5821418, 99.0352329, Plus Code H2JP+V3 ; 5,0 sur 139 avis). Rue, code postal et coordonnées dans le JSON-LD seulement, jamais affichés. Validé par Jérémy : « Oui, données Google »."
+    },
+    {
+      "field": "brands.vip.rating",
+      "from": "Fiche Google de VIP Taxi Lanta lue le 15.12.2026 : 5,0 sur 196 avis (139 le 10.11)."
     },
     {
       "field": "faits du comptoir (next to the pier, two minutes on foot from Saladan Pier, pay on the day, nothing online, car ferry inclus sur Krabi Airport)",

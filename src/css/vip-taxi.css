@@ -394,6 +394,8 @@ details[open] .faq-mark::after { transform: rotate(0deg); }
 .pp dt { font-weight: 600; }
 .pp dd { color: var(--ink-2); }
 @media (max-width: 40rem) { .pp > div { flex-direction: column; } }
+.read-also { margin-top: 8px; padding: 0; list-style: none; }
+.read-also a { display: inline-block; padding: 10px 0; min-height: 44px; }
 @media (min-width: 40.01rem) { .pp dd { margin-left: auto; } }
 .pp b { color: var(--ink); font-variant-numeric: tabular-nums; }
 .pp + .why--route { margin-top: 36px; }
