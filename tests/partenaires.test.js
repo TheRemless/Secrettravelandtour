@@ -12,7 +12,7 @@ function htmlFiles(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const full = path.join(dir, e.name);
     if (e.isDirectory()) return htmlFiles(full);
-    return /\.(html|xml|txt)$/.test(e.name) ? [full] : [];
+    return /\.(html|xml|txt|json|js|css)$/.test(e.name) ? [full] : [];
   });
 }
 

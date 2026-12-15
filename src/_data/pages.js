@@ -1,4 +1,4 @@
-// Données des pages refaites (étape 3) : trajet Krabi Airport, JSON-LD de l'accueil, de la 4 Islands et du hub, planches /design/.
+// Données des pages refaites (étape 3) : trajet Krabi Airport, JSON-LD de l'accueil, de la 4 Islands et du hub.
 // Les fiches produit v4 (bateaux, activités, location, speedboat) sont dans v4data.js (components/v4-product.js).
 // Tout vient de site.json, home.json et products/** ; ce fichier met en forme avec components/view.js et
 // produit les images AVIF/WebP. Les gabarits sont dans src/pages/.

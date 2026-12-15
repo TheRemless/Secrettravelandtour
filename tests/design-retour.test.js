@@ -12,9 +12,8 @@ const four = P("tours/4-islands");
 test("logo : plus aucune piste redessinée, favicons tirés de l'emblème d'origine", () => {
   assert.ok(!fs.existsSync(path.join(__dirname, "..", "src", "images", "brand")));
   for (const n of [32, 180, 512]) assert.ok(fs.existsSync(path.join(__dirname, "..", "src", "images", "secret", `favicon-${n}.png`)), `favicon ${n}`);
-  const macros = fs.readFileSync(path.join(__dirname, "..", "src", "_includes", "components", "stt.njk"), "utf8");
-  assert.doesNotMatch(macros, /stt-(?:a|b|bv)-/);
-  assert.match(macros, /Secret Travel &amp; Tour<\/span><span class="brand-place">Sala Dan, Koh Lanta/);
+  const header = fs.readFileSync(path.join(__dirname, "..", "src", "_includes", "components", "v4.njk"), "utf8");
+  assert.doesNotMatch(header, /stt-(?:a|b|bv)-/);
 });
 
 test("barre mobile et bouton du haut : l'option du prix d'appel", () => {

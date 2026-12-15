@@ -6,7 +6,7 @@ import { createRequire } from "node:module";
 import { execFileSync } from "node:child_process";
 const sharp = createRequire(import.meta.url)("sharp");
 const data = JSON.parse(fs.readFileSync("src/_data/photos-v3.json", "utf8"));
-const UA = { "User-Agent": "STT-refonte/1.0 (jeremylaner@gmail.com)" };
+const UA = { "User-Agent": "STT-refonte/1.0 (+https://secrettravelandtour.com)" };
 for (const p of data.photos) {
   const out = path.join("src/images", p.file);
   if (fs.existsSync(out) || (!p.download && !p.local)) continue;

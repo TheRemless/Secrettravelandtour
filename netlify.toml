@@ -11,6 +11,15 @@
 [[plugins]]
   package = "./netlify/plugins/indexnow"
 
+# Protections standard du navigateur (15.12.2026). Pas de CSP pour l'instant : mesure, bandeau et demandes sortent du domaine.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+
 # Cache navigateur. Les images générées dans /img/ portent un hash dans leur nom : cache d'un an.
 # Les sources (/images/) gardent un nom stable : une semaine, revalidation en arrière-plan.
 [[headers]]
