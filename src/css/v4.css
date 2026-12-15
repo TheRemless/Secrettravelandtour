@@ -987,7 +987,7 @@ html:not(.js) .rent__seg, html:not(.js) .sb__seg { display: none; }
 .ft summary::-webkit-details-marker { display: none; }
 .ft ul { list-style: none; }
 .ft details::details-content { overflow: clip; overflow-clip-margin: 6px; }
-.ft li a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; font-size: 15px; color: var(--ink-mute); }
+.ft li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size: 15px; color: var(--ink-mute); }
 .ft li a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .ft__brand { display: flex; gap: 12px; align-items: center; font: 600 22px/1.1 var(--serif); }
 .ft__brand img { height: 44px; width: auto; }
@@ -1084,7 +1084,7 @@ h1, h2, h3, h4, .brand b, .drawer nav a, .card__title, .hrow__t b, .route__step 
 .cancel dl { margin: 8px 0 0; max-width: 760px; }
 .cancel dl > div { padding: 14px 0; border-top: 1px solid var(--line); }
 .cancel dt { font: 600 20px/1.2 var(--serif); font-variant-numeric: lining-nums; }
-.cancel dt a { text-decoration: none; }
+.cancel dt a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .cancel dd { margin: 4px 0 0; color: var(--ink-soft); }
 .cancel p { max-width: 62ch; margin-top: 12px; }
 
@@ -1299,3 +1299,11 @@ h1, h2, h3, h4, .brand b, .drawer nav a, .card__title, .hrow__t b, .route__step 
 .tx__facts { list-style: none; margin: 16px 0 28px; display: grid; gap: 4px; max-width: 75ch; font-size: 15px; color: var(--ink-soft); }
 .tx__all { margin-top: 28px; }
 @media (max-width: 699px) { .tx__all .btn { width: 100%; } }
+
+/* /tours/ : choix entre les sorties mangrove et kayak, replié par défaut (audit UX du 15.12.2026). */
+.choose { margin-top: 12px; max-width: 760px; }
+.choose summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font: 600 16px/1.35 var(--sans); color: var(--ink); list-style: none; }
+.choose summary::-webkit-details-marker { display: none; }
+.choose summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
+.choose[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+.choose .lrows { margin-top: 6px; }

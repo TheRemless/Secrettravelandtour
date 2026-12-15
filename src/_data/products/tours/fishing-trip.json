@@ -41,6 +41,7 @@
   "options": [
     {
       "id": "private-raft",
+      "todayUntil": "09:30",
       "label": "Private raft, fishing and seafood lunch",
       "kind": "private",
       "boat": "raft",
@@ -87,6 +88,7 @@
     },
     {
       "id": "private-raft-no-lunch",
+      "todayUntil": "09:30",
       "label": "Private raft, fishing without lunch",
       "kind": "private",
       "boat": "raft",

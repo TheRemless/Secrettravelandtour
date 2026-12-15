@@ -256,6 +256,8 @@ function bookingTour(product, site) {
     pickupRequired: product.template !== "rental",
     // Heure du premier ramassage (« 07:45–08:30 », « Around 04:40 ») : passée, « Today » n'est plus proposé (booking.js, todayClosed).
     ...(firstPickup(product) ? { pickupFrom: firstPickup(product) } : {}),
+    // Saison écrite dans la fiche (« Mid-October to mid-May ») : une date hors saison est refusée (booking.js, inSeason).
+    ...(closedSeason(product) ? { season: closedSeason(product) } : {}),
     refPrefix: product.refPrefix || "",
     parkFee: parkFee(product),
     // Location : le « from » d'une catégorie est son tarif le plus bas (les véhicules sont listés du plus cher au moins cher).
@@ -264,9 +266,14 @@ function bookingTour(product, site) {
       const amounts = (src.prices || []).map((r) => r.amount).filter((a) => typeof a === "number");
       const from = product.template === "rental" && amounts.length ? thb(Math.min(...amounts)) : o.from;
       // Départ ailleurs qu'à Koh Lanta (catamaran d'Ao Nang) : le message le dit sur sa propre ligne.
-      return { id: o.id, title: o.title, rows: o.rows, from, unit: product.template === "rental" ? ((src.prices || [])[0] || {}).unit || "" : o.unit, ...(src.from ? { departure: src.from } : {}), ...(src.feesToConfirm ? { feesToConfirm: true } : {}) };
+      return { id: o.id, title: o.title, rows: o.rows, from, unit: product.template === "rental" ? ((src.prices || [])[0] || {}).unit || "" : o.unit, ...(src.from ? { departure: src.from } : {}), ...(src.feesToConfirm ? { feesToConfirm: true } : {}), ...(src.todayUntil ? { todayUntil: src.todayUntil } : {}) };
     })
   };
+}
+
+function closedSeason(product) {
+  const fact = (product.facts || []).find((f) => f.label === "Season");
+  return fact && !/^all year$/i.test(fact.value.trim()) ? fact.value : "";
 }
 
 function firstPickup(product) {

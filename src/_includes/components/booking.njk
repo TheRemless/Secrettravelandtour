@@ -6,12 +6,12 @@
     facts : view.contact(site) (number, e164, phoneDisplay, replyTime, languages ; langues confirmées le 10.11.2026). -#}
 {% from "components/icons.njk" import icon %}
 
-{% macro stepper(name, label, value, min, max, hint) %}
+{% macro stepper(name, label, value, min, max, hint, qtyFor="") %}
 <div class="count">
   <label for="book-{{ name }}">{{ label }}{% if hint %}<small>{{ hint }}</small>{% endif %}</label>
   <div class="stepper">
     <button type="button" data-step="-1" data-for="{{ name }}" aria-label="One less, {{ label | lower }}">&minus;</button>
-    <input id="book-{{ name }}" name="{{ name }}" type="number" inputmode="numeric" min="{{ min }}" max="{{ max }}" value="{{ value }}" aria-describedby="book-e-{{ name }}">
+    <input id="book-{{ name }}" name="{{ name }}" type="number" inputmode="numeric" min="{{ min }}" max="{{ max }}" value="{{ value }}"{% if qtyFor %} data-qty="{{ qtyFor }}"{% else %} aria-describedby="book-e-{{ name }}"{% endif %}>
     <button type="button" data-step="1" data-for="{{ name }}" aria-label="One more, {{ label | lower }}">+</button>
   </div>
 </div>
@@ -205,6 +205,9 @@
             <legend>Extras</legend>
             {%- for x in o.extras %}
             <label class="tick-row"><input type="checkbox" name="x-{{ o.id }}" value="{{ x.label }}" data-opt="{{ o.id }}"> <span>{{ x.label }}{% if x.price %} <small>{{ x.price }}</small>{% endif %}</span></label>
+            {%- if x.each %}
+            <div data-qty-box="{{ x.label }}" hidden>{{ stepper("q-" + o.id + "-" + loop.index0, "For how many people?", 1, 1, 60, "", x.label) }}</div>
+            {%- endif %}
             {%- endfor %}
           </fieldset>
           {%- endif %}
@@ -306,6 +309,11 @@
         {%- endif %}
         {#- Passage en avion, en ferry ou en bus : le numéro de vol et l'heure d'arrivée se demandent seulement alors (booking.js, data-transit). -#}
         {{ text("flight", "Flight number", "", false, "off", 'autocapitalize="characters" enterkeyhint="next" spellcheck="false"', "data-flight hidden") }}
+        <div class="f" data-flight-out hidden>
+          <label for="book-flightOut">Your flight leaves at (optional)</label>
+          <p class="f-hint" id="book-h-flightOut">So we can check your pickup time.</p>
+          <input data-clarity-mask="True" id="book-flightOut" name="flightOut" type="time" aria-describedby="book-h-flightOut">
+        </div>
         {%- if cfg.shared and cfg.departures and cfg.departures.length %}
         <fieldset class="f">
           <legend>Departure time</legend>
@@ -362,16 +370,19 @@
             <p class="err" id="book-e-phone" hidden></p>
           </div>
         </div>
-        {%- if cfg.variant == "tour" %}
-        {#- Total estimé et cash du parc, relus avant l'envoi (booking.js, optionUI). -#}
+        {%- if cfg.variant == "tour" or taxi %}
+        {#- Total estimé et cash du parc (excursions) ou prix d'appel du trajet (transferts), relus avant l'envoi (booking.js, optionUI). -#}
         <div class="sheet-sum" data-sum hidden><p class="sheet-sum__total" data-sum-total></p><p class="sheet-sum__cash" data-sum-cash hidden></p></div>
         {%- endif %}
+        {#- Annulation relue avant l'envoi (audit UX du 15.12.2026) ; nouvel onglet, la saisie reste. -#}
+        <p class="sheet-note sheet-cancel">{% if cfg.cancellation %}<strong>Cancellation.</strong> {{ cfg.cancellation }} {% endif %}<a href="/cancellation/" target="_blank" rel="noopener">All cancellation rules</a></p>
         <p class="sheet-note sheet-note--send" id="book-send-note">WhatsApp opens with your message. Check it, then tap Send.</p>
         {%- if cfg.tripList %}
         <button class="sheet-link sheet-link--trip" type="button" data-trip data-track="sheet" data-track-cta="add_to_trip_list">Add to my trip list</button>
         {%- endif %}
         </div>
       </div>
+      <p class="sr-only" aria-live="polite" data-live></p>
       {#- Champ piège (contrat demandes-site) : invisible pour un humain, rempli par les robots ; jamais dans le message. -#}
       <div class="hp" aria-hidden="true"><label for="bk-website">Website</label><input data-clarity-mask="True" id="bk-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       {#- Pied d'une ligne : le total à gauche (excursions), Next puis Send on WhatsApp à droite. -#}
@@ -393,6 +404,12 @@
     <div class="sheet-body done-text">
       <p class="done-lead"><strong>Tap Send to reach us.</strong></p>
       <p>Nothing is booked until we confirm.</p>
+      {%- if taxi and not cfg.dayTrip %}
+      <div class="done-back" data-return-leg hidden>
+        <p>Need the way back too? Send this message, then add it here. We keep your details.</p>
+        <button class="sheet-btn sheet-btn--quiet" type="button" data-way-back data-track="sheet_done" data-track-cta="way_back">Add the way back</button>
+      </div>
+      {%- endif %}
       {% if facts.replyTime %}<p>{{ facts.replyTime }}</p>{% endif %}
       {%- set langs = facts.languages or [] %}
       {%- if langs.length %}<p>We speak {{ langs.slice(0, -1).join(", ") ~ " and " ~ langs | last if langs.length > 1 else langs[0] }}.</p>{% endif %}

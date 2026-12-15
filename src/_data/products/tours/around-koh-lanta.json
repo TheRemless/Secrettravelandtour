@@ -37,6 +37,7 @@
   "options": [
     {
       "id": "private-longtail",
+      "todayUntil": "07:00",
       "label": "Private longtail around Koh Lanta",
       "kind": "private",
       "boat": "longtail",
