@@ -301,7 +301,7 @@
   {%- if side.length %}
   <div class="know__ph know__ph--n{{ side.length if side.length < 3 else 2 }}">
     {%- for p in side %}
-    <a class="gal__item press" href="{{ p.fallback or p.src }}" data-gal-i="{{ ph.start + loop.index0 }}" data-full="{{ p.fallback or p.src }}" data-w="{{ p.width }}" data-h="{{ p.height }}" aria-label="Open photo {{ ph.start + loop.index }} of {{ ph.all.length }}: {{ p.alt }}">{{ v4.photo(p, "(min-width: 900px) 380px, 45vw") }}</a>
+    <a class="gal__item press" href="{{ p.fallback or p.src }}" data-gal-i="{{ ph.start + loop.index0 }}" data-full="{{ p.fallback or p.src }}" data-w="{{ p.width }}" data-h="{{ p.height }}" aria-label="Open photo {{ ph.start + loop.index }} of {{ ph.all.length }}: {{ p.alt }}">{{ v4.photo(p, "(min-width: 900px) 380px, " + ("92vw" if side.length == 1 else "45vw")) }}</a>
     {%- endfor %}
   </div>
   {%- endif %}
