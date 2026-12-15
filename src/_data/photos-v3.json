@@ -119,16 +119,17 @@
     {
       "id": "card-batik",
       "usage": "Batik painting card",
-      "file": "secret/batik.webp",
+      "file": "secret/v3/card-batik.jpg",
       "ratio": "4:3",
-      "position": "50% 40%",
-      "alt": "A batik painting of a woman's face in blue tones",
+      "position": "50% 55%",
+      "alt": "A large orange and pink batik sun stretched on its frame, painters at work in an open-air studio",
       "placeholder": false,
-      "source": "Secret Travel & Tour",
-      "author": "Secret Travel & Tour",
-      "licence": "Propriété du client",
+      "source": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
+      "author": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
+      "licence": "Propriété du partenaire, usage autorisé",
       "url": "",
-      "shot": "Hands painting wax on stretched cloth."
+      "shot": "Canvas in progress at the batik studio.",
+      "crop": "Remplace la carte précédente (illustration 900 × 600 sans rapport avec la séance), 15.12.2026"
     },
     {
       "id": "card-kayak",
@@ -147,16 +148,17 @@
     {
       "id": "card-cooking",
       "usage": "Thai cooking class card",
-      "file": "secret/v3/card-cooking.jpg",
+      "file": "secret/v3/card-cooking-carving.jpg",
       "ratio": "4:3",
-      "position": "50% 40%",
-      "alt": "A Thai chef in a white toque showing two students how to prepare their dishes at the cooking school",
+      "position": "50% 50%",
+      "alt": "Cucumber, carrot and tomato carved into flowers around a blue and white bowl",
       "placeholder": false,
-      "source": "Photo de l'ancienne page /secret/ de Zwald (src/images/secret/cooking-class.webp, 27.10.2026), choisie par Jérémy le 12.11.2026 (photo 2), recadrée en 4:3",
-      "author": "Photo du partenaire, fournie par Jérémy",
+      "source": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
+      "author": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
       "licence": "Propriété du partenaire, usage autorisé",
       "url": "",
-      "shot": "Chef and students at their cooking stations."
+      "shot": "A finished carving on the table.",
+      "crop": "Remplace la carte précédente (639 × 479, trop petite pour sa taille d'affichage), 15.12.2026"
     },
     {
       "id": "card-scuba",
@@ -245,16 +247,17 @@
     {
       "id": "four-gallery-reef",
       "usage": "4 Islands, gallery: reef",
-      "file": "secret/v3/four-gallery-reef.jpg",
-      "ratio": "4:3",
-      "position": "50% 50%",
-      "alt": "Coral and fish under the water on the 4 Islands trip",
+      "file": "secret/v3/four-reef-fish.jpg",
+      "ratio": "16:9",
+      "position": "50% 55%",
+      "alt": "Coral heads and a school of small fish under the water on the 4 Islands trip",
       "placeholder": false,
-      "source": "Photo d'un partenaire, accord donné à Jérémy (10.11.2026)",
-      "author": "Photo d'un partenaire, accord donné à Jérémy (10.11.2026)",
-      "licence": "Propriété du client ou du partenaire, usage autorisé",
+      "source": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
+      "author": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
+      "licence": "Propriété du partenaire, usage autorisé",
       "url": "",
-      "shot": "Koh Chueak reef underwater with fish."
+      "shot": "Reef underwater with fish.",
+      "crop": "Remplace la photo précédente (720 × 540), 15.12.2026"
     },
     {
       "id": "four-gallery-ngai",
@@ -283,6 +286,34 @@
       "licence": "Propriété du client ou du partenaire, usage autorisé",
       "url": "",
       "shot": "Koh Kradan from above."
+    },
+    {
+      "id": "four-gallery-beach-huts",
+      "usage": "4 Islands, gallery: palm beach",
+      "file": "secret/v3/four-beach-huts.jpg",
+      "ratio": "16:9",
+      "position": "50% 60%",
+      "alt": "A white-sand beach with palm trees and thatched huts on one of the islands",
+      "shot": "Island beach.",
+      "placeholder": false,
+      "source": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
+      "author": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
+      "licence": "Propriété du partenaire, usage autorisé",
+      "url": ""
+    },
+    {
+      "id": "four-gallery-beach-longtails",
+      "usage": "4 Islands, gallery: longtails at the beach",
+      "file": "secret/v3/four-beach-longtails.jpg",
+      "ratio": "3:4",
+      "position": "50% 50%",
+      "alt": "Longtail boats moored along a pine-fringed beach, clear green water in front",
+      "shot": "Longtails at the beach.",
+      "placeholder": false,
+      "source": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
+      "author": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
+      "licence": "Propriété du partenaire, usage autorisé",
+      "url": ""
     },
     {
       "id": "four-gallery-islets",
@@ -488,6 +519,32 @@
       "url": ""
     },
     {
+      "id": "gal-kart-family",
+      "usage": "Electric go-kart page, gallery: Family on the track",
+      "file": "secret/v3/kart-family.jpg",
+      "position": "50% 50%",
+      "alt": "Two adults and a baby sharing a red double kart on the blue track",
+      "shot": "Family on the track.",
+      "placeholder": false,
+      "source": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
+      "author": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
+      "licence": "Propriété du partenaire, usage autorisé",
+      "url": ""
+    },
+    {
+      "id": "gal-kart-woman",
+      "usage": "Electric go-kart page, gallery: Driver in sunglasses",
+      "file": "secret/v3/kart-woman.jpg",
+      "position": "50% 50%",
+      "alt": "A woman in sunglasses driving a black single-seat kart",
+      "shot": "Driver on the track.",
+      "placeholder": false,
+      "source": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
+      "author": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
+      "licence": "Propriété du partenaire, usage autorisé",
+      "url": ""
+    },
+    {
       "id": "gal-kart-koi",
       "usage": "Electric go-kart page, gallery: Koi feeding",
       "file": "secret/v3/kart-koi.jpg",
@@ -618,15 +675,15 @@
       "url": ""
     },
     {
-      "id": "gal-cooking-carving",
-      "usage": "Thai cooking class page, gallery: Fruit and vegetable carving",
-      "file": "secret/v3/cooking-carving.jpg",
+      "id": "gal-cooking-market-stalls",
+      "usage": "Thai cooking class page, gallery: At the market stall",
+      "file": "secret/v3/cooking-market-stalls.jpg",
       "position": "50% 50%",
-      "alt": "Cucumber, carrot and tomato carved into flowers around a blue and white bowl",
-      "shot": "Carving.",
+      "alt": "Guests in blue aprons at a market stall while the chef explains the curry pastes",
+      "shot": "Market visit.",
       "placeholder": false,
-      "source": "Photo d'un partenaire, accord donné à Jérémy (14.11.2026, dossier Drive Photos)",
-      "author": "Photo d'un partenaire, accord donné à Jérémy (14.11.2026, dossier Drive Photos)",
+      "source": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
+      "author": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
       "licence": "Propriété du partenaire, usage autorisé",
       "url": ""
     },
@@ -644,19 +701,6 @@
       "url": ""
     },
     {
-      "id": "gal-batik-sun-canvas",
-      "usage": "Batik painting page, gallery: A canvas on its frame",
-      "file": "secret/v3/batik-sun-canvas.jpg",
-      "position": "50% 60%",
-      "alt": "A large orange and pink batik sun on its frame, painters at work behind it",
-      "shot": "Canvases in progress.",
-      "placeholder": false,
-      "source": "Photo d'un partenaire, accord donné à Jérémy (14.11.2026, dossier Drive Photos)",
-      "author": "Photo d'un partenaire, accord donné à Jérémy (14.11.2026, dossier Drive Photos)",
-      "licence": "Propriété du partenaire, usage autorisé",
-      "url": ""
-    },
-    {
       "id": "gal-batik-fish",
       "usage": "Batik painting page, gallery: Painting a fish",
       "file": "secret/v3/batik-fish.jpg",
@@ -666,6 +710,19 @@
       "placeholder": false,
       "source": "Photo d'un partenaire, accord donné à Jérémy (14.11.2026, dossier Drive Photos)",
       "author": "Photo d'un partenaire, accord donné à Jérémy (14.11.2026, dossier Drive Photos)",
+      "licence": "Propriété du partenaire, usage autorisé",
+      "url": ""
+    },
+    {
+      "id": "gal-batik-two-guests",
+      "usage": "Batik painting page, gallery: Two guests drawing their design",
+      "file": "secret/v3/batik-two-guests.jpg",
+      "position": "50% 50%",
+      "alt": "Two guests drawing their design in wax on dark cloth at a long table",
+      "shot": "Guests at work.",
+      "placeholder": false,
+      "source": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
+      "author": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
       "licence": "Propriété du partenaire, usage autorisé",
       "url": ""
     },
@@ -692,6 +749,19 @@
       "placeholder": false,
       "source": "Photo d'un partenaire, accord donné à Jérémy (14.11.2026, dossier Drive Photos)",
       "author": "Photo d'un partenaire, accord donné à Jérémy (14.11.2026, dossier Drive Photos)",
+      "licence": "Propriété du partenaire, usage autorisé",
+      "url": ""
+    },
+    {
+      "id": "gal-batik-swirl-guest",
+      "usage": "Batik painting page, gallery: Colourful swirl",
+      "file": "secret/v3/batik-swirl-guest.jpg",
+      "position": "50% 60%",
+      "alt": "A guest at her table in front of a batik painted in swirls of yellow, orange, pink and blue",
+      "shot": "Painting the colours.",
+      "placeholder": false,
+      "source": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
+      "author": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
       "licence": "Propriété du partenaire, usage autorisé",
       "url": ""
     },
@@ -731,6 +801,19 @@
       "placeholder": false,
       "source": "Photo d'un partenaire, accord donné à Jérémy (14.11.2026, dossier Drive Photos)",
       "author": "Photo d'un partenaire, accord donné à Jérémy (14.11.2026, dossier Drive Photos)",
+      "licence": "Propriété du partenaire, usage autorisé",
+      "url": ""
+    },
+    {
+      "id": "gal-elephant-jungle",
+      "usage": "Elephant sanctuary page, gallery: Elephants grazing",
+      "file": "secret/v3/elephant-jungle-grazing.jpg",
+      "position": "50% 60%",
+      "alt": "Two elephants grazing among palms and green undergrowth under a blue sky",
+      "shot": "Elephants in the forest.",
+      "placeholder": false,
+      "source": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
+      "author": "Photo d'un partenaire, dossier Photos de Jérémy, 15.12.2026 (accord acquis)",
       "licence": "Propriété du partenaire, usage autorisé",
       "url": ""
     },

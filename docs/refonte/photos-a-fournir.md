@@ -10,7 +10,7 @@ Format attendu pour chaque prise de vue :
 - pas de photo de l'équipe (décision du client), autorisation écrite de toute personne reconnaissable ;
 - une photo ne sert qu'à un seul produit ; l'image de partage 1200×630 de chaque page est tirée de ces photos.
 
-31 prises de vue sur 17 pages. Faute de vraie photo, la page en affiche moins (00-BRIEF §7).
+30 prises de vue sur 16 pages. Faute de vraie photo, la page en affiche moins (00-BRIEF §7).
 
 ## Commun aux deux marques
 
@@ -63,12 +63,6 @@ Format attendu pour chaque prise de vue :
 | Emplacement | Statut | Fichier actuel | Ce qui doit être visible |
 |---|---|---|---|
 | gallery | à remplacer | `secret/gallery/batik-kayak.webp` | Kayaks below the cliffs, kayak and painting day (current file is a brochure scan). |
-
-## Thai cooking class (/tours/cooking-class/)
-
-| Emplacement | Statut | Fichier actuel | Ce qui doit être visible |
-|---|---|---|---|
-| hero | à remplacer | `secret/cooking-class.webp` | Hands at the mortar, curry paste (current file is a video still with blurred apron logos, likely a third-party image). |
 
 ## Sea cave kayaking (/tours/kayak/)
 
