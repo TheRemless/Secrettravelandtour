@@ -106,8 +106,10 @@ module.exports = async function () {
   if (fs.existsSync(schemaFile)) {
     const schema = require(schemaFile);
     const products = BOATS.concat(ACTIVITIES).map(P);
+    // Catalogue de l'accueil : les transferts de Secret y sont aussi (bateau régulier et minivan partagé).
+    const catalogue = products.concat(["secret-transfers/speedboat-ferry", "secret-transfers/shared-minivan"].map(P));
     data.jsonLd = {
-      home: schema.home ? schema.home(site, products, { live: LIVE }) : [],
+      home: schema.home ? schema.home(site, catalogue, { live: new Set([...LIVE, "/transfers/"]) }) : [],
       fourIslands: schema.tour ? schema.tour(four, site) : [],
       route: schema.route ? schema.route(route, site) : [],
       hub: schema.hub ? schema.hub(site, products) : []

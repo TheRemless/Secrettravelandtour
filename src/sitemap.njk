@@ -3,29 +3,31 @@ permalink: /sitemap.xml
 eleventyExcludeFromCollections: true
 ---
 <?xml version="1.0" encoding="UTF-8"?>
+{% macro mod(u) %}{% if lastmod[u] %}
+    <lastmod>{{ lastmod[u] }}</lastmod>{% endif %}{% endmacro -%}
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://secrettravelandtour.com/</loc>
+    <loc>https://secrettravelandtour.com/</loc>{{ mod("/") }}
   </url>
   <url>
-    <loc>https://secrettravelandtour.com/transfers/</loc>
+    <loc>https://secrettravelandtour.com/transfers/</loc>{{ mod("/transfers/") }}
   </url>
   <url>
-    <loc>https://secrettravelandtour.com/taxi/</loc>
+    <loc>https://secrettravelandtour.com/taxi/</loc>{{ mod("/taxi/") }}
   </url>
 {%- for u in ["/tours/", "/tours/4-islands/", "/tours/speedboat/"] %}
   <url>
-    <loc>https://secrettravelandtour.com{{ u }}</loc>
+    <loc>https://secrettravelandtour.com{{ u }}</loc>{{ mod(u) }}
   </url>
 {%- endfor %}
 {%- for p in v4data.productPages %}
   <url>
-    <loc>https://secrettravelandtour.com{{ p.url }}</loc>
+    <loc>https://secrettravelandtour.com{{ p.url }}</loc>{{ mod(p.url) }}
   </url>
 {%- endfor %}
 {%- for u in ["/about/", "/guides/"] %}
   <url>
-    <loc>https://secrettravelandtour.com{{ u }}</loc>
+    <loc>https://secrettravelandtour.com{{ u }}</loc>{{ mod(u) }}
   </url>
 {%- endfor %}
 {%- for g in guides.list %}
@@ -35,14 +37,14 @@ eleventyExcludeFromCollections: true
   </url>
 {%- endfor %}
   <url>
-    <loc>https://secrettravelandtour.com/taxi/songthaew/</loc>
+    <loc>https://secrettravelandtour.com/taxi/songthaew/</loc>{{ mod("/taxi/songthaew/") }}
   </url>
   <url>
-    <loc>https://secrettravelandtour.com{{ taxiPages.dayTrip.url }}</loc>
+    <loc>https://secrettravelandtour.com{{ taxiPages.dayTrip.url }}</loc>{{ mod(taxiPages.dayTrip.url) }}
   </url>
 {%- for r in taxiPages.routes %}
   <url>
-    <loc>https://secrettravelandtour.com{{ r.url }}</loc>
+    <loc>https://secrettravelandtour.com{{ r.url }}</loc>{{ mod(r.url) }}
   </url>
 {%- endfor %}
 </urlset>

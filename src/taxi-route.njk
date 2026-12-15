@@ -93,6 +93,10 @@ eleventyExcludeFromCollections: true
         <div><dt>{{ x.title }}</dt><dd>{{ x.text }}</dd></div>
         {%- endfor %}
       </dl>
+      {%- if r.read.length %}
+      <h3 class="pp-h">Read also</h3>
+      <ul class="read-also">{% for x in r.read %}<li><a class="link-ink" href="{{ x.url }}" data-track="read_also">{{ x.text }}</a></li>{% endfor %}</ul>
+      {%- endif %}
       {#- Une ou deux questions : elles restent ici plutôt que d'ouvrir une section presque vide. -#}
       {%- if r.faq.length and r.faq.length < 3 %}
       <h3 class="qa-inline" id="h-faq">Questions<span class="sr-only"> about {{ pair }}</span></h3>

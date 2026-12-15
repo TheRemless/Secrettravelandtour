@@ -24,7 +24,7 @@ test("transfers : title de 60 caractères au plus, description de 120 à 160, un
   assert.ok(title.length <= 60, `title ${title.length}`);
   assert.ok(desc.length >= 120 && desc.length <= 160, `description ${desc.length}`);
   assert.equal((doc.match(/<h1[ >]/g) || []).length, 1);
-  assert.match(doc, /<h1[^>]*>What kind of transfer are you looking for\?<\/h1>/);
+  assert.match(doc, /<h1[^>]*>What kind of Koh Lanta transfer are you looking for\?<\/h1>/);
   assert.match(doc, /<link rel="canonical" href="https:\/\/secrettravelandtour.com\/transfers\/">/);
   assert.match(doc, /<meta name="robots" content="index, follow/);
   assert.match(doc, /<html lang="en-GB"/);

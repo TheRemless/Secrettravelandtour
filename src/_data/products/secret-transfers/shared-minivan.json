@@ -8,7 +8,7 @@
     "title": "Koh Lanta Transfers: Minivan and Songthaew | Secret Travel",
     "metaDescription": "Private minivan across Southern Thailand, shared minivan, or a songthaew taxi on Koh Lanta. Choose your transfer and request it on WhatsApp."
   },
-  "h1": "What kind of transfer are you looking for?",
+  "h1": "What kind of Koh Lanta transfer are you looking for?",
   "lead": "Pick the one that fits your trip. We reply on WhatsApp.",
   "facts": [
     {
@@ -69,6 +69,7 @@
   ],
   "schema": {
     "type": "Service",
+    "catalog": { "name": "Shared minivan transfer", "serviceType": "Shared minivan transfer", "areaServed": ["Koh Lanta"] },
     "serviceType": "Minivan transfers, private or shared",
     "areaServed": [
       "Koh Lanta",

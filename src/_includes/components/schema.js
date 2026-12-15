@@ -208,22 +208,23 @@ function home(site, products, options = {}) {
   const isLive = liveFilter(options.live);
   const list = flatten(products).filter((p) => p.brand === "secret" && isLive(p.url));
 
-  const catalog = CATALOG.map((section) => {
+  const catalog = CATALOG.filter((section) => list.some((p) => p.template === section.template)).map((section) => {
     const items = list.filter((p) => p.template === section.template);
     return {
       "@type": "OfferCatalog",
       name: section.name,
-      itemListElement: items.map((p) => ({
+      itemListElement: items.map((p) => [p, (p.schema && p.schema.catalog) || p.schema || {}]).map(([p, c]) => ({
         "@type": "Offer",
         url: abs(site, p.url),
         availability: IN_STOCK,
         itemOffered: {
           "@type": typeOf(p),
           "@id": mainId(p, site),
-          name: p.name,
+          // schema.catalog : même nom et mêmes lieux que l'entité de la page (même @id), quand la fiche dit autre chose.
+          name: c.name || p.name,
           url: abs(site, p.url),
-          serviceType: p.schema && p.schema.serviceType,
-          areaServed: p.schema && p.schema.areaServed ? p.schema.areaServed.map(place) : undefined
+          serviceType: c.serviceType,
+          areaServed: c.areaServed ? c.areaServed.map(place) : undefined
         }
       }))
     };

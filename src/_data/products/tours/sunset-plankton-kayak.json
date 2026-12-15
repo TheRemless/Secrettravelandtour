@@ -5,10 +5,10 @@
   "template": "boat",
   "name": "Sunset longtail and plankton kayak",
   "seo": {
-    "title": "Plankton Kayak at Sunset, Koh Lanta | Secret Travel & Tour",
+    "title": "Sunset Longtail BBQ and Plankton, Koh Lanta | Secret Travel",
     "metaDescription": "A private longtail through the Koh Lanta mangrove, a barbecue at sunset on Ko Kwang headland, then a night kayak among glowing plankton. 6,000 THB for 1 to 4."
   },
-  "h1": "Sunset longtail and night kayak with the glowing plankton",
+  "h1": "Sunset barbecue on your own longtail, then plankton by kayak",
   "lead": "Your own longtail through the Thung Yee Peng mangrove in the late afternoon, a barbecue on Ko Kwang headland as the sun goes down, then a kayak in the dark to look for the plankton that glows in the water.",
   "promise": "Sunset barbecue, then a night kayak among glowing plankton",
   "facts": [
@@ -173,7 +173,7 @@
   "related": [
     "/tours/sunset-longtail-half-day/",
     "/tours/sunset-dinner-raft/",
-    "/tours/mangrove-kayaking/"
+    "/tours/sunset-mangrove-kayak/"
   ],
   "schema": {
     "type": "TouristTrip",
