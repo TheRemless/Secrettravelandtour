@@ -326,6 +326,19 @@ const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Frid
 const rowPrice = (r) => (r ? rowAmount(r) + (r.unit && r.amount !== 0 ? " " + r.unit : "") : "");
 
 // Forme finale pour booking.js : jours en numéros, prix des lignes affichés à côté des valeurs, rien de vide.
+// Heure écrite dans un libellé de séance (« 09:00, pickup 08:00–09:00 », « Morning, 09:30–12:30 ») : le ramassage
+// quand il est dit, sinon le début. Sert à refuser « Today » une fois cette heure passée.
+function startOf(label) {
+  const m = /pickup\s+(\d{1,2}):(\d{2})/i.exec(label) || /(\d{1,2}):(\d{2})/.exec(label);
+  return m ? `${m[1].padStart(2, "0")}:${m[2]}` : "";
+}
+
+// La règle d'annulation de la fiche, relue à la dernière étape de la feuille.
+function cancellationOf(p, site) {
+  const c = view.beforeBook(p, site).find((b) => b.label === "Cancellation");
+  return c ? c.text : "";
+}
+
 function formOf(p, o) {
   const declared = o.choices || o.counts || o.extras;
   const raw = declared ? { choices: o.choices, counts: o.counts, extras: o.extras } : {};
@@ -334,13 +347,14 @@ function formOf(p, o) {
   const choices = (raw.choices || []).filter((c) => c.type === "text" || (c.values || []).length > 1).map((c) => ({
     id: c.id, label: c.label, type: c.type === "text" ? "text" : "one", required: c.required !== false, hint: c.hint || "", ...(c.error ? { error: c.error } : {}),
     values: (c.values || []).map((v) => ({
-      id: v.id, label: v.label, ...(v.row ? { row: v.row, price: v.price || rowPrice(rowOf(v.row)) } : {}),
+      id: v.id, label: v.label, ...(v.row ? { row: v.row, price: v.price || rowPrice(rowOf(v.row)) } : {}), ...(startOf(v.label) ? { start: startOf(v.label) } : {}),
       ...(v.days && v.days.length ? { days: v.days.map((d) => (typeof d === "number" ? d : DAY_NAMES.indexOf(d))).filter((d) => d > -1) } : {})
     }))
   }));
   if (choices.length) out.choices = choices;
   if (raw.counts && raw.counts.rows && raw.counts.rows.length) out.counts = { label: raw.counts.label, rows: raw.counts.rows, prices: raw.counts.rows.map((l) => rowPrice(rowOf(l))) };
-  if (raw.extras && raw.extras.length) out.extras = raw.extras.map((l) => ({ label: l, price: rowPrice(rowOf(l)) }));
+  // each : supplément au prix par personne, la feuille demande pour combien de personnes.
+  if (raw.extras && raw.extras.length) out.extras = raw.extras.map((l) => ({ label: l, price: rowPrice(rowOf(l)), ...(/per person/i.test((rowOf(l) || {}).unit || "") ? { each: true } : {}) }));
   return out;
 }
 // booking.js lit les suppléments comme des libellés (state.addons) et la feuille les affiche avec leur prix.
@@ -507,6 +521,7 @@ function bookingOf(p, site) {
   const optional = /^not included/i.test(fact(p, "Transfer"));
   return {
     ...b, tripList: true,
+    ...(cancellationOf(p, site) ? { cancellation: cancellationOf(p, site) } : {}),
     ...(p.displayName ? { title: p.displayName } : {}),
     ...(optional ? { pickupRequired: false, pickupLabel: "Hotel, if you want a transfer", pickupHint: "Optional. The transfer is not included, we quote it on WhatsApp." } : {}),
     options: withForms(p, b.options).map((o) => {

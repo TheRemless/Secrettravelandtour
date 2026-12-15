@@ -151,7 +151,7 @@ eleventyExcludeFromCollections: true
 {{ tx.secretAside(taxi.tours) }}
 </main>
 {{ tx.footer(site, T.contact) }}
-{{ tx.vbar("Request a transfer", fallback) }}
+{{ tx.vbar("Request a transfer", fallback, T.lowestPrice, "Koh Lanta, per vehicle") }}
 {{ bookingSheet(T.hubBooking, T.contact) }}
 <script type="application/json" id="taxi-places">{{ taxi.places | dump | safe }}</script>
 <script src="/js/booking.js?v={{ build.v }}" defer></script>

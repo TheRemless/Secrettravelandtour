@@ -48,6 +48,7 @@
   "options": [
     {
       "id": "track-30-min",
+      "todayUntil": "17:00",
       "label": "30 minutes on a closed track",
       "kind": "join-in",
       "prices": [

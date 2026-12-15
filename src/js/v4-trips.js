@@ -17,13 +17,32 @@
   dlg.setAttribute("aria-labelledby", "trips-h");
   dlg.innerHTML = '<div class="sheet-grab" aria-hidden="true"></div><div class="sheet-screen"><div class="sheet-head"><div>' +
     '<h2 class="sheet-title" id="trips-h" tabindex="-1" data-focus>Your trip list</h2></div><button class="sheet-close" type="button" data-close>' + ICON.close + '<span class="sr">Close the trip list</span></button></div>' +
-    '<div class="sheet-body" data-body></div><div class="sheet-foot" data-foot></div></div>';
+    '<div class="sheet-body" data-body></div><div class="sheet-foot" data-foot></div></div><p class="sr" aria-live="polite" data-live></p>';
   document.body.appendChild(dlg);
   var body = $("[data-body]", dlg), foot = $("[data-foot]", dlg);
   var cat = null, last = null, copied = [];
 
   function close() { if (dlg.open) dlg.close(); }
-  dlg.addEventListener("close", function () { document.documentElement.classList.remove("sheet-open"); if (last && last.focus && document.contains(last)) last.focus(); });
+  // Lecteur d'écran : la nouvelle valeur d'un compteur, la liste étant redessinée sous le doigt.
+  function say(input) {
+    var lab = input && input.labels && input.labels[0];
+    var live = $("[data-live]", dlg);
+    if (live && lab) live.textContent = lab.firstChild.textContent.trim() + ": " + input.value;
+  }
+  dlg.addEventListener("close", function () {
+    // Même règle que la feuille : le retour du téléphone ferme la liste sans quitter la page.
+    try { if (history.state && history.state.sttTrips) { backing = true; history.back(); } } catch (e) { /* historique indisponible */ }
+    document.documentElement.classList.remove("sheet-open"); if (last && last.focus && document.contains(last)) last.focus();
+  });
+  var backing = false; // notre propre history.back() en cours : son popstate ne ferme pas une liste rouverte entre-temps
+  addEventListener("popstate", function () {
+    if (backing) {
+      backing = false;
+      if (dlg.open) { try { history.pushState({ sttTrips: true }, ""); } catch (e) { /* historique indisponible */ } }
+      return;
+    }
+    if (dlg.open) dlg.close();
+  });
   dlg.addEventListener("click", function (e) {
     if (dlg.hasAttribute("data-dragged")) { dlg.removeAttribute("data-dragged"); if (e.target === dlg) return; }
     if (e.target === dlg || e.target.closest("[data-close]")) close();
@@ -94,7 +113,7 @@
           g.items.map(function (it) {
             var p = cat[it.slug];
             var opts = p.options.length > 1 ? '<div class="f"><label class="f-label" for="tl-o-' + it.id + '">Option</label><span class="select"><select id="tl-o-' + it.id + '" data-topt="' + it.id + '" aria-describedby="tl-eo-' + it.id + '"><option value="">Choose an option</option>' + p.options.map(function (o) { return '<option value="' + o.id + '"' + (o.id === it.option ? " selected" : "") + ">" + V.esc(o.title) + "</option>"; }).join("") + '</select></span><p class="err" id="tl-eo-' + it.id + '" hidden></p></div>' : "";
-            var season = p.season && it.date && p.season.months.indexOf(Number(it.date.slice(5, 7))) < 0;
+            var season = p.season && it.date && !B.inSeason(p.season.text, it.date);
             return '<div class="trips__item"><div class="trips__top"><a href="' + p.url + '">' + V.esc(p.name) + '</a><button type="button" data-trm="' + it.id + '">Remove<span class="sr"> ' + V.esc(p.name) + "</span></button></div>" +
               opts + dateField(it, today) +
               (optOf(p, it) ? subFields(it, optOf(p, it)) : "") +
@@ -108,7 +127,7 @@
     // Champ piège (contrat demandes-site) : hors de l'écran, rempli par les robots, jamais dans le message.
     foot.innerHTML = '<div class="hp" aria-hidden="true"><label for="tl-website">Website</label><input data-clarity-mask="True" id="tl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>' +
       '<p class="err trips__miss" role="alert" data-tmiss hidden></p><a class="sheet-btn" href="#" target="_blank" rel="noopener" data-tsend data-track="trip_list">' + ICON.wa + "<span>" + (l.items.length === 1 ? "Send this trip on WhatsApp" : "Send the " + l.items.length + " trips in one message") + "</span></a>" +
-      '<p class="sheet-note">Nothing is booked until we confirm.</p>';
+      '<p class="sheet-note">Nothing is booked until we confirm. <a href="/cancellation/" target="_blank" rel="noopener">Cancellation rules</a></p>';
     message();
     if (focusId) { var f = document.getElementById(focusId); if (f) f.focus(); }
   }
@@ -120,10 +139,13 @@
   function dateField(it, today) {
     var dc = dayChoice(it, today);
     var days = { today: B.shortDay(today), tomorrow: B.shortDay(B.addDays(today, 1)) };
-    var chips = [["today", "Today"], ["tomorrow", "Tomorrow"], ["other", "Other date"]].map(function (c) {
+    // « Today » n'est plus proposé une fois l'heure de la sortie passée ; une date du jour déjà choisie reste visible, l'envoi la refuse.
+    var p = cat[it.slug];
+    var gone = p && B.todayClosed({ variant: "tour", options: p.options, pickupFrom: p.pickupFrom }, B.bangkokTime(new Date()), { option: it.option, choices: it.choices || {} }, false) && it.date !== today;
+    var chips = [["today", "Today"], ["tomorrow", "Tomorrow"], ["other", "Other date"]].filter(function (c) { return !(gone && c[0] === "today"); }).map(function (c) {
       return '<label><input type="radio" name="tl-dc-' + it.id + '" value="' + c[0] + '" data-tdc="' + it.id + '"' + (dc === c[0] ? " checked" : "") + ' aria-describedby="tl-e-' + it.id + '"><span>' + c[1] + (days[c[0]] ? "<small data-day>" + days[c[0]] + "</small>" : "") + "</span></label>";
     }).join("");
-    return '<fieldset class="f trips__when"><legend class="f-label">Date</legend><div class="choice choice--3">' + chips + "</div>" +
+    return '<fieldset class="f trips__when"><legend class="f-label">Date</legend><div class="choice choice--' + (gone ? 2 : 3) + '">' + chips + "</div>" +
       '<div class="date-other"' + (dc === "other" ? "" : " hidden") + '><label class="f-label" for="tl-d-' + it.id + '">Other date</label><input data-clarity-mask="True" type="date" id="tl-d-' + it.id + '" min="' + today + '" value="' + (dc === "other" ? it.date || "" : "") + '" data-tdate="' + it.id + '" aria-describedby="tl-e-' + it.id + '"></div>' +
       '<p class="err" id="tl-e-' + it.id + '" hidden></p></fieldset>';
   }
@@ -135,6 +157,10 @@
       if (!el || !p) return;
       var o = optOf(p, it);
       if (!o || B.pendingPrice(o, it)) { el.hidden = true; el.textContent = ""; return; }
+      // Un âge manquant : pas de total qui ne compterait que les adultes (même règle que la feuille).
+      if (!o.counts && l.childAges.some(function (a) { return a === "" || a === null || a === undefined; })) {
+        el.hidden = false; el.innerHTML = "<b>Choose each child's age to see the total</b>"; return;
+      }
       var st = B.tripState(l, it), q = window.STT_PRICE ? B.quoteOf(o, st) : null;
       var cash = B.parkCash({ options: p.options, parkFee: p.parkFee }, { option: o.id, adults: l.adults, childAges: l.childAges });
       el.hidden = false;
@@ -189,6 +215,7 @@
       var less = $('[data-tcd="-1"][data-for="' + inp.id + '"]', body);
       if (less) less.disabled = Number(inp.value) <= 0;
       inp.dispatchEvent(new Event("change", { bubbles: true }));
+      say(inp);
       return;
     }
     var l = list();
@@ -200,6 +227,7 @@
       save(l); render();
       var again = $('[data-tstep="' + st.getAttribute("data-tstep") + '"][data-d="' + st.getAttribute("data-d") + '"]', body);
       if (again && !again.disabled) again.focus();
+      say($("#tl-" + st.getAttribute("data-tstep"), body));
     }
     if (rm) {
       var id = rm.getAttribute("data-trm"), i = -1;
@@ -282,7 +310,7 @@
     $$("[aria-invalid]", body).forEach(function (x) { x.removeAttribute("aria-invalid"); });
     // Mêmes règles que le test (booking.js validateTripList) : option quand la fiche en a plusieurs, date, âges, hôtel,
     // prénom, nom et numéro WhatsApp.
-    var v = B.validateTripList(cat, l, today);
+    var v = B.validateTripList(cat, l, today, B.bangkokTime(new Date()));
     l.items.forEach(function (it) {
       var e = v.items[it.id];
       if (!e) return;
@@ -331,7 +359,10 @@
         cat = c;
         render();
         document.documentElement.classList.add("sheet-open");
-        if (!dlg.open) dlg.showModal();
+        if (!dlg.open) {
+          dlg.showModal();
+          try { if (!(history.state && history.state.sttTrips)) history.pushState({ sttTrips: true }, ""); } catch (e) { /* historique indisponible */ }
+        }
         $("#trips-h").focus();
       });
     }

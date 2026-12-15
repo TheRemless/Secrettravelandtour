@@ -57,7 +57,7 @@
 
   // option : { prices: [{label, amount, ages?, group?, supplement?}], priceOnRequest?, groupFrom?, maxPeople? }
   // Renvoie { total, lines: [[libellé, montant]], unpriced: [âges], perBoat } ou null (prix sur WhatsApp).
-  function estimate(option, adults, ages, addons) {
+  function estimate(option, adults, ages, addons, qty) {
     if (!option || option.priceOnRequest || !(option.prices || []).length || tooMany(option, adults, ages)) return null;
     var rows = option.prices;
     var kids = (ages || []).filter(function (a) { return a !== "" && a !== null && a !== undefined; }).map(Number);
@@ -142,18 +142,19 @@
       lines.push([b.n + " × " + b.r.label.toLowerCase(), b.n * b.r.amount]);
     });
     var people = adults + kids.length - unpriced.length;
-    total += addonTotal(rows, addons, people, lines);
+    total += addonTotal(rows, addons, people, lines, qty);
     return { total: total, lines: lines, unpriced: unpriced, perBoat: false };
   }
 
   // Suppléments cochés (plongée en plus, nounou) : par personne quand la ligne le dit, sinon une fois.
-  function addonTotal(rows, addons, people, lines) {
+  // qty : { libellé : nombre de personnes } quand le supplément ne vaut pas pour tout le groupe (un seul rafraîchissement).
+  function addonTotal(rows, addons, people, lines, qty) {
     var sum = 0;
     (addons || []).forEach(function (label) {
       var r = rows.filter(function (x) { return x.label === label && typeof x.amount === "number"; })[0];
       if (!r) return;
       var each = /per person/i.test(r.unit || "");
-      var n = each ? people : 1;
+      var n = each ? Math.min(people, (qty && qty[label] > 0 ? qty[label] : people)) : 1;
       sum += n * r.amount;
       lines.push([(each ? n + " × " : "") + r.label, n * r.amount]);
     });
@@ -188,10 +189,10 @@
       var n = (g.adults || 0) + kids.length - young.length;
       if (n < 1) return null;
       var out = [[n + " × " + row.label, n * row.amount]];
-      var sum = n * row.amount + addonTotal(rows, g.addons, n, out);
+      var sum = n * row.amount + addonTotal(rows, g.addons, n, out, g.qty);
       return { total: sum, lines: out, unpriced: young, perBoat: false };
     }
-    return estimate(option, g.adults || 0, g.ages || [], g.addons || []);
+    return estimate(option, g.adults || 0, g.ages || [], g.addons || [], g.qty);
   }
 
   // Frais de parc en espèces, comme parkCash() de booking.js : adultes et enfants au tarif des données.
