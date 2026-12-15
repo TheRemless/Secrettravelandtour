@@ -1271,6 +1271,58 @@
       "licence": "Propriété du client ou du partenaire, usage autorisé",
       "url": "",
       "shot": "A macaque sitting on the wet bow of a longtail boat, another longtail behind it"
+    },
+    {
+      "id": "gal-mangrove-kayak-tunnel",
+      "usage": "Mangrove kayaking page, gallery: under the mangrove roots",
+      "file": "secret/v3/mangrove-kayak-tunnel.jpg",
+      "position": "50% 50%",
+      "alt": "Kayaks in single file under the mangrove branches",
+      "placeholder": false,
+      "source": "Photo d'un partenaire kayak et longtail, envoyée par Jérémy le 15.12.2026 pour le site (accord acquis)",
+      "author": "Secret Travel & Tour",
+      "licence": "Propriété du client ou du partenaire, usage autorisé",
+      "url": "",
+      "shot": "Kayaks in single file under the mangrove branches"
+    },
+    {
+      "id": "gal-kayak-longtail-beach",
+      "usage": "Sea cave kayaking page, gallery: longtail and kayaks on the beach",
+      "file": "secret/v3/kayak-longtail-beach.jpg",
+      "position": "50% 60%",
+      "alt": "Two kayaks on the sand and a longtail boat moored beside a limestone cliff",
+      "placeholder": false,
+      "source": "Photo d'un partenaire kayak et longtail, envoyée par Jérémy le 15.12.2026 pour le site (accord acquis)",
+      "author": "Secret Travel & Tour",
+      "licence": "Propriété du client ou du partenaire, usage autorisé",
+      "url": "",
+      "shot": "Two kayaks on the sand and a longtail boat moored beside a limestone cliff"
+    },
+    {
+      "id": "gal-kayak-longtail-cliff",
+      "usage": "Sea cave kayaking page, gallery: longtail at the cliff",
+      "file": "secret/v3/longtail-bow-cliff-garland.jpg",
+      "position": "50% 55%",
+      "alt": "A longtail boat with flower garlands moored under a green limestone cliff",
+      "placeholder": false,
+      "source": "Photo d'un partenaire kayak et longtail, envoyée par Jérémy le 15.12.2026 pour le site (accord acquis)",
+      "author": "Secret Travel & Tour",
+      "licence": "Propriété du client ou du partenaire, usage autorisé",
+      "url": "",
+      "shot": "A longtail boat with flower garlands moored under a green limestone cliff"
+    },
+    {
+      "id": "gal-kayak-longtail-rock-gap",
+      "usage": "Sea cave kayaking page, gallery: longtail through the rocks",
+      "file": "secret/v3/longtail-bow-rock-gap.jpg",
+      "position": "50% 50%",
+      "alt": "The bow of a longtail boat heading between two limestone rock walls",
+      "placeholder": false,
+      "source": "Photo d'un partenaire kayak et longtail, envoyée par Jérémy le 15.12.2026 pour le site (accord acquis)",
+      "author": "Secret Travel & Tour",
+      "licence": "Propriété du client ou du partenaire, usage autorisé",
+      "url": "",
+      "shot": "The bow of a longtail boat heading between two limestone rock walls"
     }
   ]
 }
