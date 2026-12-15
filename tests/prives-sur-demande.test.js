@@ -35,7 +35,9 @@ test("aucun ancien prix de longtail privé ni « +500 THB » dans les pages, les
     // Radeaux privés (grille du 27.11.2026) : leurs tranches dans les données publiques et llms.txt sont hors de ce contrôle.
     if (f.endsWith("catalog.json")) { const c = JSON.parse(s); for (const k of RADEAUX.concat("around-koh-lanta")) delete c[k]; s = JSON.stringify(c); }
     // Tour de l'île en longtail privé (11.12.2026) : prix publié, +500 THB par personne en plus, 7 400 pour 5.
-    s = s.replace(/- Private longtail around Koh Lanta: .*\n.*\n/g, "");
+    // Pêche en longtail privé (15.12.2026) : prix publiés sur la fiche (5 900 THB le bateau, 500 par personne en plus), repris dans llms-full.txt.
+    if (/llms-full\.txt$/.test(f)) s = s.replace(/## Fishing trip[\s\S]*?(?=\n## |$)/, "");
+    s = s.replace(/- Private longtail (around Koh Lanta|fishing day, with lunch): .*\n.*\n/g, "");
     s = s.replace(/\b\d+ to \d+ people: [\d,]+ THB per raft/g, "");
     assert.doesNotMatch(s, ANCIENS, path.relative(SITE, f));
   }

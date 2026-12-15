@@ -190,6 +190,14 @@
   "prestation": "bd04269e-02d6-5659-913c-a685d6f140eb",
   "gestion": "Program B: Private Fishing without lunch, for 7 to 8 people"
  },
+ "fishing-trip|Private longtail fishing day, with lunch|1 to 4 people, the boat": {
+  "prestation": "1b2af725-fbab-41d5-b359-3a5b0fc1ec5d",
+  "gestion": "Fishing trip by private longtail, full day, private (1-4 guests)"
+ },
+ "fishing-trip|Private longtail fishing day, with lunch|Each extra person": {
+  "prestation": "13a403cb-3a2d-4101-823a-2c7b7f114c9b",
+  "gestion": "Fishing trip by private longtail, additional person"
+ },
  "go-kart|10 minutes|Large double seat": {
   "prestation": "92cbf486-61c0-58a8-ac91-077c936d5b6e",
   "gestion": "10 min · Large double seat"

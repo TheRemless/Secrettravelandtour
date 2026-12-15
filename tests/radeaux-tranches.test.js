@@ -54,14 +54,17 @@ for (const [slug, grids] of Object.entries(GRID)) grids.forEach((amounts, n) => 
   test(`${slug} (${opt.id}) : la page montre les quatre prix et plus l'ancien calcul`, () => {
     const html = fs.readFileSync(path.join(__dirname, "..", "_site", "tours", slug, "index.html"), "utf8");
     for (const a of amounts) assert.ok(html.includes(a.toLocaleString("en-US")), String(a));
-    assert.doesNotMatch(html, /Each extra person|Child 3 to 9|child rate|candlelight/i);
+    // La pêche a aussi un longtail privé (15.12.2026) : lui seul garde « Each extra person », jamais les radeaux.
+    assert.doesNotMatch(html, /Child 3 to 9|child rate|candlelight/i);
+    if (slug !== "fishing-trip") assert.doesNotMatch(html, /Each extra person/i);
   });
 });
 
 test("avec ou sans repas : deux formules, celle avec repas cochée, « from » au prix sans repas", () => {
   for (const slug of ["fishing-trip", "sunset-dinner-raft"]) {
     const p = product(slug);
-    assert.equal(p.options.length, 2, slug);
+    // Pêche : une troisième option, le longtail privé à la journée (15.12.2026), après les deux radeaux.
+    assert.equal(p.options.length, slug === "fishing-trip" ? 3 : 2, slug);
     assert.equal(p.defaultOption, p.options[0].id, slug);
     assert.equal(p.price.from, 3500, slug);
     const html = fs.readFileSync(path.join(__dirname, "..", "_site", "tours", slug, "index.html"), "utf8");
