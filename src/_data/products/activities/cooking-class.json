@@ -289,10 +289,10 @@
   "photos": [
     {
       "slot": "hero",
-      "status": "replace",
-      "file": "secret/cooking-class.webp",
-      "legacyAlt": "A Thai cooking class with a local chef",
-      "shot": "Hands at the mortar, curry paste (current file is a video still with blurred apron logos, likely a third-party image)."
+      "status": "keep",
+      "file": "secret/v3/card-cooking-carving.jpg",
+      "alt": "Cucumber, carrot and tomato carved into flowers around a blue and white bowl",
+      "shot": "A finished carving on the table."
     },
     {
       "slot": "gallery",
@@ -325,9 +325,9 @@
     {
       "slot": "gallery",
       "status": "keep",
-      "file": "secret/v3/cooking-carving.jpg",
-      "alt": "Cucumber, carrot and tomato carved into flowers around a blue and white bowl",
-      "shot": "Carving."
+      "file": "secret/v3/cooking-market-stalls.jpg",
+      "alt": "Guests in blue aprons at a market stall while the chef explains the curry pastes",
+      "shot": "Market visit."
     }
   ],
   "related": [

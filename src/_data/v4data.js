@@ -37,10 +37,10 @@ const CARD_PHOTO = {
 // bloc « How the day goes » (ou de la bande de photos sans journée), puis une ou deux à côté des infos pratiques.
 const GALLERY = {
   atv: ["gal-atv-water-splash", "gal-atv-forest-trail", "gal-atv-practice-track", "gal-atv-child-front", "gal-atv-sand-splash"],
-  "go-kart": ["gal-kart-driver", "gal-kart-double-red", "gal-kart-double-teal", "gal-kart-corner", "gal-kart-koi"],
-  "cooking-class": ["gal-cooking-market", "gal-cooking-mortar", "gal-cooking-class-room", "gal-cooking-spring-rolls", "gal-cooking-carving"],
-  batik: ["gal-batik-large-canvas", "gal-batik-fish", "gal-batik-sun-canvas", "gal-batik-whale-shark", "gal-batik-mandala"],
-  "elephant-sanctuary": ["gal-elephant-feeding", "gal-elephant-close", "gal-elephant-forest", "gal-elephant-pair", "gal-elephant-visitor"],
+  "go-kart": ["gal-kart-driver", "gal-kart-double-red", "gal-kart-double-teal", "gal-kart-corner", "gal-kart-family", "gal-kart-woman", "gal-kart-koi"],
+  "cooking-class": ["gal-cooking-market", "gal-cooking-mortar", "gal-cooking-class-room", "gal-cooking-spring-rolls", "gal-cooking-market-stalls"],
+  batik: ["gal-batik-large-canvas", "gal-batik-fish", "gal-batik-two-guests", "gal-batik-whale-shark", "gal-batik-mandala", "gal-batik-swirl-guest"],
+  "elephant-sanctuary": ["gal-elephant-feeding", "gal-elephant-close", "gal-elephant-forest", "gal-elephant-jungle", "gal-elephant-pair", "gal-elephant-visitor"],
   "around-koh-lanta": ["gal-around-songthaew", "gal-around-bridge"],
   kayak: ["gal-kayak-cave-overhang", "gal-kayak-cave-looking-out", "gal-kayak-cave-beach", "gal-kayak-green-lagoon", "gal-kayak-cave-wall", "gal-kayak-longtail-bow", "gal-kayak-longtail-beach", "gal-kayak-longtail-rock-gap", "gal-kayak-longtail-cliff"],
   "mangrove-kayaking": ["gal-mangrove-kayak-guide", "gal-mangrove-kayak-channel", "gal-mangrove-kayak-macaque", "gal-mangrove-kayak-tunnel"],
@@ -366,7 +366,7 @@ module.exports = async function () {
     },
     hero: await photo("card-4-islands"),
     // Galerie : la grande à gauche, quatre petites, la grotte en hauteur à droite (photo verticale, voir .gal--four).
-    gallery: await Promise.all(["four-gallery-islets", "four-gallery-reef", "four-gallery-ngai", "four-longtail", "four-gallery-kradan", "four-gallery-cave"].map(photo)),
+    gallery: await Promise.all(["four-gallery-islets", "four-gallery-reef", "four-gallery-ngai", "four-longtail", "four-gallery-kradan", "four-gallery-beach-huts", "four-gallery-beach-longtails", "four-gallery-cave"].map(photo)),
     day: {
       title: "How the day goes",
       note: day.note,

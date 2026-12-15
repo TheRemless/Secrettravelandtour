@@ -174,9 +174,9 @@
     {
       "slot": "hero",
       "status": "keep",
-      "file": "secret/batik.webp",
-      "alt": "A batik artist painting a colourful figure with a blue headdress on dark fabric",
-      "shot": "Detail of the wax drawing on fabric (keep the current photo as a detail shot)."
+      "file": "secret/v3/card-batik.jpg",
+      "alt": "A large orange and pink batik sun stretched on its frame, painters at work in an open-air studio",
+      "shot": "Canvas in progress at the batik studio."
     },
     {
       "slot": "gallery",
@@ -188,9 +188,9 @@
     {
       "slot": "gallery",
       "status": "keep",
-      "file": "secret/v3/batik-sun-canvas.jpg",
-      "alt": "A large orange and pink batik sun on its frame, painters at work behind it",
-      "shot": "Canvases in progress."
+      "file": "secret/v3/batik-two-guests.jpg",
+      "alt": "Two guests drawing their design in wax on dark cloth at a long table",
+      "shot": "Guests at work."
     },
     {
       "slot": "gallery",
