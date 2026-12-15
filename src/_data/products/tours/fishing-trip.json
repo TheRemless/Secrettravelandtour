@@ -30,7 +30,7 @@
     },
     {
       "label": "Longtail",
-      "value": "Private boat, through the mangrove and out to the open sea"
+      "value": "Private boat, through the mangrove and out to the open sea, up to 10 people"
     },
     {
       "label": "Lunch",
@@ -143,7 +143,7 @@
       "label": "Private longtail fishing day, with lunch",
       "kind": "private",
       "boat": "longtail",
-      "note": "A full day for your group only, on a private longtail. Lunch on board, fishing equipment and hotel transfers included. The price covers the boat for 1 to 4 people. Each extra person adds 500 THB. For a large group, ask us on WhatsApp.",
+      "note": "A full day for your group only, on a private longtail. Lunch on board, fishing equipment and hotel transfers included. The price covers the boat for 1 to 4 people. Each extra person adds 500 THB, up to 10 people on board.",
       "prices": [
         {
           "label": "1 to 4 people, the boat",
@@ -160,7 +160,8 @@
           "supplement": true,
           "unit": "per person"
         }
-      ]
+      ],
+      "maxPeople": 10
     }
   ],
   "day": [
@@ -244,7 +245,7 @@
   "beforeYouBook": {
     "pickup": "Raft: pickup at your hotel around 09:30, check-in at Thung Yee Peng pier at 10:00. Longtail: we confirm the pickup time with you on WhatsApp.",
     "cancellation": "Please tell us at least 24 hours before.",
-    "children": "The raft and the longtail are private, for your group only. On the raft, children under 3 are free and from age 3 each child counts as one person."
+    "children": "The raft and the longtail are private, for your group only. Children under 3 are free. From age 3, each child counts as one person."
   },
   "faq": [
     {
@@ -253,7 +254,7 @@
     },
     {
       "q": "How much is the longtail for a bigger group?",
-      "a": "5,900 THB covers the boat for up to 4 people. Each extra person adds 500 THB. For a large group, ask us on WhatsApp."
+      "a": "5,900 THB covers the boat for up to 4 people. Each extra person adds 500 THB. The boat takes 10 people at most."
     },
     {
       "q": "What is included on the longtail?",
@@ -287,6 +288,20 @@
       "file": "secret/v3/raft-fishing-deck.jpg",
       "alt": "A man casting a fishing rod from the deck of the wooden raft, mangrove forest behind",
       "shot": "Fishing from the raft."
+    },
+    {
+      "slot": "gallery",
+      "status": "keep",
+      "file": "secret/v3/around-longtail-beach.jpg",
+      "alt": "A longtail boat with ribbons on its bow pulled up on a sandy beach, houses on stilts across the water",
+      "shot": "The private longtail."
+    },
+    {
+      "slot": "gallery",
+      "status": "keep",
+      "file": "secret/v3/mangrove-longtail-bow.jpg",
+      "alt": "The bow of a longtail boat on a calm mangrove channel",
+      "shot": "By longtail through the mangrove."
     }
   ],
   "related": [
@@ -418,6 +433,10 @@
     {
       "field": "options[private-longtail], facts, lead, promise, day, included, beforeYouBook, faq, seo.metaDescription",
       "from": "Jérémy, 15.12.2026, affiche du partenaire « Fishing Trip Program one day » : longtail privé, tout compris (transferts, déjeuner, équipement), vente 5 900 THB jusqu'à 4 personnes puis 500 par personne en plus, net 5 000 THB quel que soit le nombre ; programme de l'affiche : mangrove, pleine mer, déjeuner à bord à midi, pêche ou détente l'après-midi. Remplace la sortie de la décision du 10.11.2026 (aucune pêche en longtail chez les partenaires)."
+    },
+    {
+      "field": "options[private-longtail].maxPeople, beforeYouBook.children, photos",
+      "from": "Jérémy, 15.12.2026 : partenaire du tour de l'île en longtail (Lanta Sea Nature Tour), 10 personnes au plus, enfants de moins de 3 ans gratuits ; photos du longtail déjà publiées sur le site (le bateau du tour, la proue dans la mangrove)"
     }
   ],
   "refPrefix": "FISH",
