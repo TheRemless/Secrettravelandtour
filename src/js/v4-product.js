@@ -81,7 +81,7 @@
   // ---------- État : celui du brouillon de la feuille ----------
   var KEY = "stt-book:" + D.slug;
   var byId = function (id) { return D.options.filter(function (o) { return o.id === id; })[0] || null; };
-  var st = { option: D.sel, adults: 2, childAges: [], addons: [], counts: [], choices: {} };
+  var st = { option: D.sel, adults: 2, childAges: [], addons: [], addonQty: {}, counts: [], choices: {} };
   var touched = false;
   function readDraft() {
     try { return B.restoreDraft(localStorage.getItem(KEY), new Date()); } catch (e) { return null; }
@@ -92,6 +92,7 @@
     if (s.adults > 0) st.adults = s.adults;
     if (Array.isArray(s.childAges)) st.childAges = s.childAges.slice();
     if (Array.isArray(s.addons)) st.addons = s.addons.slice();
+    if (s.addonQty) st.addonQty = Object.assign({}, s.addonQty);
     if (s.choices) st.choices = Object.assign({}, s.choices);
     var o = byId(st.option);
     if (o && o.counts && s.counts) st.counts = o.counts.map(function (_, i) { return Number(s.counts[o.id + "/" + i]) || 0; });
@@ -131,7 +132,7 @@
   var when = { dateChoice: (saved && saved.dateChoice) || "", dateOther: (saved && saved.dateOther) || "", pickup: (saved && saved.pickup) || "" };
   function drawWhen(from) {
     if (!dateBox) return;
-    var today = V.today(), closed = B.todayClosed(cfg, B.bangkokTime(new Date()));
+    var today = V.today(), closed = B.todayClosed(cfg, B.bangkokTime(new Date()), { option: st.option, choices: st.choices }, false);
     if (closed && when.dateChoice === "today") when.dateChoice = "";
     $$("[data-day-pick]", dateBox).forEach(function (b) {
       if (b.getAttribute("data-day-pick") === "today") b.hidden = closed;
@@ -257,13 +258,13 @@
       var amt = function (l) { return (o.prices.filter(function (r) { return r.label === l; })[0] || {}).amount; };
       if (typeof amt(picks[0]) === "number" && picks.every(function (l) { return amt(l) === amt(picks[0]); })) {
         // Rien n'est choisi à la place du client : la ligne du détail porte le nom de l'option.
-        var q0 = PR.quote(o, { adults: st.adults, ages: [], addons: addonsOf(o), row: picks[0] });
+        var q0 = PR.quote(o, { adults: st.adults, ages: [], addons: addonsOf(o), qty: st.addonQty, row: picks[0] });
         if (q0) q0.lines = q0.lines.map(function (l) { return [l[0].replace(picks[0], o.label), l[1]]; });
         return q0;
       }
     }
     if (picks.length && !row) return { needRow: true };
-    return PR.quote(o, { adults: st.adults, ages: st.childAges, addons: addonsOf(o), row: row });
+    return PR.quote(o, { adults: st.adults, ages: st.childAges, addons: addonsOf(o), qty: st.addonQty, row: row });
   }
   function unpricedText(u) { return u.length ? "Age " + u.map(function (a) { return a === 0 ? "under 1" : a; }).join(", ") + ": no price on the site for this option, we confirm it on WhatsApp." : ""; }
   function who() {
@@ -307,7 +308,8 @@
     }
 
     var q = quoteOf(o);
-    var est = q && !q.needRow ? q : null;
+    var ageless = !o.counts && st.childAges.some(function (a) { return a === "" || a === null || a === undefined; });
+    var est = q && !q.needRow && !ageless ? q : null;
     $("[data-calc-lbl]", calc).textContent = est ? (est.perBoat ? "Estimated total, the whole boat" : "Estimated total") : "Total";
     $("[data-calc-sum]", calc).hidden = !est;
     if (est) V.odo(odo, est.total);
@@ -315,7 +317,7 @@
     conf.hidden = Boolean(est);
     var over = !q && PR.overTiers ? PR.overTiers(o, st.adults, st.childAges) : 0;
     var full = !q && PR.tooMany ? PR.tooMany(o, st.adults, st.childAges) : 0;
-    conf.textContent = full ? "This boat takes " + o.maxPeople + " people at most." : q && q.needRow ? "Choose a line above to see the total." : over ? "For a group of " + over + ", we confirm the price on WhatsApp." : o.counts ? (o.priceOnRequest ? "We confirm the total on WhatsApp." : "Add who is coming to see the total.") : "We confirm the total on WhatsApp.";
+    conf.textContent = ageless ? "Choose each child's age to see the total." : full ? "This boat takes " + o.maxPeople + " people at most." : q && q.needRow ? "Choose a line above to see the total." : over ? "For a group of " + over + ", we confirm the price on WhatsApp." : o.counts ? (o.priceOnRequest ? "We confirm the total on WhatsApp." : "Add who is coming to see the total.") : "We confirm the total on WhatsApp.";
     $("[data-calc-lines]", calc).innerHTML = est ? est.lines.map(function (l) { return "<li><span>" + V.esc(l[0]) + "</span><span>" + V.thb(l[1]) + "</span></li>"; }).join("") : "";
     var un = $("[data-calc-unpriced]", calc);
     un.hidden = !(est && est.unpriced.length);
@@ -326,6 +328,7 @@
     ce.textContent = cash ? "Plus the " + o.cash.label.toLowerCase() + ", in cash on the day: " + cash.text + "." : "";
 
     $$("[data-book-sel]").forEach(function (b) { b.setAttribute("data-book", o.id); });
+    drawWhen();
     // Journées : celle de l'option choisie et les blocs communs ; une option sans journée n'en montre aucune autre
     // (data-off, lu par la partie 4, qui choisit aussi entre deux journées des mêmes options).
     // Les faits et les photos de la sortie restent ; la section disparaît seulement s'il ne reste rien.

@@ -139,6 +139,7 @@ function catalogEntry(p, kind) {
     slug: p.slug, kind, name: p.name, url: p.url, page: host + p.url, refPrefix: p.refPrefix || "",
     fullDay: fact(p, "Duration") === "Full day",
     season: view.seasonMonths(p) && fact(p, "Season") !== "All year" ? { text: fact(p, "Season"), months: view.seasonMonths(p) } : null,
+    ...(book.pickupFrom ? { pickupFrom: book.pickupFrom } : {}),
     from: view.price(p) ? view.price(p).amount : "",
     // Sous-variantes (créneau, cours, karts…) : la liste de sorties les fait choisir comme la feuille. Lignes de prix
     // brutes et frais en espèces de chaque option (vp.bookingOf) : la liste calcule le même total estimé que la feuille.
@@ -147,7 +148,7 @@ function catalogEntry(p, kind) {
       .map((o) => {
         const b = book.options.find((x) => x.id === o.id) || {};
         return { id: o.id, title: o.title, rows: o.rows, ...(b.product ? { product: b.product } : {}), ...(b.productId ? { productId: b.productId } : {}), ...vp.formOf(p, (p.options || []).find((x) => x.id === o.id) || {}),
-          prices: b.prices || [], ...(b.maxPeople ? { maxPeople: b.maxPeople } : {}), ...(b.priceOnRequest ? { priceOnRequest: true } : {}), ...("cash" in b ? { cash: b.cash } : {}), ...(b.feesToConfirm ? { feesToConfirm: true } : {}), ...("people" in b ? { people: b.people } : {}) };
+          prices: b.prices || [], ...(b.maxPeople ? { maxPeople: b.maxPeople } : {}), ...(b.priceOnRequest ? { priceOnRequest: true } : {}), ...("cash" in b ? { cash: b.cash } : {}), ...(b.todayUntil ? { todayUntil: b.todayUntil } : {}), ...(b.feesToConfirm ? { feesToConfirm: true } : {}), ...("people" in b ? { people: b.people } : {}) };
       }),
     compare
   };
@@ -405,6 +406,22 @@ module.exports = async function () {
     seo: { title: "Koh Lanta Tours: Boat Trips and Activities | Secret Travel", metaDescription: "All the boat trips and activities we book on Koh Lanta, with prices: 4 Islands, Koh Rok, Phi Phi, mangrove rafts, kayaks, diving and elephants." },
     h1: "Boat trips and activities on Koh\u00a0Lanta",
     lead: "Each trip with its price.",
+    // Les sorties du groupe « mangroves » (le lien du menu arrive ici) : ce qu'on veut faire, puis la sortie et son prix
+    // (audit UX du 15.12.2026). Les phrases reprennent l'accroche de chaque carte ; le prix vient de la carte.
+    chooser: {
+      title: "Mangroves and kayaks: find your trip",
+      rows: [
+        ["Paddle through the mangrove", "mangrove-kayaking"],
+        ["See the mangrove from a longtail, without paddling", "mangroves"],
+        ["Paddle into a sea cave", "kayak"],
+        ["Kayak at sunset and see glowing plankton", "sunset-mangrove-kayak"],
+        ["A private longtail, a barbecue, then a night kayak", "sunset-plankton-kayak"],
+        ["A private longtail until sunset", "sunset-longtail-half-day"],
+        ["Sunrise on a raft, breakfast on board", "sunrise-raft"],
+        ["Sunset on a raft, with or without dinner", "sunset-dinner-raft"],
+        ["Fish from a private wooden raft", "fishing-trip"]
+      ]
+    },
     final: { photo: await photo("hub-final"), title: "Still deciding?", text: "Tell us your dates and a little about your group: ages, what you enjoy, how much time you have. We'll suggest the trips that suit you best.", message: homeData.final.message }
   };
 
@@ -468,7 +485,7 @@ module.exports = async function () {
     catalog,
     home: homeData,
     four: fourData,
-    hub: hubData,
+    hub: { ...hubData, chooser: { ...hubData.chooser, rows: hubData.chooser.rows.map(([want, slug]) => ({ want, trip: bySlug[slug] })) } },
     credits: PHOTOS.filter((p) => p.placeholder).map((p) => ({ usage: p.usage, author: p.author, licence: p.licence, url: p.url, source: p.source }))
   };
 

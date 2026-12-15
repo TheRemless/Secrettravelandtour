@@ -83,9 +83,54 @@
     return kind === "air" ? "Landing time" : kind === "sea" ? "Arrival time" : shared ? "Preferred pickup time" : "Pickup time";
   }
 
-  // Sortie du jour : plus proposée une fois le ramassage commencé (heure du premier ramassage tirée des données, config.pickupFrom).
-  function todayClosed(config, nowTime) {
-    return Boolean(config && config.variant === "tour" && config.pickupFrom && nowTime && nowTime >= config.pickupFrom);
+  // Heure au-delà de laquelle une option ne se réserve plus pour aujourd'hui, toujours tirée des données : la séance ou
+  // le créneau choisi (value.start), sinon l'option (todayUntil), sinon le premier ramassage de la fiche (pickupFrom).
+  // Sans séance choisie (exact faux), la dernière compte : la journée reste ouverte tant qu'il en reste une.
+  function optionCutoff(config, option, state, exact) {
+    var starts = [];
+    (option.choices || []).forEach(function (c) {
+      var v = exact && c.type !== "text" ? choiceValue(state, option, c) : null;
+      if (v) { if (v.start) starts.push(v.start); }
+      else (c.values || []).forEach(function (x) { if (x.start) starts.push(x.start); });
+    });
+    if (starts.length) return starts.sort()[starts.length - 1];
+    return option.todayUntil || config.pickupFrom || "";
+  }
+  function todayCutoff(config, state, exact) {
+    var options = config.options || [];
+    var picked = state && findOption(config, state.option);
+    if (picked) return optionCutoff(config, picked, state, exact);
+    if (!options.length) return config.pickupFrom || "";
+    var all = options.map(function (o) { return optionCutoff(config, o, state || {}, false); });
+    // Une option sans heure écrite reste ouverte : la journée aussi.
+    return all.indexOf("") > -1 ? "" : all.sort()[all.length - 1];
+  }
+  // Sortie du jour : plus proposée une fois son heure passée.
+  function todayClosed(config, nowTime, state, exact) {
+    if (!config || config.variant !== "tour" || !nowTime) return false;
+    var cut = todayCutoff(config, state, exact);
+    return Boolean(cut) && nowTime >= cut;
+  }
+
+  // ---------- Saisons ----------
+  // « Mid-October to mid-May », « 1 Nov – 4 May », « Dec – Apr », « 1 November to 15 April » : bornes « MM-JJ ».
+  // Mois seul : du 1er à la fin du mois ; « mid- » : le 15. Texte illisible : aucune borne, rien n'est refusé.
+  var SEASON_RE = /(?:(\d{1,2}) +)?(mid-)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]* *(?:–|-|to) *(?:(\d{1,2}) +)?(mid-)?(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)/i;
+  function seasonRange(text) {
+    var m = SEASON_RE.exec(String(text || "").replace(/\u00a0/g, " "));
+    if (!m) return null;
+    var month = function (name) { var i = MONTHS.map(function (x) { return x.toLowerCase(); }).indexOf(name.toLowerCase()) + 1; return (i < 10 ? "0" : "") + i; };
+    var day = function (d, mid, fallback) { return d ? (d.length < 2 ? "0" + d : d) : mid ? "15" : fallback; };
+    return { from: month(m[3]) + "-" + day(m[1], m[2], "01"), to: month(m[6]) + "-" + day(m[4], m[5], "31") };
+  }
+  function inSeason(text, iso) {
+    var r = seasonRange(text);
+    if (!r || !iso) return true;
+    var md = iso.slice(5);
+    return r.from <= r.to ? md >= r.from && md <= r.to : md >= r.from || md <= r.to;
+  }
+  function seasonError(name, text) {
+    return name + " runs " + String(text).replace(/\u00a0/g, " ").replace(/^Mid-/, "mid-") + ". Pick a date in that season.";
   }
 
   function clean(value) {
@@ -312,7 +357,7 @@
     (option.choices || []).forEach(function (ch) { var v = choiceValue(state, option, ch); if (v && v.row) row = v.row; });
     var picks = (option.choices || []).some(function (ch) { return (ch.values || []).some(function (v) { return v.row; }); });
     if (picks && !row) return null;
-    var q = PRICE.quote(option, { adults: state.adults, ages: state.childAges, addons: addonsOf(option, state.addons), row: row });
+    var q = PRICE.quote(option, { adults: state.adults, ages: state.childAges, addons: addonsOf(option, state.addons), qty: state.addonQty, row: row });
     return q && !q.unpriced.length ? q : null;
   }
   // Le prix dépend d'un choix pas encore fait (karts à zéro, cours ou site non choisi) : rien à annoncer encore.
@@ -419,6 +464,11 @@
     return n > 0 ? "about " + n + (n === 1 ? " hour" : " hours") : "not sure";
   }
 
+  // Trajet vers un aéroport (et pas depuis un aéroport) : l'heure du vol permet à l'équipe de vérifier l'heure de prise en charge.
+  function departingFlight(config, state) {
+    return Boolean(config && config.variant === "taxi" && !config.dayTrip && !isRound(config, state) && endKind(state.dropoffAt) === "air" && endKind(state.pickupAt) !== "air");
+  }
+
   function routeLabel(config, state) {
     if (config.from && config.to) {
       return state.direction === "back" ? config.to + " to " + config.from : config.from + " to " + config.to;
@@ -464,6 +514,7 @@
       if (slot) lines.push("Departure: " + slot.label);
       else if (clean(state.time)) lines.push((config.shared ? "Preferred pickup time: " : "Pickup time: ") + clean(state.time) + (kind === "air" ? " (landing)" : kind === "sea" ? " (arrival)" : ""));
       if (kind && clean(state.flight)) lines.push("Flight or ferry: " + clean(state.flight));
+      if (departingFlight(config, state) && clean(state.flightOut)) lines.push("Flight departs: " + clean(state.flightOut));
       lines.push("Guests: " + guestsLine(state.adults, state.childAges));
       if (state.childSeats > 0 && (state.childAges || []).length) lines.push("Child seats: " + state.childSeats);
       if (state.bags > 0) lines.push("Bags: " + state.bags);
@@ -508,7 +559,7 @@
       // Les compteurs de l'option (pilotes, karts) disent déjà qui vient : pas de seconde ligne « Guests ».
       if (!(option && option.counts)) lines.push("Guests: " + guestsLine(state.adults, state.childAges));
       var extras = addonsOf(option, state.addons);
-      if (extras.length) lines.push("Extras: " + extras.join(", "));
+      if (extras.length) lines.push("Extras: " + extrasText(extras, state));
       if (clean(state.pickup)) lines.push("Pickup: " + clean(state.pickup));
     }
 
@@ -536,6 +587,15 @@
     return addons.filter(function (a) { return labels.indexOf(a) > -1; });
   }
 
+  // Point-virgule : des libellés contiennent des virgules. Le nombre n'est dit que s'il ne vaut pas pour tout le groupe.
+  function extrasText(extras, state) {
+    var people = (state.adults || 0) + (state.childAges || []).length;
+    return extras.map(function (label) {
+      var n = (state.addonQty || {})[label];
+      return n > 0 && n < people ? n + " × " + label : label;
+    }).join("; ");
+  }
+
   // Liste de sorties (design v4) : un seul message pour plusieurs sorties, classées par jour, le total de chaque sortie
   // et celui de la liste. catalog : { slug: { name, options: [{id, title, rows}] } } ;
   // list : { items: [{slug, option, date, addons}], adults, childAges, pickup, firstName, lastName, phoneCode, phoneOther, phone }.
@@ -560,7 +620,7 @@
       lines.push(((option && option.product) || p.name) + (option ? " – " + option.title : (p.options || []).length > 1 ? " – option to choose" : ""));
       choiceLines(option, it).forEach(function (l) { lines.push(l); });
       var extras = addonsOf(option, it.addons);
-      if (extras.length) lines.push("Extras: " + extras.join(", "));
+      if (extras.length) lines.push("Extras: " + extrasText(extras, { adults: list.adults, childAges: list.childAges, addonQty: it.addonQty }));
       // Total estimé de la sortie, calculé comme dans la feuille (groupe de la liste, sous-choix et suppléments) ; sinon son prix.
       var st = tripState(list, it), q = option && PRICE && Array.isArray(option.prices) ? quoteOf(option, st) : null;
       var sum = option ? priceSummary(option, st) : "";
@@ -574,12 +634,12 @@
 
   // État d'une sortie de la liste, dans la forme de la feuille : le groupe est celui de la liste.
   function tripState(list, it) {
-    return { adults: list.adults, childAges: list.childAges || [], addons: it.addons || [], choices: it.choices || {}, counts: it.counts || {}, option: it.option };
+    return { adults: list.adults, childAges: list.childAges || [], addons: it.addons || [], addonQty: it.addonQty || {}, choices: it.choices || {}, counts: it.counts || {}, option: it.option };
   }
 
   // Liste de sorties : rien ne part tant qu'une sortie n'a pas sa date, et son option quand la fiche en a
   // plusieurs. Renvoie { items: { id: { option?, date? } }, ages: { i: texte }, pickup?, firstName?, lastName?, phone? } ; vide si tout va.
-  function validateTripList(catalog, list, today) {
+  function validateTripList(catalog, list, today, nowTime) {
     var out = { items: {}, ages: {} };
     var n = 0;
     (list.items || []).forEach(function (it) {
@@ -590,6 +650,12 @@
       if (!it.date) e.date = "Pick a date for " + p.name + ".";
       else if (today && it.date < today) e.date = "That date has passed.";
       var option = findOption(p, it.option) || ((p.options || []).length === 1 ? p.options[0] : null);
+      // Mêmes règles que la feuille : heure du jour passée, sortie hors de sa saison.
+      var cfg = { variant: "tour", options: p.options, pickupFrom: p.pickupFrom };
+      var st = { option: option ? option.id : "", choices: it.choices || {} };
+      if (!e.date && today && it.date === today && todayClosed(cfg, nowTime, st, true))
+        e.date = todayClosed(cfg, nowTime, st, false) ? "Pickups for " + p.name + " have started today. Pick another date." : "That time has passed today for " + p.name + ". Choose a later one or another day.";
+      if (!e.date && p.season && !inSeason(p.season.text, it.date)) e.date = seasonError(p.name, p.season.text);
       var sub = {};
       validateChoices(option, { choices: it.choices || {}, counts: it.counts || {} }, it.date, sub);
       // Message de deux phrases (jour d'un cours) : le nom de la sortie en tête, sinon la parenthèse suit la seconde phrase.
@@ -615,6 +681,11 @@
       (byDate[it.date] = byDate[it.date] || []).push(p.name);
     });
     return Object.keys(byDate).sort().filter(function (d) { return byDate[d].length > 1; }).map(function (d) { return { date: d, names: byDate[d] }; });
+  }
+
+  // Un enfant dont l'âge n'est pas encore choisi.
+  function missingAge(state) {
+    return (state.childAges || []).some(function (a) { return a === "" || a === null || a === undefined; });
   }
 
   function thb(n) {
@@ -800,10 +871,22 @@
     var date = resolveDate(state.dateChoice, state.dateOther, state.today);
     if (!date) errors.date = "Pick a date.";
     else if (date < state.today) errors.date = "That date has passed.";
-    else if (date === state.today && todayClosed(config, state.nowTime)) errors.date = "Pickups for today have started. Choose tomorrow or another day.";
+    else if (date === state.today && todayClosed(config, state.nowTime, state, true))
+      errors.date = todayClosed(config, state.nowTime, state, false) ? "Pickups for today have started. Choose tomorrow or another day."
+        : "That time has passed for today. Choose a later one or another day.";
+    else if (config.variant === "tour" && config.season && !inSeason(config.season, date)) errors.date = seasonError(config.product, config.season);
     else if (config.variant === "speedboat" && date === state.today && state.nowTime) {
       var gone = findDeparture(findRoute(config, state.route), state.departure);
       if (gone && /^\d{2}:\d{2}$/.test(gone.time) && gone.time <= state.nowTime) errors.date = "That boat has left for today. Choose another departure or another day.";
+    }
+    // Bateaux saisonniers : chaque départ porte sa saison, à l'aller comme au retour.
+    if (config.variant === "speedboat") {
+      var sroute = findRoute(config, state.route);
+      var sdep = findDeparture(sroute, state.departure);
+      if (!errors.date && date && sdep && sdep.season && !inSeason(sdep.season, date)) errors.date = "That boat runs " + String(sdep.season).replace(/\u00a0/g, " ") + ". Choose another departure or another date.";
+      var rdep = sroute && findDeparture(findRoute(config, sroute.back), state.returnDeparture);
+      if (!errors.returnTrip && state.tripType === "return" && state.returnDate && rdep && rdep.season && !inSeason(rdep.season, state.returnDate))
+        errors.returnTrip = "That boat runs " + String(rdep.season).replace(/\u00a0/g, " ") + ". Choose another boat or another date.";
     }
 
     if (config.variant === "tour") validateChoices(findOption(config, state.option), state, date, errors);
@@ -891,7 +974,7 @@
     return {
       option: "", dateChoice: "", dateOther: "", adults: 2, childAges: [], pickup: "", firstName: "", lastName: "", phoneCode: "", phoneOther: "", phone: "",
       vehicle: "", dateFrom: "", dateTo: "",
-      direction: "out", time: "", slot: "", flight: "", bags: 0, childSeats: 0, pickupAt: "", dropoffAt: "", addons: [], stops: [""],
+      addonQty: {}, direction: "out", time: "", slot: "", flight: "", flightOut: "", bags: 0, childSeats: 0, pickupAt: "", dropoffAt: "", addons: [], stops: [""],
       ride: "oneway", plan: "", hours: "",
       route: "", departure: "", tripType: "", returnDate: "", returnDeparture: "", returnTime: "",
       choices: {}, counts: {}, timeFrom: "", timeTo: "", vehicles: 1
@@ -1086,7 +1169,7 @@
     }
 
     function fillForm() {
-      ["dateOther", "pickup", "firstName", "lastName", "phoneOther", "phone", "time", "flight", "pickupAt", "dropoffAt", "plan", "hours", "vehicle", "dateFrom", "dateTo", "timeFrom", "timeTo", "returnDate", "returnTime"].forEach(function (k) {
+      ["dateOther", "pickup", "firstName", "lastName", "phoneOther", "phone", "time", "flight", "flightOut", "pickupAt", "dropoffAt", "plan", "hours", "vehicle", "dateFrom", "dateTo", "timeFrom", "timeTo", "returnDate", "returnTime"].forEach(function (k) {
         var el = field(k);
         if (el && typeof el.value === "string") el.value = state[k] || "";
       });
@@ -1128,7 +1211,7 @@
 
     // Aujourd'hui n'est proposé que si on peut encore l'être : une sortie dont le ramassage a commencé passe à demain.
     function dateUI() {
-      var closed = todayClosed(config, bangkokTime(new Date()));
+      var closed = todayClosed(config, bangkokTime(new Date()), state, false);
       Array.prototype.forEach.call(form.querySelectorAll('input[name="dateChoice"][value="today"]'), function (r) {
         r.closest("label").hidden = closed;
         var box = r.closest(".choice");
@@ -1153,6 +1236,14 @@
         pl.textContent = away ? "Hotel in " + opt.departure : pl.getAttribute("data-label");
         ph.textContent = away ? "We pick you up at your hotel in " + opt.departure + "." : ph.getAttribute("data-hint");
       }
+      var people = (state.adults || 0) + (state.childAges || []).length;
+      Array.prototype.forEach.call(form.querySelectorAll("[data-qty-box]"), function (box) {
+        var label = box.getAttribute("data-qty-box");
+        box.hidden = !((state.addons || []).indexOf(label) > -1 && people > 1);
+        var input = box.querySelector("input");
+        input.max = Math.max(1, people);
+        input.value = Math.max(1, Math.min(people, (state.addonQty || {})[label] || people));
+      });
       var adv = form.querySelector("[data-advice]");
       if (adv) {
         var young = opt && opt.advice && (state.childAges || []).some(function (a) { return a !== "" && a !== null && Number(a) < opt.advice.under; });
@@ -1164,20 +1255,30 @@
       var tot = dialog.querySelector("[data-total]"), sum = dialog.querySelector("[data-sum]");
       var q = opt ? quoteOf(opt, state) : null, cash = opt ? parkCash(config, state) : null;
       var priced = Boolean(opt) && !pendingPrice(opt, state);
+      // Un âge manquant : le total ne compterait que les autres. On le dit au lieu d'annoncer un chiffre trop bas.
+      var ageless = Boolean(opt) && !opt.counts && missingAge(state);
+      if (config.variant === "taxi" && sum) {
+        var from = config.priceNote && !isRound(config, state) ? config.priceNote : "";
+        sum.hidden = false;
+        sum.querySelector("[data-sum-total]").textContent = from || "Price confirmed on WhatsApp";
+        var line = sum.querySelector("[data-sum-cash]");
+        line.hidden = !from;
+        line.textContent = from ? "Cash to the driver. We confirm the price on WhatsApp." : "";
+      }
       if (tot) {
         tot.hidden = !priced;
         tot.innerHTML = "";
         if (priced) {
           var k = doc.createElement("span"), b = doc.createElement("b");
-          k.textContent = q ? "Estimated total" : "Total";
-          b.textContent = q ? thb(q.total) : "Confirmed on WhatsApp";
+          k.textContent = q && !ageless ? "Estimated total" : "Total";
+          b.textContent = ageless ? "Choose each age" : q ? thb(q.total) : "Confirmed on WhatsApp";
           tot.appendChild(k); tot.appendChild(b);
         }
       }
-      if (sum) {
+      if (sum && config.variant !== "taxi") {
         sum.hidden = !priced;
         var st = sum.querySelector("[data-sum-total]"), sc = sum.querySelector("[data-sum-cash]");
-        if (st) st.textContent = priced ? (q ? "Estimated total " + thb(q.total) : "Total confirmed on WhatsApp") : "";
+        if (st) st.textContent = priced ? (ageless ? "Choose each child's age to see the total" : q ? "Estimated total " + thb(q.total) : "Total confirmed on WhatsApp") : "";
         // À qui se paie ce cash quand les données le disent (« Cash, paid to the ranger on the island ») : l'aperçu qui
         // l'affichait n'existe plus (16.11.2026).
         // Même règle que l'ancien aperçu : la note de la fiche vaut pour ses propres frais (même libellé), pas pour ceux d'une option.
@@ -1317,6 +1418,8 @@
       }
       var tl = form.querySelector("[data-time-label]");
       if (tl) tl.textContent = timeLabel(kind, config.shared);
+      var out = form.querySelector("[data-flight-out]");
+      if (out) out.hidden = !departingFlight(config, state);
     }
 
     function readNumber(el, min, max) {
@@ -1329,7 +1432,9 @@
       var name = el.name;
       if (!name) return;
       var opt = el.getAttribute && el.getAttribute("data-opt");
-      if (opt && /^c-/.test(name)) { if (el.type !== "radio" || el.checked) state.choices[opt + "/" + el.getAttribute("data-choice")] = el.value; }
+      var qtyFor = el.getAttribute && el.getAttribute("data-qty");
+      if (qtyFor) { state.addonQty = state.addonQty || {}; state.addonQty[qtyFor] = readNumber(el, 1, 60); }
+      else if (opt && /^c-/.test(name)) { if (el.type !== "radio" || el.checked) state.choices[opt + "/" + el.getAttribute("data-choice")] = el.value; }
       else if (opt && /^n-/.test(name)) state.counts[opt + "/" + el.getAttribute("data-row")] = readNumber(el, 0, 20);
       else if (opt && /^x-/.test(name)) {
         state.addons = (state.addons || []).filter(function (a) { return a !== el.value; });
@@ -1395,7 +1500,7 @@
       if (el.name === "route") { showDepartures(); setRadio("departure", state.departure); clearError("departure"); showReturn(); }
       if (el.name === "tripType") { showReturn(); clearError("returnTrip"); }
       if (el.name === "returnDate" || el.name === "returnDeparture" || el.name === "returnTime") clearError("returnTrip");
-      if (el.name === "option") fillChoices();
+      if (el.name === "option") { fillChoices(); dateUI(); clearError("date"); }
       if (el.name === "phoneCode") showPhoneOther();
       // Numéro collé ou rempli avec son indicatif : la liste suit, pour que l'écran dise la même chose que le message.
       if (el.name === "phone" && dialFromNumber(state.phone) && field("phoneCode")) {
@@ -1438,6 +1543,10 @@
       var next = Math.max(min, Math.min(max, (parseInt(input.value, 10) || 0) + Number(btn.getAttribute("data-step"))));
       input.value = next;
       onChange(input);
+      // Lecteur d'écran : le focus reste sur − ou +, la nouvelle valeur est dite ici.
+      var live = form.querySelector("[data-live]");
+      var lab = input.labels && input.labels[0];
+      if (live) live.textContent = (lab ? clean(lab.firstChild.textContent) + ": " : "") + input.value;
     });
 
     function errorEl(key) { return dialog.querySelector("#book-e-" + key); }
@@ -1554,6 +1663,8 @@
       dialog.setAttribute("data-at-step", String(at + 1));
       var body = form.querySelector(".sheet-body");
       if (body) body.scrollTop = 0;
+      // Écran bas (paysage) : l'écran entier de la feuille défile, pied compris ; l'étape suivante repart du haut.
+      if (screens.form) screens.form.scrollTop = 0;
       if (focus && progress && !progress.hidden) progress.focus();
     }
     function stepCheck(errors) {
@@ -1586,6 +1697,7 @@
       dialog.scrollTop = 0;
       var body = dialog.querySelector(".sheet-body");
       if (body) body.scrollTop = 0;
+      if (screens[name]) screens[name].scrollTop = 0;
     }
 
     // Touche Entrée dans un champ (« Done » ou « Next » du clavier du téléphone) : elle ferme le clavier ou passe au champ
@@ -1618,9 +1730,30 @@
       try { win = window.open(url, "_blank"); } catch (x) { win = null; }
       if (!win) { window.location.href = url; return; }
       try { win.opener = null; } catch (x) { /* fenêtre d'une autre origine */ }
+      // « Add the way back » : une seule fois, pour un aller dont les deux bouts sont connus.
+      var more = dialog.querySelector("[data-return-leg]");
+      if (more) more.hidden = wayBack || isRound(config, state) || !clean(state.pickupAt) || !clean(state.dropoffAt);
       show("done");
       // Ordinateur : QR code du message sur l'écran final, pour qui n'avait pas WhatsApp (wa-qr.js, absent des tests).
       if (window.STT_WAQR) window.STT_WAQR.doneScreen(dialog.querySelector("[data-waqr-done]"), url);
+    });
+
+    // Le retour part comme une seconde demande, au format que Gestion lit : les bouts s'échangent, le groupe et les
+    // coordonnées restent, seuls la date, l'heure et le vol sont à redonner.
+    var wayBack = false;
+    var backLeg = dialog.querySelector("[data-way-back]");
+    if (backLeg) backLeg.addEventListener("click", function () {
+      wayBack = true;
+      var p = state.pickupAt; state.pickupAt = state.dropoffAt; state.dropoffAt = p;
+      if (config.from && config.to) { state.direction = state.direction === "back" ? "out" : "back"; lastDirection = state.direction; }
+      state.dateChoice = state.dateOther = state.time = state.slot = state.flight = state.flightOut = "";
+      fillForm();
+      showErrors({});
+      show("form");
+      goStep(liveSteps()[0], false);
+      var head = screens.form.querySelector("[data-focus]");
+      if (head) head.focus();
+      save();
     });
 
     // « Add to my trip list » : option, date et voyageurs suffisent ; l'hôtel, le nom et le numéro se donnent dans la liste.
@@ -1633,7 +1766,7 @@
       if (Object.keys(errors).length) { stepErrors(stepCheck(errors)); return; }
       emit("stt-trip-add", {
         slug: config.productId, option: state.option, date: resolveDate(state.dateChoice, state.dateOther, state.today),
-        adults: state.adults, childAges: state.childAges, addons: state.addons || [],
+        adults: state.adults, childAges: state.childAges, addons: state.addons || [], addonQty: state.addonQty || {},
         // Karts, ATV : les compteurs disent qui vient, la feuille n'a pas de groupe à donner à la liste.
         counted: Boolean((findOption(config, state.option) || {}).counts),
         choices: state.choices || {}, counts: state.counts || {}
@@ -1670,7 +1803,20 @@
       if (dialog.hasAttribute("data-dragged")) { dialog.removeAttribute("data-dragged"); return; }
       if (e.target === dialog) close();
     });
+    // Retour (bouton ou geste) feuille ouverte : une entrée d'historique posée à l'ouverture, retirée à la fermeture.
+    // Page rechargée feuille ouverte : l'entrée posée avant le rechargement ne désigne plus rien.
+    try { if (window.history.state && window.history.state.sttSheet) window.history.replaceState(null, ""); } catch (e) { /* historique indisponible */ }
+    var backing = false; // notre propre history.back() en cours : son popstate ne ferme pas une feuille rouverte entre-temps
+    window.addEventListener("popstate", function () {
+      if (backing) {
+        backing = false;
+        if (dialog.open) { try { window.history.pushState({ sttSheet: true }, ""); } catch (e) { /* historique indisponible */ } }
+        return;
+      }
+      if (dialog.open) dialog.close();
+    });
     dialog.addEventListener("close", function () {
+      try { if (window.history.state && window.history.state.sttSheet) { backing = true; window.history.back(); } } catch (e) { /* historique indisponible */ }
       doc.documentElement.classList.remove("sheet-open");
       markOptions(true);
       if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
@@ -1693,6 +1839,7 @@
     var lastTrigger = null, openedBy = "other";
     function open(optionId, trigger, auto) {
       lastTrigger = trigger || null;
+      wayBack = false;
       var spot = trigger && trigger.closest ? trigger.closest("[data-track]") : null;
       openedBy = auto ? "auto" : (spot && spot.getAttribute("data-track")) || "other";
       state = emptyState(config);
@@ -1722,6 +1869,7 @@
       markOptions();
       doc.documentElement.classList.add("sheet-open");
       dialog.showModal();
+      try { if (!(window.history.state && window.history.state.sttSheet)) window.history.pushState({ sttSheet: true }, ""); } catch (e) { /* historique indisponible */ }
       // Quel bouton a ouvert la feuille : son emplacement (data-track) ; « auto » pour une ouverture par le code
       // (anciens liens /taxi/?from=…, vip-taxi.js), sans clic du visiteur.
       emit("stt-book-open", { product_id: config.productId || "", product_type: productType(config), cta: openedBy });
@@ -1786,6 +1934,9 @@
     hoursText: hoursText,
     timeLabel: timeLabel,
     todayClosed: todayClosed,
+    todayCutoff: todayCutoff,
+    seasonRange: seasonRange,
+    inSeason: inSeason,
     bangkokTime: bangkokTime,
     mount: mount
   };

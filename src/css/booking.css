@@ -188,12 +188,19 @@ html.sheet-open { overflow: hidden; }
 .sheet-note { margin: var(--s1) 0; font-size: var(--t2); line-height: var(--l2); color: var(--sheet-mute); }
 
 /* Ligne sous « Send on WhatsApp » : ce qui se passe à l'appui, en petit et centrée sous le bouton. */
+[data-qty-box] { margin: var(--s1) 0 var(--s2) 34px; }
+[data-qty-box][hidden] { display: none; }
+[data-qty-box] .count label { font-weight: 400; }
+.sheet-cancel a, .sheet-foot .sheet-note a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
 .sheet-note--send { margin: var(--s1) 0 0; text-align: center; text-wrap: balance; }
 
 .done-text p { margin: 0 0 var(--s2); }
 .sheet-link { justify-self: center; min-height: 44px; padding: 0 var(--s2); border: 0; background: transparent; color: var(--sheet-ink); font: 700 var(--t2)/1 var(--sheet-text); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; }
 .done-num { display: inline; padding-block: 12px; font-weight: 700; white-space: nowrap; color: inherit; }
 /* QR code du message sur l'écran final, ordinateur seulement (wa-qr.js remplit l'emplacement et retire hidden). */
+.done-back { margin: 0 0 var(--s3, 16px); padding: var(--s2, 12px); border-radius: var(--r, 12px); background: var(--sheet-soft); }
+.done-back[hidden] { display: none; }
+.done-back .sheet-btn { width: 100%; }
 .done-qr { display: flex; flex-direction: column; align-items: center; gap: var(--s2, 12px); margin: var(--s2, 12px) 0 var(--s3, 16px); padding: var(--s3, 16px); border: 1px solid var(--sheet-rule); border-radius: var(--r, 12px); background: var(--sheet-soft); text-align: center; }
 .done-qr[hidden] { display: none; }
 .done-qr__code { flex: none; max-width: 100%; padding: 8px; background: #fff; border-radius: 8px; box-sizing: border-box; }
