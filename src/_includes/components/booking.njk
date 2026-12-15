@@ -371,6 +371,8 @@
         {#- Total estimé et cash du parc (excursions) ou prix d'appel du trajet (transferts), relus avant l'envoi (booking.js, optionUI). -#}
         <div class="sheet-sum" data-sum hidden><p class="sheet-sum__total" data-sum-total></p><p class="sheet-sum__cash" data-sum-cash hidden></p></div>
         {%- endif %}
+        {#- Annulation relue avant l'envoi (audit UX du 15.12.2026) ; nouvel onglet, la saisie reste. -#}
+        <p class="sheet-note sheet-cancel">{% if cfg.cancellation %}<strong>Cancellation.</strong> {{ cfg.cancellation }} {% endif %}<a href="/cancellation/" target="_blank" rel="noopener">All cancellation rules</a></p>
         <p class="sheet-note sheet-note--send" id="book-send-note">WhatsApp opens with your message. Check it, then tap Send.</p>
         {%- if cfg.tripList %}
         <button class="sheet-link sheet-link--trip" type="button" data-trip data-track="sheet" data-track-cta="add_to_trip_list">Add to my trip list</button>

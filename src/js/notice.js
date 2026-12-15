@@ -253,6 +253,8 @@
     function height() {
       var box = doc.querySelector(".site-notice--top");
       var h = box ? Math.round(box.getBoundingClientRect().height) : 0;
+      // Le bandeau cookies (consent.js) se repose au-dessus de l'annonce du bas quand elle arrive, change ou part.
+      if (typeof CustomEvent === "function") doc.dispatchEvent(new CustomEvent("stt-notice"));
       doc.documentElement.style.setProperty("--notice-h", h + "px");
       if (!box || !box.classList.contains("is-open")) { try { sessionStorage.setItem(HKEY, JSON.stringify({ w: window.innerWidth, h: h })); } catch (e) { /* stockage indisponible */ } }
     }

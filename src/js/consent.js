@@ -210,11 +210,12 @@
     raf = 0;
     if (!box || !box.classList.contains("is-on") || box.classList.contains("cb--modal")) return;
     var r = box.getBoundingClientRect(), h = window.innerHeight, up = 0;
-    Array.prototype.forEach.call(document.querySelectorAll(".dock, .vbar, .site-notice--bottom, .tl-dock, .tabbar"), function (el) {
-      var q = el.getBoundingClientRect();
-      if (!q.height || q.top >= h || q.bottom < h - 2 || q.right <= r.left || q.left >= r.right) return;
-      up = Math.max(up, Math.ceil(h - q.top));
-    });
+    // Du plus bas au plus haut : une barre posée sur une autre (l'annonce sur la barre VIP) compte aussi.
+    Array.prototype.map.call(document.querySelectorAll(".dock, .vbar, .site-notice--bottom, .tl-dock, .tabbar"), function (el) { return el.getBoundingClientRect(); })
+      .sort(function (a, b) { return b.bottom - a.bottom; }).forEach(function (q) {
+        if (!q.height || q.top >= h || q.bottom < h - up - 2 || q.right <= r.left || q.left >= r.right) return;
+        up = Math.max(up, Math.ceil(h - q.top));
+      });
     box.style.setProperty("--cb-b", up + "px");
   }
   function askLift() { if (!raf) raf = requestAnimationFrame(lift); }
@@ -224,6 +225,8 @@
     window[m]("scroll", askLift, { passive: true });
     window[m]("resize", askLift);
     document[m]("transitionend", askLift, true);
+    // L'annonce de Gestion arrive après la réponse du serveur : notice.js le signale.
+    document[m]("stt-notice", askLift);
   }
   function build() {
     if (box) return box;

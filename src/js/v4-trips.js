@@ -23,7 +23,12 @@
   var cat = null, last = null, copied = [];
 
   function close() { if (dlg.open) dlg.close(); }
-  dlg.addEventListener("close", function () { document.documentElement.classList.remove("sheet-open"); if (last && last.focus && document.contains(last)) last.focus(); });
+  dlg.addEventListener("close", function () {
+    // Même règle que la feuille : le retour du téléphone ferme la liste sans quitter la page.
+    try { if (history.state && history.state.sttTrips) history.back(); } catch (e) { /* historique indisponible */ }
+    document.documentElement.classList.remove("sheet-open"); if (last && last.focus && document.contains(last)) last.focus();
+  });
+  addEventListener("popstate", function () { if (dlg.open) dlg.close(); });
   dlg.addEventListener("click", function (e) {
     if (dlg.hasAttribute("data-dragged")) { dlg.removeAttribute("data-dragged"); if (e.target === dlg) return; }
     if (e.target === dlg || e.target.closest("[data-close]")) close();
@@ -108,7 +113,7 @@
     // Champ piège (contrat demandes-site) : hors de l'écran, rempli par les robots, jamais dans le message.
     foot.innerHTML = '<div class="hp" aria-hidden="true"><label for="tl-website">Website</label><input data-clarity-mask="True" id="tl-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>' +
       '<p class="err trips__miss" role="alert" data-tmiss hidden></p><a class="sheet-btn" href="#" target="_blank" rel="noopener" data-tsend data-track="trip_list">' + ICON.wa + "<span>" + (l.items.length === 1 ? "Send this trip on WhatsApp" : "Send the " + l.items.length + " trips in one message") + "</span></a>" +
-      '<p class="sheet-note">Nothing is booked until we confirm.</p>';
+      '<p class="sheet-note">Nothing is booked until we confirm. <a href="/cancellation/" target="_blank" rel="noopener">Cancellation rules</a></p>';
     message();
     if (focusId) { var f = document.getElementById(focusId); if (f) f.focus(); }
   }
@@ -334,7 +339,10 @@
         cat = c;
         render();
         document.documentElement.classList.add("sheet-open");
-        if (!dlg.open) dlg.showModal();
+        if (!dlg.open) {
+          dlg.showModal();
+          try { if (!(history.state && history.state.sttTrips)) history.pushState({ sttTrips: true }, ""); } catch (e) { /* historique indisponible */ }
+        }
         $("#trips-h").focus();
       });
     }

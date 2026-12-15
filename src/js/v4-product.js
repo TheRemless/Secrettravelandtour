@@ -307,7 +307,8 @@
     }
 
     var q = quoteOf(o);
-    var est = q && !q.needRow ? q : null;
+    var ageless = !o.counts && st.childAges.some(function (a) { return a === "" || a === null || a === undefined; });
+    var est = q && !q.needRow && !ageless ? q : null;
     $("[data-calc-lbl]", calc).textContent = est ? (est.perBoat ? "Estimated total, the whole boat" : "Estimated total") : "Total";
     $("[data-calc-sum]", calc).hidden = !est;
     if (est) V.odo(odo, est.total);
@@ -315,7 +316,7 @@
     conf.hidden = Boolean(est);
     var over = !q && PR.overTiers ? PR.overTiers(o, st.adults, st.childAges) : 0;
     var full = !q && PR.tooMany ? PR.tooMany(o, st.adults, st.childAges) : 0;
-    conf.textContent = full ? "This boat takes " + o.maxPeople + " people at most." : q && q.needRow ? "Choose a line above to see the total." : over ? "For a group of " + over + ", we confirm the price on WhatsApp." : o.counts ? (o.priceOnRequest ? "We confirm the total on WhatsApp." : "Add who is coming to see the total.") : "We confirm the total on WhatsApp.";
+    conf.textContent = ageless ? "Choose each child's age to see the total." : full ? "This boat takes " + o.maxPeople + " people at most." : q && q.needRow ? "Choose a line above to see the total." : over ? "For a group of " + over + ", we confirm the price on WhatsApp." : o.counts ? (o.priceOnRequest ? "We confirm the total on WhatsApp." : "Add who is coming to see the total.") : "We confirm the total on WhatsApp.";
     $("[data-calc-lines]", calc).innerHTML = est ? est.lines.map(function (l) { return "<li><span>" + V.esc(l[0]) + "</span><span>" + V.thb(l[1]) + "</span></li>"; }).join("") : "";
     var un = $("[data-calc-unpriced]", calc);
     un.hidden = !(est && est.unpriced.length);

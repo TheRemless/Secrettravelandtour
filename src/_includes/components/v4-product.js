@@ -333,6 +333,12 @@ function startOf(label) {
   return m ? `${m[1].padStart(2, "0")}:${m[2]}` : "";
 }
 
+// La règle d'annulation de la fiche, relue à la dernière étape de la feuille.
+function cancellationOf(p, site) {
+  const c = view.beforeBook(p, site).find((b) => b.label === "Cancellation");
+  return c ? c.text : "";
+}
+
 function formOf(p, o) {
   const declared = o.choices || o.counts || o.extras;
   const raw = declared ? { choices: o.choices, counts: o.counts, extras: o.extras } : {};
@@ -514,6 +520,7 @@ function bookingOf(p, site) {
   const optional = /^not included/i.test(fact(p, "Transfer"));
   return {
     ...b, tripList: true,
+    ...(cancellationOf(p, site) ? { cancellation: cancellationOf(p, site) } : {}),
     ...(p.displayName ? { title: p.displayName } : {}),
     ...(optional ? { pickupRequired: false, pickupLabel: "Hotel, if you want a transfer", pickupHint: "Optional. The transfer is not included, we quote it on WhatsApp." } : {}),
     options: withForms(p, b.options).map((o) => {

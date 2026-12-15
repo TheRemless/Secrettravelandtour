@@ -674,6 +674,11 @@
     return Object.keys(byDate).sort().filter(function (d) { return byDate[d].length > 1; }).map(function (d) { return { date: d, names: byDate[d] }; });
   }
 
+  // Un enfant dont l'âge n'est pas encore choisi.
+  function missingAge(state) {
+    return (state.childAges || []).some(function (a) { return a === "" || a === null || a === undefined; });
+  }
+
   function thb(n) {
     return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " THB";
   }
@@ -1233,6 +1238,8 @@
       var tot = dialog.querySelector("[data-total]"), sum = dialog.querySelector("[data-sum]");
       var q = opt ? quoteOf(opt, state) : null, cash = opt ? parkCash(config, state) : null;
       var priced = Boolean(opt) && !pendingPrice(opt, state);
+      // Un âge manquant : le total ne compterait que les autres. On le dit au lieu d'annoncer un chiffre trop bas.
+      var ageless = Boolean(opt) && !opt.counts && missingAge(state);
       if (config.variant === "taxi" && sum) {
         var from = config.priceNote && !isRound(config, state) ? config.priceNote : "";
         sum.hidden = false;
@@ -1246,15 +1253,15 @@
         tot.innerHTML = "";
         if (priced) {
           var k = doc.createElement("span"), b = doc.createElement("b");
-          k.textContent = q ? "Estimated total" : "Total";
-          b.textContent = q ? thb(q.total) : "Confirmed on WhatsApp";
+          k.textContent = q && !ageless ? "Estimated total" : "Total";
+          b.textContent = ageless ? "Choose each age" : q ? thb(q.total) : "Confirmed on WhatsApp";
           tot.appendChild(k); tot.appendChild(b);
         }
       }
       if (sum && config.variant !== "taxi") {
         sum.hidden = !priced;
         var st = sum.querySelector("[data-sum-total]"), sc = sum.querySelector("[data-sum-cash]");
-        if (st) st.textContent = priced ? (q ? "Estimated total " + thb(q.total) : "Total confirmed on WhatsApp") : "";
+        if (st) st.textContent = priced ? (ageless ? "Choose each child's age to see the total" : q ? "Estimated total " + thb(q.total) : "Total confirmed on WhatsApp") : "";
         // À qui se paie ce cash quand les données le disent (« Cash, paid to the ranger on the island ») : l'aperçu qui
         // l'affichait n'existe plus (16.11.2026).
         // Même règle que l'ancien aperçu : la note de la fiche vaut pour ses propres frais (même libellé), pas pour ceux d'une option.
@@ -1633,6 +1640,8 @@
       dialog.setAttribute("data-at-step", String(at + 1));
       var body = form.querySelector(".sheet-body");
       if (body) body.scrollTop = 0;
+      // Écran bas (paysage) : l'écran entier de la feuille défile, pied compris ; l'étape suivante repart du haut.
+      if (screens.form) screens.form.scrollTop = 0;
       if (focus && progress && !progress.hidden) progress.focus();
     }
     function stepCheck(errors) {
@@ -1665,6 +1674,7 @@
       dialog.scrollTop = 0;
       var body = dialog.querySelector(".sheet-body");
       if (body) body.scrollTop = 0;
+      if (screens[name]) screens[name].scrollTop = 0;
     }
 
     // Touche Entrée dans un champ (« Done » ou « Next » du clavier du téléphone) : elle ferme le clavier ou passe au champ
@@ -1770,7 +1780,10 @@
       if (dialog.hasAttribute("data-dragged")) { dialog.removeAttribute("data-dragged"); return; }
       if (e.target === dialog) close();
     });
+    // Retour (bouton ou geste) feuille ouverte : une entrée d'historique posée à l'ouverture, retirée à la fermeture.
+    window.addEventListener("popstate", function () { if (dialog.open) dialog.close(); });
     dialog.addEventListener("close", function () {
+      try { if (window.history.state && window.history.state.sttSheet) window.history.back(); } catch (e) { /* historique indisponible */ }
       doc.documentElement.classList.remove("sheet-open");
       markOptions(true);
       if (lastTrigger && lastTrigger.focus) lastTrigger.focus();
@@ -1823,6 +1836,7 @@
       markOptions();
       doc.documentElement.classList.add("sheet-open");
       dialog.showModal();
+      try { if (!(window.history.state && window.history.state.sttSheet)) window.history.pushState({ sttSheet: true }, ""); } catch (e) { /* historique indisponible */ }
       // Quel bouton a ouvert la feuille : son emplacement (data-track) ; « auto » pour une ouverture par le code
       // (anciens liens /taxi/?from=…, vip-taxi.js), sans clic du visiteur.
       emit("stt-book-open", { product_id: config.productId || "", product_type: productType(config), cta: openedBy });
