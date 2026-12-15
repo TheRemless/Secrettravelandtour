@@ -130,12 +130,15 @@ h3 { font-size: 21px; line-height: 1.2; }
 .hero-in > h1 { order: 0; }
 .hero h1 { font-size: 33px; line-height: 1.1; letter-spacing: -.012em; }
 .hero .arch { margin-top: 8px; }
+@media (max-width: 63.99rem) {
+  .hero-in > .hero-text { order: 1; }
+  .hero-in > .arch { order: 2; max-width: 17rem; }
+}
 .hero .lead { margin-top: 4px; max-width: 34em; color: var(--lac-mute); font-size: 17px; line-height: 1.6; }
 .hero-act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 28px; }
 @media (min-width: 48rem) and (max-width: 63.99rem) {
   .hero { padding: 40px 0 72px; }
   .hero h1 { font-size: 46px; line-height: 1.06; }
-  .hero .arch { max-width: 26rem; margin-inline: 0; }
 }
 @media (min-width: 64rem) {
   .hero { padding: 48px 0 96px; }
@@ -285,27 +288,27 @@ details[open] .faq-mark::after { transform: rotate(0deg); }
 }
 
 /* ---------- Encart Secret Travel & Tour : identité de Secret (v4) ---------- */
-.stt { background: #0B3B3C; color: #F6EFE4; font: 400 16px/1.65 "Manrope", system-ui, sans-serif; }
-.stt :focus-visible { outline-color: #F6EFE4; }
+.stt { background: #FFFFFF; color: #08303F; font: 400 16px/1.65 "Manrope", system-ui, sans-serif; }
+.stt :focus-visible { outline-color: #0A5C7E; }
 .stt-in { display: grid; padding-inline: 0; }
 .stt-photo img { width: 100%; aspect-ratio: 4 / 3; height: auto; object-fit: cover; }
 .stt-text { padding: 32px var(--gut) 48px; }
 .stt-emblem { width: 72px; height: auto; }
 .stt h2 { margin-top: 16px; font: 600 34px/1.05 "Cormorant Garamond", Georgia, serif; letter-spacing: -.015em; }
-.stt-text > p { margin-top: 12px; color: #D5E1DD; max-width: 34em; }
-.stt-links { margin-top: 20px; border-top: 1px solid #2A5F5F; }
+.stt-text > p { margin-top: 12px; color: #2F5364; max-width: 34em; }
+.stt-links { margin-top: 20px; border-top: 1px solid #D8E6ED; }
 .stt-links a {
   display: flex; align-items: center; justify-content: space-between; min-height: 52px;
-  border-bottom: 1px solid #2A5F5F; font-weight: 600; text-decoration: none;
+  border-bottom: 1px solid #D8E6ED; font-weight: 600; text-decoration: none;
 }
-.stt-links .chev { width: 18px; height: 18px; color: #B5CBC6; transition: transform .18s var(--ease); }
-.stt-links a:hover .chev { transform: translateX(4px); color: #F6EFE4; }
+.stt-links .chev { width: 18px; height: 18px; color: #0A5C7E; transition: transform .18s var(--ease); }
+.stt-links a:hover .chev { transform: translateX(4px); }
 .stt-btn {
   display: inline-flex; align-items: center; min-height: 48px; margin-top: 24px; padding: 0 24px;
-  border-radius: 14px; background: #F6EFE4; color: #0B3B3C; font-weight: 600; font-size: 15px; text-decoration: none;
+  border-radius: 8px; background: #0A5C7E; color: #FFFFFF; font-weight: 600; font-size: 15px; text-decoration: none;
   transition: background-color .16s var(--ease), transform .1s var(--ease);
 }
-.stt-btn:hover { background: #fff; }
+.stt-btn:hover { background: #073F57; }
 .stt-btn:active { transform: scale(.97); }
 .stt--compact .stt-photo img { aspect-ratio: 16 / 9; }
 @media (min-width: 64rem) {
@@ -496,7 +499,7 @@ details[open] .faq-mark::after { transform: rotate(0deg); }
 /* Liens dans le texte (Secret Travel & Tour, songthaew), 10.11.2026 : soulignés dans la couleur du texte. */
 .lead a, .faq-a a, .steps a, .prose a, .stt-text > p a, .sg figcaption a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
 .hero .lead a { color: var(--ivory); text-decoration-color: var(--gold); }
-.stt-text > p a { color: #fff; }
+.stt-text > p a { color: #0A5C7E; }
 .lead a:hover, .faq-a a:hover, .steps a:hover, .prose a:hover, .stt-text > p a:hover { text-decoration-thickness: 2px; }
 
 /* Page « What is a songthaew? » */

@@ -170,7 +170,7 @@ test("mise en page : la FAQ vient après le formulaire", () => {
   assert.ok(njk.indexOf('id="h-faq"') < njk.indexOf("</main>"), "FAQ dans <main>");
 });
 
-test("bloc Secret : encart à part, dans l'identité v4 de Secret, avec son emblème d'origine", () => {
+test("bloc Secret : encart à part, dans l'identité blanc et bleu de Secret, avec son emblème d'origine", () => {
   // Refonte taxi v1 (10.11.2026) : plus de pastille « Our partner », de script ni de polaroïd.
   const comp = read("src/_includes/components/taxi.njk");
   const route = read("src/taxi-route.njk");
@@ -179,7 +179,7 @@ test("bloc Secret : encart à part, dans l'identité v4 de Secret, avec son embl
   assert.match(comp, /class="stt-emblem" src="\/images\/secret\/emblem\.webp"/);
   assert.doesNotMatch(comp, /partner-tag|Our partner/);
   const css = read("src/css/vip-taxi.css");
-  assert.match(css, /\.stt \{ background: #0B3B3C/);
+  assert.match(css, /\.stt \{ background: #FFFFFF; color: #08303F/);
   assert.match(css, /"Cormorant Garamond"/);
   assert.doesNotMatch(css, /Concert One|Kaushan/);
 });

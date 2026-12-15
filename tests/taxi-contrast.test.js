@@ -27,11 +27,11 @@ function ratio(a, b) {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-// [texte, fond]. Les trois derniers : encart Secret, couleurs v4 de Secret écrites telles quelles.
+// [texte, fond]. Les quatre derniers : encart Secret, blanc et bleu de Secret écrits tels quels.
 const PAIRS = [
   ["ink", "paper"], ["ink-2", "paper"], ["ink-2", "paper-2"], ["bronze", "paper"], ["ink", "white"], ["ink-2", "white"],
   ["ivory", "lac"], ["lac-mute", "lac"], ["gold", "lac"], ["lac", "gold"], ["lac", "gold-hi"], ["gold", "lac-2"],
-  ["#F6EFE4", "#0B3B3C"], ["#D5E1DD", "#0B3B3C"], ["#0B3B3C", "#F6EFE4"]
+  ["#08303F", "#FFFFFF"], ["#2F5364", "#FFFFFF"], ["#0A5C7E", "#FFFFFF"], ["#FFFFFF", "#0A5C7E"]
 ];
 
 for (const [fg, bg] of PAIRS) {

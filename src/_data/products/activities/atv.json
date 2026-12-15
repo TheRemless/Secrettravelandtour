@@ -49,6 +49,7 @@
     {
       "id": "track-30-min",
       "label": "30 minutes on a closed track",
+      "short": "30 min",
       "kind": "join-in",
       "prices": [
         {
@@ -94,6 +95,7 @@
     {
       "id": "forest-1-hr",
       "label": "1 hour to Lung Sod Beach",
+      "short": "1 hour",
       "kind": "join-in",
       "prices": [
         {
@@ -147,6 +149,7 @@
     {
       "id": "beach-bridge-2-hr",
       "label": "2 hours, beach and bridge",
+      "short": "2 hours",
       "kind": "join-in",
       "prices": [
         {
@@ -200,6 +203,7 @@
     {
       "id": "atv-kayak-2-hr",
       "label": "1 hour of ATV and 1 hour of kayak",
+      "short": "ATV + kayak",
       "kind": "join-in",
       "prices": [
         {

@@ -56,7 +56,7 @@
 </div>
 {%- elif b.cards %}
 <div class="grid grid--rel art__cards">
-  {%- for s in b.cards %}{% for x in d.boats.concat(d.activities) %}{% if x.slug == s %}{{ v4.card(x, "(min-width: 1024px) 360px, (min-width: 700px) 45vw, 112px", false, false, "h3", "", false) }}{% endif %}{% endfor %}{% endfor %}
+  {%- for s in b.cards %}{% for x in d.boats.concat(d.activities) %}{% if x.slug == s %}{{ v4.card(x, "(min-width: 1024px) 360px, (min-width: 700px) 45vw, 92vw", false, false, "h3", "", false) }}{% endif %}{% endfor %}{% endfor %}
 </div>
 {%- endif %}
 {% endmacro %}

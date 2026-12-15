@@ -51,9 +51,9 @@ https://wa.me/{{ number }}{% if text %}?text={{ text | urlencode }}{% endif %}
 {%- endmacro %}
 
 {#- Carte : toute la carte est le lien. Même anatomie partout : titre, accroche (bureau), deux faits au plus, prix d'appel
-    avec son unité toujours dessous. Téléphone (hub, accueil) : carte horizontale, photo carrée de 112 px à gauche.
+    avec son unité toujours dessous. Téléphone : photo sur toute la largeur (92vw, 74vw dans un rail).
     À côté du lien : l'ajout à la liste de sorties (add=false sur l'accueil) et la case de comparaison du hub. -#}
-{% macro card(c, sizes="(min-width: 1024px) 380px, (min-width: 700px) calc(50vw - 46px), 112px", eager=false, compare=false, hx="h3", anchor="", add=true) %}
+{% macro card(c, sizes="(min-width: 1024px) 380px, (min-width: 700px) calc(50vw - 46px), 92vw", eager=false, compare=false, hx="h3", anchor="", add=true) %}
 <article class="card{% if add %} card--add{% endif %}"{% if anchor %} id="{{ anchor }}"{% endif %} data-slug="{{ c.slug }}" data-kind="{{ c.kind }}" data-group="{{ c.group }}" data-when="{{ c.when }}" data-boats="{{ c.boats }}"{% if c.pairs %} data-pairs="{{ c.pairs }}"{% endif %}{% if c.price %} data-from="{{ c.price.from }}"{% endif %}>
   <a class="card__link press" href="{{ c.href }}" data-track-cta="product_card">
     {{ photo(c.photo, sizes, eager, "ph--43") }}

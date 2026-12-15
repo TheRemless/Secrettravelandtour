@@ -304,7 +304,7 @@ const g3 = {
     metaDescription: `How to get around Koh Lanta: songthaew taxis, scooter and car rental from ${thb(rental.price.from)} per 24 hours, and private minivans to leave the island.`
   },
   card: "Songthaew taxis on the island, minivans off the island.",
-  photo: "home-transfers",
+  photo: "gal-around-songthaew",
   answer: [
     `On the island the taxis are songthaews: pickup trucks with two benches in the back, booked for your group only.`,
     "To leave the island, for an airport or another town, you take a private minivan."

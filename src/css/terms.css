@@ -20,7 +20,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 16px/1.7 'Manrope', system-ui, sans-serif;
+  font: 17px/1.7 'Manrope', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -28,20 +28,25 @@ a { color: var(--accent); }
 a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 .terms { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
-.lang { margin: 0; display: flex; justify-content: space-between; gap: 16px; font-size: 14px; }
-.lang .home { font-weight: 600; }
-h1 { margin: 24px 0 4px; font: 600 38px/1.12 'Cormorant Garamond', Georgia, serif; }
+.lh { border-bottom: 1px solid var(--rule); }
+.lh__in { max-width: 1200px; margin: 0 auto; padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; }
+.lh__brand { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; color: var(--ink); text-decoration: none; font: 600 22px/1.1 'Cormorant Garamond', Georgia, serif; }
+.lh__brand img { height: 44px; width: auto; }
+.lh nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.lh nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: 15px; }
+.lh nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+h1 { margin: 0 0 4px; font: 600 32px/1.12 'Cormorant Garamond', Georgia, serif; }
 .sub { margin: 0; color: var(--ink-soft); font-size: 17px; }
-.updated { margin: 8px 0 0; color: var(--ink-soft); font-size: 14px; }
+.updated { margin: 8px 0 0; color: var(--ink-soft); font-size: 15px; }
 .note { margin: 16px 0 0; color: var(--ink-soft); font-size: 15px; font-style: italic; }
-h2 { margin: 36px 0 8px; padding-top: 20px; border-top: 1px solid var(--rule); font: 600 24px/1.25 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums; }
+h2 { margin: 36px 0 8px; padding-top: 20px; border-top: 1px solid var(--rule); font: 600 26px/1.25 'Cormorant Garamond', Georgia, serif; font-variant-numeric: lining-nums; }
 p { margin: 0 0 10px; }
 ul { margin: 0 0 10px; padding-left: 20px; }
 li { margin-bottom: 6px; }
 
 @media (min-width: 900px) {
   .terms { padding-top: 48px; }
-  h1 { font-size: 46px; }
+  h1 { font-size: 44px; }
 }
 
 /* Lien « Cookie settings » en bas des pages légales : rouvre le choix de mesure d'audience (consent.js). */
