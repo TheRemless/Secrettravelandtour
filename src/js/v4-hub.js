@@ -77,7 +77,10 @@
     if (["islands", "mangroves", "on-land"].indexOf(id) < 0) return false;
     if (st.when || st.boat || st.sort) { st.when = st.boat = st.sort = ""; sortEl.value = ""; apply(); }
     var el = document.getElementById(id), hd = $("#hd");
-    if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - (hd ? hd.offsetHeight : 0) - bar.offsetHeight - 16, behavior: "instant" });
+    // Mangroves et kayaks : on arrive sur le choix des six sorties, ouvert, plutôt qu'au milieu de la liste.
+    var choose = id === "mangroves" && document.getElementById("choose-mangroves");
+    if (choose) { choose.open = true; el = choose; }
+    if (el) scrollTo({ top: el.getBoundingClientRect().top + scrollY - (hd ? hd.offsetHeight : 0) - (choose ? 0 : bar.offsetHeight) - 16, behavior: "instant" });
     return true;
   }
   if (location.hash) requestAnimationFrame(function () { toGroup(location.hash.slice(1)); });

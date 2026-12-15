@@ -23,6 +23,14 @@ permalink: /tours/
   <div class="wrap top">
     <h1>{{ d.hub.h1 }}</h1>
     <p class="lead">{{ d.hub.lead }}</p>
+    <details class="choose" id="choose-mangroves">
+      <summary data-track-cta="mangrove_choice">{{ d.hub.chooser.title }}</summary>
+      <ul class="lrows">
+        {%- for r in d.hub.chooser.rows %}
+        <li><a class="lrow press" href="{{ r.trip.href }}" data-track="tours_hub" data-track-cta="choose_{{ r.trip.slug }}"><span><b>{{ r.want }}</b><small>{{ r.trip.title }}{% if r.trip.price %}. From {{ r.trip.price.amount }} {{ r.trip.price.unit }}{% endif %}</small></span></a></li>
+        {%- endfor %}
+      </ul>
+    </details>
   </div>
   {#- Une seule rangée de filtres, collante : moment de la journée, bateau, puis tri, comparaison et nombre. Au téléphone,
       les boutons deviennent deux listes. Les filtres ne s'affichent qu'avec le script. -#}
