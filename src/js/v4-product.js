@@ -81,7 +81,7 @@
   // ---------- État : celui du brouillon de la feuille ----------
   var KEY = "stt-book:" + D.slug;
   var byId = function (id) { return D.options.filter(function (o) { return o.id === id; })[0] || null; };
-  var st = { option: D.sel, adults: 2, childAges: [], addons: [], counts: [], choices: {} };
+  var st = { option: D.sel, adults: 2, childAges: [], addons: [], addonQty: {}, counts: [], choices: {} };
   var touched = false;
   function readDraft() {
     try { return B.restoreDraft(localStorage.getItem(KEY), new Date()); } catch (e) { return null; }
@@ -92,6 +92,7 @@
     if (s.adults > 0) st.adults = s.adults;
     if (Array.isArray(s.childAges)) st.childAges = s.childAges.slice();
     if (Array.isArray(s.addons)) st.addons = s.addons.slice();
+    if (s.addonQty) st.addonQty = Object.assign({}, s.addonQty);
     if (s.choices) st.choices = Object.assign({}, s.choices);
     var o = byId(st.option);
     if (o && o.counts && s.counts) st.counts = o.counts.map(function (_, i) { return Number(s.counts[o.id + "/" + i]) || 0; });
@@ -257,13 +258,13 @@
       var amt = function (l) { return (o.prices.filter(function (r) { return r.label === l; })[0] || {}).amount; };
       if (typeof amt(picks[0]) === "number" && picks.every(function (l) { return amt(l) === amt(picks[0]); })) {
         // Rien n'est choisi à la place du client : la ligne du détail porte le nom de l'option.
-        var q0 = PR.quote(o, { adults: st.adults, ages: [], addons: addonsOf(o), row: picks[0] });
+        var q0 = PR.quote(o, { adults: st.adults, ages: [], addons: addonsOf(o), qty: st.addonQty, row: picks[0] });
         if (q0) q0.lines = q0.lines.map(function (l) { return [l[0].replace(picks[0], o.label), l[1]]; });
         return q0;
       }
     }
     if (picks.length && !row) return { needRow: true };
-    return PR.quote(o, { adults: st.adults, ages: st.childAges, addons: addonsOf(o), row: row });
+    return PR.quote(o, { adults: st.adults, ages: st.childAges, addons: addonsOf(o), qty: st.addonQty, row: row });
   }
   function unpricedText(u) { return u.length ? "Age " + u.map(function (a) { return a === 0 ? "under 1" : a; }).join(", ") + ": no price on the site for this option, we confirm it on WhatsApp." : ""; }
   function who() {

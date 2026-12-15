@@ -357,7 +357,7 @@
     (option.choices || []).forEach(function (ch) { var v = choiceValue(state, option, ch); if (v && v.row) row = v.row; });
     var picks = (option.choices || []).some(function (ch) { return (ch.values || []).some(function (v) { return v.row; }); });
     if (picks && !row) return null;
-    var q = PRICE.quote(option, { adults: state.adults, ages: state.childAges, addons: addonsOf(option, state.addons), row: row });
+    var q = PRICE.quote(option, { adults: state.adults, ages: state.childAges, addons: addonsOf(option, state.addons), qty: state.addonQty, row: row });
     return q && !q.unpriced.length ? q : null;
   }
   // Le prix dépend d'un choix pas encore fait (karts à zéro, cours ou site non choisi) : rien à annoncer encore.
@@ -559,7 +559,7 @@
       // Les compteurs de l'option (pilotes, karts) disent déjà qui vient : pas de seconde ligne « Guests ».
       if (!(option && option.counts)) lines.push("Guests: " + guestsLine(state.adults, state.childAges));
       var extras = addonsOf(option, state.addons);
-      if (extras.length) lines.push("Extras: " + extras.join(", "));
+      if (extras.length) lines.push("Extras: " + extrasText(extras, state));
       if (clean(state.pickup)) lines.push("Pickup: " + clean(state.pickup));
     }
 
@@ -587,6 +587,15 @@
     return addons.filter(function (a) { return labels.indexOf(a) > -1; });
   }
 
+  // Point-virgule : des libellés contiennent des virgules. Le nombre n'est dit que s'il ne vaut pas pour tout le groupe.
+  function extrasText(extras, state) {
+    var people = (state.adults || 0) + (state.childAges || []).length;
+    return extras.map(function (label) {
+      var n = (state.addonQty || {})[label];
+      return n > 0 && n < people ? n + " × " + label : label;
+    }).join("; ");
+  }
+
   // Liste de sorties (design v4) : un seul message pour plusieurs sorties, classées par jour, le total de chaque sortie
   // et celui de la liste. catalog : { slug: { name, options: [{id, title, rows}] } } ;
   // list : { items: [{slug, option, date, addons}], adults, childAges, pickup, firstName, lastName, phoneCode, phoneOther, phone }.
@@ -611,7 +620,7 @@
       lines.push(((option && option.product) || p.name) + (option ? " – " + option.title : (p.options || []).length > 1 ? " – option to choose" : ""));
       choiceLines(option, it).forEach(function (l) { lines.push(l); });
       var extras = addonsOf(option, it.addons);
-      if (extras.length) lines.push("Extras: " + extras.join(", "));
+      if (extras.length) lines.push("Extras: " + extrasText(extras, { adults: list.adults, childAges: list.childAges, addonQty: it.addonQty }));
       // Total estimé de la sortie, calculé comme dans la feuille (groupe de la liste, sous-choix et suppléments) ; sinon son prix.
       var st = tripState(list, it), q = option && PRICE && Array.isArray(option.prices) ? quoteOf(option, st) : null;
       var sum = option ? priceSummary(option, st) : "";
@@ -625,7 +634,7 @@
 
   // État d'une sortie de la liste, dans la forme de la feuille : le groupe est celui de la liste.
   function tripState(list, it) {
-    return { adults: list.adults, childAges: list.childAges || [], addons: it.addons || [], choices: it.choices || {}, counts: it.counts || {}, option: it.option };
+    return { adults: list.adults, childAges: list.childAges || [], addons: it.addons || [], addonQty: it.addonQty || {}, choices: it.choices || {}, counts: it.counts || {}, option: it.option };
   }
 
   // Liste de sorties : rien ne part tant qu'une sortie n'a pas sa date, et son option quand la fiche en a
@@ -965,7 +974,7 @@
     return {
       option: "", dateChoice: "", dateOther: "", adults: 2, childAges: [], pickup: "", firstName: "", lastName: "", phoneCode: "", phoneOther: "", phone: "",
       vehicle: "", dateFrom: "", dateTo: "",
-      direction: "out", time: "", slot: "", flight: "", flightOut: "", bags: 0, childSeats: 0, pickupAt: "", dropoffAt: "", addons: [], stops: [""],
+      addonQty: {}, direction: "out", time: "", slot: "", flight: "", flightOut: "", bags: 0, childSeats: 0, pickupAt: "", dropoffAt: "", addons: [], stops: [""],
       ride: "oneway", plan: "", hours: "",
       route: "", departure: "", tripType: "", returnDate: "", returnDeparture: "", returnTime: "",
       choices: {}, counts: {}, timeFrom: "", timeTo: "", vehicles: 1
@@ -1227,6 +1236,14 @@
         pl.textContent = away ? "Hotel in " + opt.departure : pl.getAttribute("data-label");
         ph.textContent = away ? "We pick you up at your hotel in " + opt.departure + "." : ph.getAttribute("data-hint");
       }
+      var people = (state.adults || 0) + (state.childAges || []).length;
+      Array.prototype.forEach.call(form.querySelectorAll("[data-qty-box]"), function (box) {
+        var label = box.getAttribute("data-qty-box");
+        box.hidden = !((state.addons || []).indexOf(label) > -1 && people > 1);
+        var input = box.querySelector("input");
+        input.max = Math.max(1, people);
+        input.value = Math.max(1, Math.min(people, (state.addonQty || {})[label] || people));
+      });
       var adv = form.querySelector("[data-advice]");
       if (adv) {
         var young = opt && opt.advice && (state.childAges || []).some(function (a) { return a !== "" && a !== null && Number(a) < opt.advice.under; });
@@ -1415,7 +1432,9 @@
       var name = el.name;
       if (!name) return;
       var opt = el.getAttribute && el.getAttribute("data-opt");
-      if (opt && /^c-/.test(name)) { if (el.type !== "radio" || el.checked) state.choices[opt + "/" + el.getAttribute("data-choice")] = el.value; }
+      var qtyFor = el.getAttribute && el.getAttribute("data-qty");
+      if (qtyFor) { state.addonQty = state.addonQty || {}; state.addonQty[qtyFor] = readNumber(el, 1, 60); }
+      else if (opt && /^c-/.test(name)) { if (el.type !== "radio" || el.checked) state.choices[opt + "/" + el.getAttribute("data-choice")] = el.value; }
       else if (opt && /^n-/.test(name)) state.counts[opt + "/" + el.getAttribute("data-row")] = readNumber(el, 0, 20);
       else if (opt && /^x-/.test(name)) {
         state.addons = (state.addons || []).filter(function (a) { return a !== el.value; });
@@ -1524,6 +1543,10 @@
       var next = Math.max(min, Math.min(max, (parseInt(input.value, 10) || 0) + Number(btn.getAttribute("data-step"))));
       input.value = next;
       onChange(input);
+      // Lecteur d'écran : le focus reste sur − ou +, la nouvelle valeur est dite ici.
+      var live = form.querySelector("[data-live]");
+      var lab = input.labels && input.labels[0];
+      if (live) live.textContent = (lab ? clean(lab.firstChild.textContent) + ": " : "") + input.value;
     });
 
     function errorEl(key) { return dialog.querySelector("#book-e-" + key); }
@@ -1743,7 +1766,7 @@
       if (Object.keys(errors).length) { stepErrors(stepCheck(errors)); return; }
       emit("stt-trip-add", {
         slug: config.productId, option: state.option, date: resolveDate(state.dateChoice, state.dateOther, state.today),
-        adults: state.adults, childAges: state.childAges, addons: state.addons || [],
+        adults: state.adults, childAges: state.childAges, addons: state.addons || [], addonQty: state.addonQty || {},
         // Karts, ATV : les compteurs disent qui vient, la feuille n'a pas de groupe à donner à la liste.
         counted: Boolean((findOption(config, state.option) || {}).counts),
         choices: state.choices || {}, counts: state.counts || {}

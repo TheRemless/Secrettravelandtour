@@ -17,12 +17,18 @@
   dlg.setAttribute("aria-labelledby", "trips-h");
   dlg.innerHTML = '<div class="sheet-grab" aria-hidden="true"></div><div class="sheet-screen"><div class="sheet-head"><div>' +
     '<h2 class="sheet-title" id="trips-h" tabindex="-1" data-focus>Your trip list</h2></div><button class="sheet-close" type="button" data-close>' + ICON.close + '<span class="sr">Close the trip list</span></button></div>' +
-    '<div class="sheet-body" data-body></div><div class="sheet-foot" data-foot></div></div>';
+    '<div class="sheet-body" data-body></div><div class="sheet-foot" data-foot></div></div><p class="sr" aria-live="polite" data-live></p>';
   document.body.appendChild(dlg);
   var body = $("[data-body]", dlg), foot = $("[data-foot]", dlg);
   var cat = null, last = null, copied = [];
 
   function close() { if (dlg.open) dlg.close(); }
+  // Lecteur d'écran : la nouvelle valeur d'un compteur, la liste étant redessinée sous le doigt.
+  function say(input) {
+    var lab = input && input.labels && input.labels[0];
+    var live = $("[data-live]", dlg);
+    if (live && lab) live.textContent = lab.firstChild.textContent.trim() + ": " + input.value;
+  }
   dlg.addEventListener("close", function () {
     // Même règle que la feuille : le retour du téléphone ferme la liste sans quitter la page.
     try { if (history.state && history.state.sttTrips) history.back(); } catch (e) { /* historique indisponible */ }
@@ -197,6 +203,7 @@
       var less = $('[data-tcd="-1"][data-for="' + inp.id + '"]', body);
       if (less) less.disabled = Number(inp.value) <= 0;
       inp.dispatchEvent(new Event("change", { bubbles: true }));
+      say(inp);
       return;
     }
     var l = list();
@@ -208,6 +215,7 @@
       save(l); render();
       var again = $('[data-tstep="' + st.getAttribute("data-tstep") + '"][data-d="' + st.getAttribute("data-d") + '"]', body);
       if (again && !again.disabled) again.focus();
+      say($("#tl-" + st.getAttribute("data-tstep"), body));
     }
     if (rm) {
       var id = rm.getAttribute("data-trm"), i = -1;

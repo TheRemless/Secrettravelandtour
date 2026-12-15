@@ -353,7 +353,8 @@ function formOf(p, o) {
   }));
   if (choices.length) out.choices = choices;
   if (raw.counts && raw.counts.rows && raw.counts.rows.length) out.counts = { label: raw.counts.label, rows: raw.counts.rows, prices: raw.counts.rows.map((l) => rowPrice(rowOf(l))) };
-  if (raw.extras && raw.extras.length) out.extras = raw.extras.map((l) => ({ label: l, price: rowPrice(rowOf(l)) }));
+  // each : supplément au prix par personne, la feuille demande pour combien de personnes.
+  if (raw.extras && raw.extras.length) out.extras = raw.extras.map((l) => ({ label: l, price: rowPrice(rowOf(l)), ...(/per person/i.test((rowOf(l) || {}).unit || "") ? { each: true } : {}) }));
   return out;
 }
 // booking.js lit les suppléments comme des libellés (state.addons) et la feuille les affiche avec leur prix.

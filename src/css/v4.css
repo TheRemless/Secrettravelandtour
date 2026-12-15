@@ -987,7 +987,7 @@ html:not(.js) .rent__seg, html:not(.js) .sb__seg { display: none; }
 .ft summary::-webkit-details-marker { display: none; }
 .ft ul { list-style: none; }
 .ft details::details-content { overflow: clip; overflow-clip-margin: 6px; }
-.ft li a { display: inline-flex; align-items: center; min-height: 40px; text-decoration: none; font-size: 15px; color: var(--ink-mute); }
+.ft li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size: 15px; color: var(--ink-mute); }
 .ft li a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .ft__brand { display: flex; gap: 12px; align-items: center; font: 600 22px/1.1 var(--serif); }
 .ft__brand img { height: 44px; width: auto; }
@@ -1084,7 +1084,7 @@ h1, h2, h3, h4, .brand b, .drawer nav a, .card__title, .hrow__t b, .route__step 
 .cancel dl { margin: 8px 0 0; max-width: 760px; }
 .cancel dl > div { padding: 14px 0; border-top: 1px solid var(--line); }
 .cancel dt { font: 600 20px/1.2 var(--serif); font-variant-numeric: lining-nums; }
-.cancel dt a { text-decoration: none; }
+.cancel dt a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
 .cancel dd { margin: 4px 0 0; color: var(--ink-soft); }
 .cancel p { max-width: 62ch; margin-top: 12px; }
 

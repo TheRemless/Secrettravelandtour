@@ -6,12 +6,12 @@
     facts : view.contact(site) (number, e164, phoneDisplay, replyTime, languages ; langues confirmées le 10.11.2026). -#}
 {% from "components/icons.njk" import icon %}
 
-{% macro stepper(name, label, value, min, max, hint) %}
+{% macro stepper(name, label, value, min, max, hint, qtyFor="") %}
 <div class="count">
   <label for="book-{{ name }}">{{ label }}{% if hint %}<small>{{ hint }}</small>{% endif %}</label>
   <div class="stepper">
     <button type="button" data-step="-1" data-for="{{ name }}" aria-label="One less, {{ label | lower }}">&minus;</button>
-    <input id="book-{{ name }}" name="{{ name }}" type="number" inputmode="numeric" min="{{ min }}" max="{{ max }}" value="{{ value }}" aria-describedby="book-e-{{ name }}">
+    <input id="book-{{ name }}" name="{{ name }}" type="number" inputmode="numeric" min="{{ min }}" max="{{ max }}" value="{{ value }}"{% if qtyFor %} data-qty="{{ qtyFor }}"{% endif %} aria-describedby="book-e-{{ name }}">
     <button type="button" data-step="1" data-for="{{ name }}" aria-label="One more, {{ label | lower }}">+</button>
   </div>
 </div>
@@ -205,6 +205,9 @@
             <legend>Extras</legend>
             {%- for x in o.extras %}
             <label class="tick-row"><input type="checkbox" name="x-{{ o.id }}" value="{{ x.label }}" data-opt="{{ o.id }}"> <span>{{ x.label }}{% if x.price %} <small>{{ x.price }}</small>{% endif %}</span></label>
+            {%- if x.each %}
+            <div data-qty-box="{{ x.label }}" hidden>{{ stepper("q-" + o.id + "-" + loop.index0, "For how many people?", 1, 1, 60, "", x.label) }}</div>
+            {%- endif %}
             {%- endfor %}
           </fieldset>
           {%- endif %}
@@ -379,6 +382,7 @@
         {%- endif %}
         </div>
       </div>
+      <p class="sr-only" aria-live="polite" data-live></p>
       {#- Champ piège (contrat demandes-site) : invisible pour un humain, rempli par les robots ; jamais dans le message. -#}
       <div class="hp" aria-hidden="true"><label for="bk-website">Website</label><input data-clarity-mask="True" id="bk-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       {#- Pied d'une ligne : le total à gauche (excursions), Next puis Send on WhatsApp à droite. -#}
