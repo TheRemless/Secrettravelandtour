@@ -53,9 +53,7 @@ module.exports = async function (eleventyConfig) {
     ["src/" + SITE.indexnow.key + ".txt"]: SITE.indexnow.key + ".txt"
   });
 
-  // Captures avant/après de la planche /design/ : copiées seulement hors production, comme la planche.
   if (process.env.CONTEXT !== "production") {
-    eleventyConfig.addPassthroughCopy({ "src/design/compare": "design/compare" });
     // Propositions du design v4 (prototypes autonomes des agents) sur la preview, sous /_v4/.
     // Leurs images pointent vers /src/images/ : on copie aussi les originaux, mais pas les captures.
     eleventyConfig.on("eleventy.after", ({ dir }) => {

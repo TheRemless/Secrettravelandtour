@@ -2,8 +2,10 @@
    Un seul bandeau par page, choisi par pickBanner (copie exacte du contrat) selon la marque, la section et le produit
    de la page (posés sur la balise du script par consent-head.njk, données noticePages.js). Rien ne bloque l'affichage :
    le script est différé, la réponse arrive quand elle arrive, une panne ou une liste vide n'affiche rien.
-   Pas de saut de mise en page (CLS) : le bandeau est fixe, il ne pousse jamais le contenu. Pages Secret (en-tête fixe) :
-   juste sous l'en-tête, il remonte avec lui quand l'en-tête se cache. Pages sans en-tête fixe (VIP Taxi Lanta, pages
+   Pas de saut de mise en page (CLS) : le bandeau est fixe. Pages Secret (en-tête fixe) : juste sous l'en-tête, il remonte
+   avec lui quand l'en-tête se cache. Sa place est réservée avant l'affichage quand sa hauteur est déjà connue ; sinon (première
+   page de la visite) il se pose par-dessus le haut de la page et la place n'est ajoutée qu'au premier appui du visiteur,
+   défilement compensé : rien ne bouge sous ses yeux. Pages sans en-tête fixe (VIP Taxi Lanta, pages
    légales) : en bas de l'écran, au-dessus de la barre de réservation.
    Texte, libellé du lien et étiquette des cartes posés avec textContent, jamais comme HTML. Lien : un chemin du site,
    ou WhatsApp construit avec le numéro du site. Fermé par le visiteur (si closable) : retenu dans localStorage.
@@ -250,13 +252,40 @@
     // Hauteur du bandeau du haut dans --notice-h : le corps de la page la réserve sous l'en-tête (v4.css), rien n'est recouvert.
     // Gardée pour la page suivante du même contexte : consent-head.njk la pose avant l'affichage, sans saut.
     var HKEY = "stt-notice-h:" + (tag.getAttribute("data-notice-brand") || "") + ":" + (tag.getAttribute("data-notice-section") || "") + ":" + (tag.getAttribute("data-notice-product") || "");
-    var ro = null;
+    // Annonce pour toutes les pages : même hauteur partout, réservée aussi sur une page jamais vue.
+    var BKEY = "stt-notice-h:" + (tag.getAttribute("data-notice-brand") || "");
+    var ro = null, shown = null, pending = false;
+    function topHeight() {
+      var box = doc.querySelector(".site-notice--top");
+      return box ? Math.round(box.getBoundingClientRect().height) : 0;
+    }
+    function reserve(h) { doc.documentElement.style.setProperty("--notice-h", h + "px"); }
     function height() {
       var box = doc.querySelector(".site-notice--top");
-      var h = box ? Math.round(box.getBoundingClientRect().height) : 0;
-      doc.documentElement.style.setProperty("--notice-h", h + "px");
-      if (!box || !box.classList.contains("is-open")) { try { sessionStorage.setItem(HKEY, JSON.stringify({ w: window.innerWidth, h: h })); } catch (e) { /* stockage indisponible */ } }
+      var h = topHeight();
+      if (!h) pending = false;
+      if (!pending) reserve(h);
+      if (box && box.classList.contains("is-open")) return;
+      try {
+        var v = JSON.stringify({ w: window.innerWidth, h: h });
+        sessionStorage.setItem(HKEY, v);
+        // Pages sans en-tête fixe (mentions) : pas de place en haut, elles ne disent rien des autres.
+        if (!doc.querySelector("header.hd")) return;
+        if (h && shown && shown.target.kind === "all") sessionStorage.setItem(BKEY, v);
+        else sessionStorage.removeItem(BKEY);
+      } catch (e) { /* stockage indisponible */ }
     }
+    // Place en attente : ajoutée au premier appui (un décalage juste après un appui ne compte pas), défilement compensé.
+    function release(e) {
+      if (!pending || (e.target && e.target.closest && e.target.closest(".site-notice"))) return;
+      var h = topHeight(), y = window.scrollY;
+      pending = false;
+      if (!h) return;
+      reserve(h);
+      window.scrollTo({ top: y + h, behavior: "instant" });
+    }
+    doc.addEventListener("click", release, true);
+    doc.addEventListener("keydown", release, true);
     function watch(box) {
       if (ro) ro.disconnect();
       ro = null;
@@ -316,12 +345,15 @@
         var old = doc.querySelector(".site-notice");
         if (old && (!b || old.getAttribute("data-notice-id") !== b.id)) { old.remove(); shownId = null; watch(null); }
         cards(data);
+        shown = b;
         if (!b) { if (data) height(); return; }
         if (old && old.getAttribute("data-notice-id") === b.id) return;
         style();
         var box = build(doc, b, number);
         place(box);
         fit(box);
+        // Aucune place réservée d'avance : ne pas pousser une page déjà à l'écran.
+        pending = box.classList.contains("site-notice--top") && !parseFloat(doc.documentElement.style.getPropertyValue("--notice-h"));
         height();
         watch(box);
         if (shownId !== b.id) {
@@ -344,6 +376,7 @@
       if (!t.closest(".site-notice__close")) return;
       closed = closed.concat(box.getAttribute("data-notice-id")).slice(-20);
       try { localStorage.setItem(CLOSED, JSON.stringify(closed)); } catch (e2) { /* stockage indisponible : fermé pour cette page */ }
+      shown = null;
       box.remove();
       watch(null);
       height();

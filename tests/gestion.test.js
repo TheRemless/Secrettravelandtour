@@ -209,14 +209,14 @@ test("bandeau du haut : sa hauteur est réservée sous l'en-tête (--notice-h), 
   assert.match(css, /scroll-padding-top: calc\(var\(--hd\) \+ var\(--notice-h, 0px\) \+ 16px\)/, "ancres sous le bandeau");
   assert.doesNotMatch(src("src/css/v4.css") + src("src/css/v4-transfers.css") + src("src/css/v4-guides.css"), /calc\(var\(--hd\) \+ (?!var\(--notice-h)/, "chaque décalage sous l'en-tête compte aussi le bandeau");
   const js = src("src/js/notice.js");
-  assert.match(js, /setProperty\("--notice-h", h \+ "px"\)/);
+  assert.match(js, /setProperty\("--notice-h", h \+ "px"\)/, "une seule écriture de la hauteur");
   assert.match(js, /new ResizeObserver\(height\)/, "mise à jour au dépli, au repli et au redimensionnement");
   assert.match(js, /box\.remove\(\);\n\s+watch\(null\);\n\s+height\(\);/, "remise à zéro à la fermeture");
   const h = read("");
-  const inline = h.match(/<script>try\{var n=JSON\.parse\(sessionStorage\.getItem\("stt-notice-h:secret::"\)\);if\(n&&n\.w===innerWidth&&n\.h>0\)document\.documentElement\.style\.setProperty\("--notice-h",n\.h\+"px"\)\}catch\(e\)\{\}<\/script>/);
+  const inline = h.match(/<script>try\{var s=sessionStorage,n=JSON\.parse\(s\.getItem\("stt-notice-h:secret::"\)\|\|s\.getItem\("stt-notice-h:secret"\)\);if\(n&&n\.w===innerWidth&&n\.h>0\)document\.documentElement\.style\.setProperty\("--notice-h",n\.h\+"px"\)\}catch\(e\)\{\}<\/script>/);
   assert.ok(inline, "réservation posée dans le head, avant le rendu");
   assert.ok(h.indexOf(inline[0]) < h.indexOf("</head>"));
-  assert.match(read("tours/4-islands"), /sessionStorage\.getItem\("stt-notice-h:secret:islands:4-islands"\)/, "clé du contexte de la page, la même que notice.js");
+  assert.match(read("tours/4-islands"), /s\.getItem\("stt-notice-h:secret:islands:4-islands"\)/, "clé du contexte de la page, la même que notice.js");
   assert.match(js, /"stt-notice-h:" \+ \(tag\.getAttribute\("data-notice-brand"\) \|\| ""\) \+ ":" \+ \(tag\.getAttribute\("data-notice-section"\) \|\| ""\) \+ ":" \+ \(tag\.getAttribute\("data-notice-product"\) \|\| ""\)/);
 });
 

@@ -34,6 +34,6 @@
 <script type="application/ld+json">{{ j | jsonld | safe }}</script>
 {%- endfor %}
 {#- Classe js tout de suite (styles des comportements), et fondu des photos dès leur décodage, même avant v4.js. -#}
-<script>document.documentElement.classList.add("js");addEventListener("load",function(e){var t=e.target;if(t.tagName==="IMG"&&t.classList.contains("fade"))t.classList.add("is-in")},true);</script>
+<script>document.documentElement.classList.add("js");document.addEventListener("load",function(e){var t=e.target;if(t.tagName==="IMG"&&t.classList.contains("fade"))t.classList.add("is-in")},true);</script>
 {#- Préchargement des pages de sorties : au survol prolongé ou au premier contact (Chrome, Edge). -#}
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/tours/*"},{"not":{"href_matches":"/tours/"}}]},"eagerness":"moderate"}]}</script>

@@ -86,7 +86,7 @@ const BANNED_CSS = [
 // Marcellus et Figtree : identité de VIP Taxi Lanta, gardée à la demande du client (02.11.2026).
 // Autorisées dans les pages de la marque vip (<html data-brand="vip">) et dans vip.css, interdites ailleurs.
 const VIP_FONTS = /marcellus|figtree/i;
-const VIP_CSS = new Set(["css/vip.css", "css/v2-vip.css"]);
+const VIP_CSS = new Set(["css/vip-taxi.css"]);
 const BANNED_JS = BANNED_TEXT.filter(([name]) => !["flèche décorative →", "1h30", "refonte (mot de chantier)"].includes(name)).concat([["« Hi …! » en tête de message", /["'`]Hi [^"'`\n]{0,40}!/]]);
 
 // [À CONFIRMER: question] et [À VÉRIFIER] aussi (aperçus de la page About et des guides, 16.11.2026).
